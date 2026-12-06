@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt piper-tts && python -m playwright install --with-deps chromium
+      - run: pip install -r requirements.txt piper-tts edge-tts && python -m playwright install --with-deps chromium
       - name: Türkçe ses modeli
         run: |
           mkdir -p models
@@ -49,6 +49,10 @@ jobs:
           ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
           ELEVEN_VOICE_YO: ${{ vars.ELEVEN_VOICE_YO }}
           ELEVEN_VOICE_TR: ${{ vars.ELEVEN_VOICE_TR }}
+          # ElevenLabs yoksa ücretsiz Edge TTS (seriye göre ses), o da olmazsa Piper
+          EDGE_VOICE_YO: ${{ vars.EDGE_VOICE_YO || 'tr-TR-AhmetNeural' }}
+          EDGE_VOICE_TR: ${{ vars.EDGE_VOICE_TR || 'tr-TR-AhmetNeural' }}
+          EDGE_RATE: ${{ vars.EDGE_RATE || '+6%' }}
         run: python tools/cartoon_daily.py
       - name: Videoyu kaydet (media dalı)
         env:

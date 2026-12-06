@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt piper-tts && python -m playwright install --with-deps chromium
+      - run: pip install -r requirements.txt piper-tts edge-tts && python -m playwright install --with-deps chromium
       - name: English voice model
         run: |
           mkdir -p models
@@ -49,6 +49,10 @@ jobs:
       - name: Render (next English 3D topic)
         env:
           EN_VOICE: models/en_US-voice.onnx
+          # ücretsiz Edge TTS; hata olursa Piper (tools/tts_scenes.py)
+          TTS_SCENES: tools/tts_scenes_edge.py
+          EDGE_VOICE_EN: ${{ vars.EDGE_VOICE_EN || 'en-US-AndrewNeural' }}
+          EDGE_RATE_EN: ${{ vars.EDGE_RATE_EN || '+8%' }}
         run: python tools/run_daily.py
       - name: Save video (media-en branch)
         env:

@@ -42,7 +42,7 @@ def main():
     for d in ("work", "out"):                                  # temiz başla (eski kareler videoya karışmasın)
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     cj = os.path.join(ROOT, "content", "_today.json"); json.dump(c, open(cj, "w", encoding="utf-8"), ensure_ascii=False)
-    if os.environ.get("VOICE") == "1": sh(sys.executable, "tools/tts_scenes.py", cj)
+    if os.environ.get("VOICE") == "1": sh(sys.executable, os.environ.get("TTS_SCENES", "tools/tts_scenes.py"), cj)
     if c.get("format"):                                        # 10-format 3D engine (engine/fmt.js)
         sh(sys.executable, "tools/fmt_plan.py", cj); sh(sys.executable, "tools/sounddesign_fmt.py")
     else:

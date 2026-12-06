@@ -56,6 +56,8 @@ def main():
     # ElevenLabs: seriye göre ses (ELEVEN_VOICE_YO / ELEVEN_VOICE_TR), yoksa ELEVEN_VOICE_ID
     ev = os.environ.get("ELEVEN_VOICE_" + sid.split("_")[0].upper(), "").strip()
     if ev: os.environ["ELEVEN_VOICE_ID"] = ev
+    ed = os.environ.get("EDGE_VOICE_" + sid.split("_")[0].upper(), "").strip()
+    if ed: os.environ["EDGE_VOICE"] = ed
     sh(sys.executable, os.environ.get("TTS_SCRIPT", "tools/tts_tr.py"), CART)
     # efektleri nominal zamandan gerçek zamana taşı
     words = json.load(open(os.path.join(CART, "work", "words.json"), encoding="utf-8"))

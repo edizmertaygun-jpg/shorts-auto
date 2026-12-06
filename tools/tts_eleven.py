@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Türkçe seslendirme — ElevenLabs (with-timestamps). Anahtar yoksa ya da hata olursa Piper'a (tools/tts_tr.py) düşer.
+"""Türkçe seslendirme — ElevenLabs (with-timestamps). Anahtar yoksa ya da hata olursa Edge TTS'e (tools/tts_edge.py), o da olmazsa Piper'a düşer.
 python tools/tts_eleven.py <proje>
 Ortam: ELEVENLABS_API_KEY (zorunlu), ELEVEN_VOICE_ID (ses kimliği), ELEVEN_MODEL (varsayılan eleven_multilingual_v2),
        ELEVEN_STABILITY / ELEVEN_STYLE / ELEVEN_SPEED (isteğe bağlı)
@@ -13,8 +13,8 @@ LEAD, TAIL, SR = 0.45, 0.9, 44100
 
 
 def fallback(proj, why):
-    print(f"ElevenLabs kullanılamadı ({why}) -> Piper", flush=True)
-    sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "tts_tr.py"), proj]).returncode)
+    print(f"ElevenLabs kullanılamadı ({why}) -> Edge TTS", flush=True)
+    sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "tts_edge.py"), proj]).returncode)
 
 
 def call(text, key, vid):
