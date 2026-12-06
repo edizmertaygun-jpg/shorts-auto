@@ -20,9 +20,20 @@ if (meta.captions === false) E.captions = false;
 if (meta.capStyle) E.capStyle = meta.capStyle;
 await story.build(E);
 const last = words.length ? words[words.length - 1].e : 10;
-const frames = meta.frames || Math.ceil((last + (meta.tail ?? 0.7)) * E.fps);
+// zaman bükme: hikâye "nominal" kare çizelgesine göre yazılır (meta.anchors = her cümlenin nominal başlangıç karesi,
+// meta.frames = nominal toplam). Gerçek ses gelince cümle başları words.json'dan bulunur ve kareler doğrusal eşlenir.
+let frames = meta.frames || Math.ceil((last + (meta.tail ?? 0.7)) * E.fps), warp = (f) => f;
+if (meta.anchors && words.length) {
+  const starts = [0]; words.forEach((w, i) => { if (i > 0 && /[.!?]$/.test(words[i - 1].w)) starts.push(i); });
+  const act = starts.map((i) => Math.round(words[i].s * E.fps)); act[0] = Math.min(act[0], meta.anchors[0]);
+  if (act.length !== meta.anchors.length) console.error("anchor/cümle sayısı uyuşmuyor: " + meta.anchors.length + " / " + act.length);
+  const n = Math.min(act.length, meta.anchors.length), A = act.slice(0, n), N = meta.anchors.slice(0, n);
+  frames = Math.ceil((last + (meta.tail ?? 0.9)) * E.fps); A.push(frames); N.push(meta.frames);
+  warp = (f) => { let k = 0; while (k < A.length - 2 && f >= A[k + 1]) k++; const u = (f - A[k]) / Math.max(1, A[k + 1] - A[k]); return Math.max(0, Math.min(meta.frames - 1, Math.round(N[k] + u * (N[k + 1] - N[k])))); };
+  window.WARP = { A, N };
+}
 window.META = { frames, fps: E.fps, w: E.rw, h: E.rh };
-window.renderFrame = (f) => { const S = story.frame(f, E); E.render(f, S); return E.out.toDataURL("image/jpeg", 0.93); };
+window.renderFrame = (f) => { const S = story.frame(warp(f), E); E.render(f, S); return E.out.toDataURL("image/jpeg", 0.93); };
 document.body.appendChild(E.out); E.out.style.height = "96vh";
 if (q.has("f")) { const S = story.frame(+q.get("f"), E); E.render(+q.get("f"), S); }
 window.ready = true;
