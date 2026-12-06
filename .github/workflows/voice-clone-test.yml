@@ -22,8 +22,6 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install chatterbox-tts
       - name: Klon ses
-        env:
-          VOICE_REF_KEY: ${{ secrets.VOICE_REF_KEY }}
         run: mkdir -p out/clone && python tools/tts_clone.py --say "${{ inputs.text }}" out/clone/klon_ornek.wav && ffmpeg -v error -y -i out/clone/klon_ornek.wav -b:a 128k out/clone/klon_ornek.mp3 && rm out/clone/klon_ornek.wav
       - name: voice-samples dalına koy
         env:

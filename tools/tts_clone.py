@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ses klonlama ile seslendirme — Chatterbox Multilingual (Resemble AI, MIT, CPU'da çalışır).
-Referans ses şifreli olarak cartoon/voice_ref/ref_tr.enc'de; VOICE_REF_KEY ile çözülür (depo herkese açık).
+Referans ses: cartoon/voice_ref/ref_tr.ogg (sahibinin izniyle).
   python tools/tts_clone.py <proje>            # tts_tr.py ile aynı çıktı (work/voice.wav, words.json, ...)
   python tools/tts_clone.py --say "metin" out.wav
 Hata olursa Edge TTS'e (tools/tts_edge.py) düşer."""
@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, time, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-REF = os.path.join(ROOT, "cartoon", "voice_ref", "ref_tr.enc")
+REF = os.path.join(ROOT, "cartoon", "voice_ref", "ref_tr.ogg")
 LEAD, GAP, TAIL = 0.45, 0.30, 0.9
 VOW = set("aeıioöuüâîûAEIİOÖUÜÂÎÛ")
 
@@ -18,11 +18,9 @@ def syl(w):
 
 
 def ref_wav():
-    key = os.environ.get("VOICE_REF_KEY", "").strip()
-    if not key or not os.path.exists(REF): raise RuntimeError("VOICE_REF_KEY ya da referans ses yok")
-    d = tempfile.mkdtemp(); ogg, wav = os.path.join(d, "r.ogg"), os.path.join(d, "r.wav")
-    subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", REF, "-out", ogg, "-pass", "pass:" + key], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ogg, "-ac", "1", "-ar", "24000", wav], check=True)
+    if not os.path.exists(REF): raise RuntimeError("referans ses yok: " + REF)
+    wav = os.path.join(tempfile.mkdtemp(), "r.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", REF, "-ac", "1", "-ar", "24000", wav], check=True)
     return wav
 
 
