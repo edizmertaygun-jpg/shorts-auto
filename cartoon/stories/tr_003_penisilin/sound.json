@@ -1,0 +1,185 @@
+{
+ "nominal": true,
+ "sfx": [
+  {
+   "t": 0.05,
+   "kind": "whoosh"
+  },
+  {
+   "t": 1.88,
+   "kind": "magic",
+   "gain_db": -3
+  },
+  {
+   "t": 2.05,
+   "kind": "ding",
+   "gain_db": -5
+  },
+  {
+   "t": 3.68,
+   "kind": "swish"
+  },
+  {
+   "t": 4.05,
+   "kind": "bell",
+   "gain_db": -8
+  },
+  {
+   "t": 6.38,
+   "kind": "whoosh"
+  },
+  {
+   "t": 6.72,
+   "kind": "footsteps",
+   "gain_db": -4
+  },
+  {
+   "t": 10.05,
+   "kind": "ding",
+   "gain_db": -6
+  },
+  {
+   "t": 10.98,
+   "kind": "swish"
+  },
+  {
+   "t": 11.55,
+   "kind": "glass",
+   "gain_db": -6
+  },
+  {
+   "t": 13.38,
+   "kind": "door",
+   "gain_db": -6
+  },
+  {
+   "t": 15.05,
+   "kind": "whoosh"
+  },
+  {
+   "t": 16.55,
+   "kind": "sting",
+   "gain_db": -4
+  },
+  {
+   "t": 18.38,
+   "kind": "pop"
+  },
+  {
+   "t": 19.22,
+   "kind": "impact",
+   "gain_db": -5
+  },
+  {
+   "t": 19.55,
+   "kind": "buzz",
+   "gain_db": -8
+  },
+  {
+   "t": 21.15,
+   "kind": "swish"
+  },
+  {
+   "t": 22.05,
+   "kind": "success",
+   "gain_db": -4
+  },
+  {
+   "t": 25.35,
+   "kind": "whoosh"
+  },
+  {
+   "t": 26.38,
+   "kind": "tick",
+   "gain_db": -8
+  },
+  {
+   "t": 28.55,
+   "kind": "swish"
+  },
+  {
+   "t": 29.05,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 30.05,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 31.05,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 31.42,
+   "kind": "whoosh"
+  },
+  {
+   "t": 33.05,
+   "kind": "glass",
+   "gain_db": -6
+  },
+  {
+   "t": 34.72,
+   "kind": "magic",
+   "gain_db": -3
+  },
+  {
+   "t": 36.98,
+   "kind": "whoosh"
+  },
+  {
+   "t": 37.38,
+   "kind": "click",
+   "gain_db": -4
+  },
+  {
+   "t": 38.38,
+   "kind": "riser",
+   "gain_db": -8
+  },
+  {
+   "t": 41.62,
+   "kind": "swish"
+  },
+  {
+   "t": 43.05,
+   "kind": "drumroll",
+   "gain_db": -6
+  },
+  {
+   "t": 44.05,
+   "kind": "bell",
+   "gain_db": -4
+  },
+  {
+   "t": 46.08,
+   "kind": "whoosh"
+  },
+  {
+   "t": 48.68,
+   "kind": "swish"
+  },
+  {
+   "t": 49.38,
+   "kind": "boing",
+   "gain_db": -6
+  },
+  {
+   "t": 52.02,
+   "kind": "whoosh"
+  },
+  {
+   "t": 52.88,
+   "kind": "success",
+   "gain_db": -3
+  },
+  {
+   "t": 53.05,
+   "kind": "ding",
+   "gain_db": -5
+  }
+ ]
+}
