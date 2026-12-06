@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Günlük çizgi hikâye: kuyruktaki sıradaki Türkçe hikâyeyi seslendirir, çizer, MP4 + açıklama yazar.
 
-  python tools/cartoon_daily.py                 # sıradaki yayınlanmamış hikâye (cartoon/stories/tr_*)
+  python tools/cartoon_daily.py                 # sıradaki yayınlanmamış hikâye (STORY_PREFIX=auto: 10:00/20:00 yo_*, 15:00 tr_*)
   python tools/cartoon_daily.py --story tr_001_eyfel
 Çıktı: out/<id>.mp4, out/caption.txt, out/video_url.txt, out/item_id.txt
 Ortam: SCALE (0.75), TR_VOICE (Piper modeli), MEDIA_BASE_URL
-       STORY_PREFIX (tr | en, varsayılan tr) · TTS_SCRIPT (varsayılan tools/tts_tr.py; İngilizce: tools/tts_en.py)
+       STORY_PREFIX (auto | tr | yo | en | virgüllü liste, varsayılan auto) · TTS_SCRIPT (varsayılan tools/tts_tr.py; İngilizce: tools/tts_en.py)
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys
 
@@ -36,9 +36,19 @@ def main():
     done = set(json.load(open(POSTED))) if os.path.exists(POSTED) else set()
     if a.story: sid = a.story
     else:
-        todo = [os.path.basename(d) for d in sorted(glob.glob(os.path.join(CART, "stories", os.environ.get("STORY_PREFIX", "tr") + "_*"))) if os.path.basename(d) not in done]
-        if not todo: sys.exit("Kuyruk boş: cartoon/stories/ altına yeni hikâye eklenmeli.")
-        sid = todo[0]
+        pref = os.environ.get("STORY_PREFIX", "auto")
+        if pref == "auto":
+            # Türkçe kanal karışık: 10:00 ve 20:00 "Ya … olsaydı?" (yo_), 15:00 bilgi hikâyesi (tr_). Kuyruk boşsa diğerine geç.
+            import datetime as _d
+            h = _d.datetime.now(_d.timezone.utc).hour
+            order = ["tr", "yo"] if 9 <= h < 14 else ["yo", "tr"]
+        else:
+            order = pref.split(",")
+        sid = None
+        for pf in order:
+            todo = [os.path.basename(d) for d in sorted(glob.glob(os.path.join(CART, "stories", pf + "_*"))) if os.path.basename(d) not in done]
+            if todo: sid = todo[0]; break
+        if not sid: sys.exit("Kuyruk boş: cartoon/stories/ altına yeni hikâye eklenmeli.")
     sd = os.path.join(CART, "stories", sid); print("hikâye:", sid)
     for d in ("work", "frames", "out"): shutil.rmtree(os.path.join(CART, d), ignore_errors=True); os.makedirs(os.path.join(CART, d))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)

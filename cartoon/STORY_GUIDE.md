@@ -30,3 +30,21 @@ Efektler: whoosh swish pop boing thud stamp impact crash ding bell cash coin pap
 `{"title": "...", "text": "Instagram açıklaması (1–2 cümle, merak uyandıran, emoji olabilir)", "hashtags": ["tarih", "ilginçbilgiler", ...5-8 adet], "sources": ["..."]}`
 
 Bitince commit + push (main). Kuyrukta en az 3 yayınlanmamış hikâye olsun.
+
+---
+
+# "Ya … olsaydı?" serisi (yo_NNN_kisa_ad)
+
+Türkçe kanal karışık yayın yapar: **10:00 ve 20:00 → `yo_*`**, **15:00 → `tr_*`** (bilgi hikâyesi). Bir kuyruk boşsa diğerinden alınır
+(`tools/cartoon_daily.py`, `STORY_PREFIX=auto`). Kuyruk hedefi: en az 4 `yo_` + 2 `tr_` yayınlanmamış hikâye.
+
+- **Kurgu**, gerçek olay değil; ikinci tekil şahısla anlatılır ("Otobüse biniyorsun…"). post.json `sources`: `["Kurgu: özgün senaryo (gerçek olay değildir)"]`.
+- **Amaç:** izleyeni duygulandıran, herkesin kendinden bir şey bulduğu, yorumda "ben olsam…" dedirten, insanları birleştiren hikâyeler:
+  iyilik, vefa, dostluk, komşuluk, aile, dürüstlük, emeğe saygı, mahalle kültürü, öğretmen-öğrenci, esnaf, büyükler-küçükler.
+  Siyaset, din tartışması, kutuplaştıran konular, gerçek/ünlü kişi, marka, şiddet, aşağılama, para hırsı övgüsü yok.
+- **Yapı (115–135 kelime, ~60–75 sn):** 1) Kanca: "Ya … olsaydı?" sorusu (ilk cümle). 2) Gündelik, tanıdık sahne. 3) Küçük bir seçim / sınav.
+  4) Gerilim (bedel ödüyorsun, kimse inanmıyor…). 5) Ters köşe / ödül; iyiliğin karşılığı. 6) Son cümle izleyiciye soru: "Sen olsan … ?"
+- Diyaloglar iki nokta ile verilir ("Amca gülümsüyor: Sağ olasın evlat."). Konuşan karakterin adı ekranda `tag("AMCA")` etiketiyle gösterilir.
+- Başka hesapların hikâyelerini kopyalama; her senaryo özgün olsun. Örnek: `cartoon/stories/yo_001_otobus/`.
+- story.js: açılışta büyük başlık (`title("YA …\n…?")`), sonda "SEN OLSAN …? YORUMLARA YAZ!" yazısı.
+- post.json `text`: 1–2 cümle merak + soru ("Sen olsan ne yapardın? Yorumlara yaz 👇"); etiketler: yaolsaydı, hikaye, duygusal, … (5–8).
