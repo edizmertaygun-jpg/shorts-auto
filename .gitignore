@@ -3,3 +3,10 @@ out/
 timeline.json
 content/_today.json
 __pycache__/
+cartoon/work/
+cartoon/frames/
+cartoon/stills/
+cartoon/out/
+cartoon/story.js
+cartoon/script.txt
+cartoon/sound.json
