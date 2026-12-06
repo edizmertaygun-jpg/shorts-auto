@@ -27,6 +27,7 @@ jobs:
           print("account:", json.dumps(get(uid, fields="username,followers_count,media_count")))
           print("publish_limit:", json.dumps(get(f"{uid}/content_publishing_limit", fields="config,quota_usage")))
           print("permissions:", json.dumps(get("me/permissions")))
+          print("latest:", json.dumps(get(f"{uid}/media", fields="permalink,media_type,timestamp", limit=2)))
           PY
           sed -i "s/${TOK:-__none__}/<redacted>/g" result.txt; cat result.txt
       - name: Save result
