@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ses klonlama ile seslendirme — Chatterbox Multilingual (Resemble AI, MIT, CPU'da çalışır).
-Referans ses: cartoon/voice_ref/ref_tr.ogg (sahibinin izniyle).
+Referans ses: cartoon/voice_ref/ref_tr.flac (sahibinin izniyle).
   python tools/tts_clone.py <proje>            # tts_tr.py ile aynı çıktı (work/voice.wav, words.json, ...)
   python tools/tts_clone.py --say "metin" out.wav
 Hata olursa Edge TTS'e (tools/tts_edge.py) düşer."""
@@ -8,7 +8,7 @@ import json, os, re, subprocess, sys, tempfile, time, wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-REF = os.path.join(ROOT, "cartoon", "voice_ref", "ref_tr.ogg")
+REF = os.path.join(ROOT, "cartoon", "voice_ref", "ref_tr.flac")
 LEAD, GAP, TAIL = 0.45, 0.30, 0.9
 VOW = set("aeıioöuüâîûAEIİOÖUÜÂÎÛ")
 
