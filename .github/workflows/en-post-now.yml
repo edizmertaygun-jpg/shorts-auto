@@ -1,0 +1,32 @@
+name: en-post-now
+# media-en dalındaki hazır videoyu hemen @ai.batuhan'a yükler (yeniden çizmeden).
+# Tetik: .github/en-post-now dosyasını değiştirip main'e push etmek.
+on:
+  push:
+    branches: [main]
+    paths: [".github/en-post-now"]
+  workflow_dispatch:
+concurrency: { group: en-daily-short, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ready video
+        run: |
+          git fetch -q --depth 1 origin media-en
+          ID=$(git ls-tree --name-only FETCH_HEAD | grep '\.mp4$' | sed 's/\.mp4$//')
+          echo "ID=$ID" >> $GITHUB_ENV
+          git show FETCH_HEAD:caption.txt > /tmp/caption.txt
+          echo "video: $ID"; cat /tmp/caption.txt
+      - name: Post to Instagram (@ai.batuhan)
+        env:
+          IG_TOKEN: ${{ secrets.IG2_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG2_USER_ID }}
+        run: |
+          python tools/publish_instagram.py --video-url "https://raw.githubusercontent.com/${{ github.repository }}/media-en/$ID.mp4" --caption-file /tmp/caption.txt
+          python tools/run_daily.py --mark "$ID"
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add posted.json && git commit -q -m "posted $ID (manual)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
