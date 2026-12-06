@@ -2,10 +2,10 @@ name: daily-short
 
 on:
   schedule:
-    # paylaşım 10:00 / 15:00 / 20:00 (Türkiye, UTC+3); üretim ~40 dk sürdüğü için 45 dk önce başlar (cron UTC)
-    - cron: "15 6 * * *"
-    - cron: "15 11 * * *"
-    - cron: "15 16 * * *"
+    # paylaşım 10:00 / 15:00 / 20:00 (Türkiye, UTC+3). Üretim ~47 dk sürer: 70 dk önce başlar, bitince saati bekler (cron UTC)
+    - cron: "50 5 * * *"
+    - cron: "50 10 * * *"
+    - cron: "50 15 * * *"
   workflow_dispatch:           # elle de çalıştırılabilir
     inputs:
       dry:
@@ -68,6 +68,19 @@ jobs:
             out/*.mp4
             out/caption.txt
 
+      - name: Paylaşım saatini bekle (10:00 / 15:00 / 20:00 TR)
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          python - <<'PY'
+          import datetime as d, time
+          now = d.datetime.now(d.timezone.utc)
+          for h in (7, 12, 17):
+              t = now.replace(hour=h, minute=0, second=0, microsecond=0)
+              if d.timedelta(0) < t - now < d.timedelta(minutes=100):
+                  print("bekleniyor:", t); time.sleep((t - now).total_seconds()); break
+          else:
+              print("bekleme yok, hemen paylaşılıyor")
+          PY
       - name: Instagram'a yükle
         if: ${{ github.event_name == 'schedule' || inputs.dry == false }}
         env:
