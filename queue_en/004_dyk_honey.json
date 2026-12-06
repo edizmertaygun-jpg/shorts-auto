@@ -1,0 +1,59 @@
+{
+ "id": "en_004_dyk_honey",
+ "format": "didyouknow",
+ "title": "Honey never spoils",
+ "header": "WORLD FACTS",
+ "data": {
+  "obj": "jar",
+  "label": "HONEY",
+  "big": [
+   "HONEY",
+   "NEVER SPOILS"
+  ],
+  "facts": [
+   "Very little water: microbes can't survive",
+   "Acidic: pH between 3 and 4.5",
+   "Bees add an enzyme that makes hydrogen peroxide"
+  ]
+ },
+ "beats": [
+  {
+   "say": "This food can last for thousands of years."
+  },
+  {
+   "say": "Honey. Archaeologists have found pots of it in ancient Egyptian tombs, still preserved."
+  },
+  {
+   "say": "Why? It has so little water that microbes can't survive."
+  },
+  {
+   "say": "It's also very acidic."
+  },
+  {
+   "say": "And bees add an enzyme that releases hydrogen peroxide."
+  },
+  {
+   "say": "Would you eat honey that's thousands of years old? Yes or no?",
+   "step": 4,
+   "ask": "YES OR NO?",
+   "askY": 1560,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Smithsonian Magazine: The Science Behind Honey's Eternal Shelf Life (pots in Egyptian tombs still preserved; pH 3–4.5; glucose oxidase → hydrogen peroxide)",
+  "WSU Ask Dr. Universe: honey ~18% water"
+ ],
+ "post": {
+  "text": "This food basically never expires 🍯 Would you eat thousands-of-years-old honey?",
+  "hashtags": [
+   "didyouknow",
+   "honey",
+   "science",
+   "foodfacts",
+   "facts",
+   "history",
+   "egypt"
+  ]
+ }
+}

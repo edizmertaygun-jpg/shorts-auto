@@ -1,0 +1,71 @@
+{
+ "id": "en_006_people_india_china",
+ "format": "stacks",
+ "title": "1 in 3 people",
+ "header": "WORLD FACTS",
+ "data": {
+  "unit": "person",
+  "title": [
+   "MORE THAN 1 IN 3",
+   "PEOPLE ON EARTH",
+   "live in just two countries"
+  ],
+  "hi": "#ff3d5a",
+  "items": [
+   {
+    "name": "India",
+    "value": 1.46,
+    "label": "1.46B",
+    "color": "#ff9933"
+   },
+   {
+    "name": "China",
+    "value": 1.42,
+    "label": "1.42B",
+    "color": "#de2910"
+   },
+   {
+    "name": "USA",
+    "value": 0.347,
+    "label": "347M",
+    "color": "#3c3b6e"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "say": "More than one in three people on Earth live in just two countries."
+  },
+  {
+   "say": "India: about 1.46 billion people."
+  },
+  {
+   "say": "China: about 1.42 billion."
+  },
+  {
+   "say": "And number three, the United States, has about 347 million. Look at that gap."
+  },
+  {
+   "say": "Can you guess which country is number four? Comment your answer!",
+   "step": 3,
+   "ask": "GUESS #4!",
+   "askY": 1520,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "UN World Population Prospects 2024 (via DataReportal, INED): India 1.46–1.47B, China 1.42B, USA ~347M in 2025"
+ ],
+ "post": {
+  "text": "India + China = more than 1 in 3 humans 🌏 Who's #4? Comment your guess!",
+  "hashtags": [
+   "population",
+   "india",
+   "china",
+   "worldfacts",
+   "didyouknow",
+   "geography",
+   "data"
+  ]
+ }
+}

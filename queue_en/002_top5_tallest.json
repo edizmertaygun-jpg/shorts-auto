@@ -1,0 +1,81 @@
+{
+ "id": "en_002_top5_tallest",
+ "format": "countdown",
+ "title": "Top 5 tallest buildings",
+ "header": "WORLD FACTS",
+ "data": {
+  "kicker": "TOP 5",
+  "title": [
+   "TALLEST BUILDINGS",
+   "ON EARTH"
+  ],
+  "unit": "m",
+  "style": "tower",
+  "items": [
+   {
+    "name": "Ping An Finance Center",
+    "value": 599
+   },
+   {
+    "name": "Makkah Clock Tower",
+    "value": 601
+   },
+   {
+    "name": "Shanghai Tower",
+    "value": 632
+   },
+   {
+    "name": "Merdeka 118",
+    "value": 679
+   },
+   {
+    "name": "Burj Khalifa",
+    "value": 828
+   }
+  ]
+ },
+ "beats": [
+  {
+   "say": "These are the five tallest buildings on Earth. Guess number one before we get there.",
+   "ask": "GUESS #1 IN THE COMMENTS",
+   "askY": 1300
+  },
+  {
+   "say": "Number five: Ping An Finance Center in Shenzhen, 599 meters."
+  },
+  {
+   "say": "Number four: the Makkah Clock Tower, 601 meters."
+  },
+  {
+   "say": "Number three: Shanghai Tower, 632 meters."
+  },
+  {
+   "say": "Number two: Merdeka 118 in Kuala Lumpur, 679 meters."
+  },
+  {
+   "say": "And number one: Burj Khalifa in Dubai. 828 meters, almost 150 meters taller than number two."
+  },
+  {
+   "say": "Would you go all the way to the top? Yes or no in the comments.",
+   "step": 5,
+   "ask": "YES OR NO?",
+   "askY": 1300,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "CTBUH via Britannica / Wikipedia: Burj Khalifa 828 m, Merdeka 118 678.9 m, Shanghai Tower 632 m, Makkah Royal Clock Tower 601 m, Ping An 599 m"
+ ],
+ "post": {
+  "text": "The world's 5 tallest buildings, ranked 🏙️ Did you guess #1? Would you go to the top?",
+  "hashtags": [
+   "skyscrapers",
+   "top5",
+   "architecture",
+   "burjkhalifa",
+   "worldfacts",
+   "didyouknow",
+   "dubai"
+  ]
+ }
+}

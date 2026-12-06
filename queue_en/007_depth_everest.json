@@ -1,0 +1,59 @@
+{
+ "id": "en_007_depth_everest",
+ "format": "depth",
+ "title": "Everest in the Mariana Trench",
+ "header": "WORLD FACTS",
+ "data": {
+  "title": [
+   "DROP EVEREST",
+   "INTO THE DEEPEST SEA"
+  ],
+  "top": {
+   "name": "Everest",
+   "value": 8849,
+   "label": "8,849 m"
+  },
+  "bottom": {
+   "name": "Challenger Deep",
+   "value": 10935,
+   "label": "≈10,935 m"
+  },
+  "punch": "PEAK STILL ~2 KM UNDERWATER"
+ },
+ "beats": [
+  {
+   "say": "What happens if you drop Mount Everest into the deepest part of the ocean?"
+  },
+  {
+   "say": "The Challenger Deep goes down about 10,935 meters."
+  },
+  {
+   "say": "Everest is 8,849 meters tall. So let's drop it in."
+  },
+  {
+   "say": "Its peak would still be about 2 kilometers underwater."
+  },
+  {
+   "say": "Would you dive all the way down there? Comment yes or no.",
+   "step": 3,
+   "ask": "WOULD YOU DIVE?",
+   "askY": 1300,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "NOAA via Live Science / IFLScience: Challenger Deep ≈10,935 m; Everest 8,849 m; summit ~2,084 m underwater"
+ ],
+ "post": {
+  "text": "Everest vs the Mariana Trench 🌊⛰️ Would you dive down there?",
+  "hashtags": [
+   "ocean",
+   "everest",
+   "marianatrench",
+   "science",
+   "didyouknow",
+   "worldfacts",
+   "deepsea"
+  ]
+ }
+}

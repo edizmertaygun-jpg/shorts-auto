@@ -1,0 +1,87 @@
+{
+ "id": "en_008_timeline_inventions",
+ "format": "timeline",
+ "title": "5 inventions that changed everything",
+ "header": "WORLD FACTS",
+ "data": {
+  "title": [
+   "5,500 YEARS",
+   "OF GAME-CHANGERS"
+  ],
+  "items": [
+   {
+    "date": "~3500 BC",
+    "name": "Wheel",
+    "obj": "wheel",
+    "color": "#f25f4c"
+   },
+   {
+    "date": "~105 AD",
+    "name": "Paper",
+    "obj": "paper",
+    "color": "#ff8906"
+   },
+   {
+    "date": "~1440",
+    "name": "Printing press",
+    "obj": "press",
+    "color": "#2cb67d"
+   },
+   {
+    "date": "1876",
+    "name": "Telephone",
+    "obj": "phone",
+    "color": "#3da9fc"
+   },
+   {
+    "date": "1983",
+    "name": "Internet",
+    "obj": "internet",
+    "color": "#7f5af0"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "say": "Five inventions. Five thousand five hundred years. Which one changed the world most?"
+  },
+  {
+   "say": "Around 3500 BC, the wheel."
+  },
+  {
+   "say": "Around 105 AD, paper in China."
+  },
+  {
+   "say": "Around 1440, Gutenberg's printing press."
+  },
+  {
+   "say": "1876, the telephone."
+  },
+  {
+   "say": "And on January first, 1983, the network that became today's internet switched on."
+  },
+  {
+   "say": "If you could keep only one, which would it be? Comment below.",
+   "step": 5,
+   "ask": "WHICH ONE WOULD YOU KEEP?",
+   "askY": 1520,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Scholastic / Live Science: wheel c. 3500 BC (Mesopotamia)",
+  "explainthatstuff / Britannica: Cai Lun paper 105 CE; Gutenberg press c. 1440; Bell telephone patent 1876; ARPANET adopted TCP/IP on 1 Jan 1983"
+ ],
+ "post": {
+  "text": "5 inventions, 5,500 years ⚙️📜📞🌐 If you could keep only ONE, which would it be?",
+  "hashtags": [
+   "inventions",
+   "history",
+   "technology",
+   "didyouknow",
+   "facts",
+   "timeline",
+   "internet"
+  ]
+ }
+}

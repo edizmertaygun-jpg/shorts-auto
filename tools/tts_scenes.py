@@ -20,7 +20,7 @@ def main():
     c = json.load(open(a.content, encoding="utf-8"))
     GAP, SENT = 0.6, 0.25            # pause between scenes / between sentences inside a scene
     pcs, lines, t, sr = [], [], 0.0, v.config.sample_rate
-    for sc in c["scenes"]:
+    for n, sc in enumerate(c.get("beats") or c["scenes"]):
         sents = [s for s in re.split(r"(?<=[.!?])\s+", sc["say"].strip()) if s]
         start, words = t, []
         for k, s in enumerate(sents):
@@ -33,8 +33,8 @@ def main():
                 s0 = t + L * acc / tot; acc += q; e0 = t + L * acc / tot
                 words.append({"w": w, "t0": round(s0, 3), "t1": round(e0 - 0.03, 3)})
             t += L + (SENT if k < len(sents) - 1 else 0)
-        lines.append({"id": sc["id"], "start": round(start, 3), "end": round(t, 3), "words": words})
-        t += GAP
+        lines.append({"id": sc.get("id", f"b{n}"), "start": round(start, 3), "end": round(t, 3), "words": words})
+        t += GAP + sc.get("hold", 0)
     dur = t - GAP + 0.2
     out = np.zeros(int(dur * sr) + sr // 4, dtype=np.float32)
     for t0, au in pcs: i = int(t0 * sr); out[i:i + len(au)] += au

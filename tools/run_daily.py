@@ -43,8 +43,10 @@ def main():
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     cj = os.path.join(ROOT, "content", "_today.json"); json.dump(c, open(cj, "w", encoding="utf-8"), ensure_ascii=False)
     if os.environ.get("VOICE") == "1": sh(sys.executable, "tools/tts_scenes.py", cj)
-    sh(sys.executable, "tools/plan_story.py", cj)
-    sh(sys.executable, "tools/sounddesign_story.py")
+    if c.get("format"):                                        # 10-format 3D engine (engine/fmt.js)
+        sh(sys.executable, "tools/fmt_plan.py", cj); sh(sys.executable, "tools/sounddesign_fmt.py")
+    else:
+        sh(sys.executable, "tools/plan_story.py", cj); sh(sys.executable, "tools/sounddesign_story.py")
     sh(sys.executable, "tools/render.py", "frames", "--scale", os.environ.get("SCALE", "1.0"), "--workers", "2")
     sh(sys.executable, "tools/finish.py", vid)
     post = c.get("post", {})

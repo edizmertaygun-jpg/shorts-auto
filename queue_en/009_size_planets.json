@@ -1,0 +1,83 @@
+{
+ "id": "en_009_size_planets",
+ "format": "size",
+ "title": "Earth vs Mars vs Moon",
+ "header": "SPACE FACTS",
+ "data": {
+  "title": [
+   "REAL SIZE",
+   "CHECK"
+  ],
+  "items": [
+   {
+    "name": "Earth",
+    "size": 1,
+    "label": "12,742 km",
+    "colors": [
+     "#2a6db5",
+     "#3f8f4a",
+     "#8a7a4a",
+     "#ffffff"
+    ]
+   },
+   {
+    "name": "Mars",
+    "size": 0.532,
+    "label": "6,779 km",
+    "colors": [
+     "#b5542c",
+     "#8a3a1c",
+     "#d9844f",
+     "#6b2a14"
+    ]
+   },
+   {
+    "name": "Moon",
+    "size": 0.273,
+    "label": "3,474 km",
+    "colors": [
+     "#9a9a9a",
+     "#6e6e6e",
+     "#bcbcbc",
+     "#585858"
+    ]
+   }
+  ]
+ },
+ "beats": [
+  {
+   "say": "Earth, Mars and the Moon, at their real sizes."
+  },
+  {
+   "say": "Earth is about 12,742 kilometers wide."
+  },
+  {
+   "say": "Mars? Only about half of that. 6,779 kilometers."
+  },
+  {
+   "say": "And the Moon is just 3,474. Smaller than you thought?",
+   "ask": "SMALLER THAN YOU THOUGHT?",
+   "askY": 1560
+  },
+  {
+   "say": "Which planet should we compare next? Comment, and follow for more.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "NASA planetary fact sheets: Earth mean diameter 12,742 km, Mars 6,779 km, Moon 3,474 km"
+ ],
+ "post": {
+  "text": "Earth vs Mars vs the Moon, true scale 🌍🔴🌕 Which planet next?",
+  "hashtags": [
+   "space",
+   "planets",
+   "mars",
+   "moon",
+   "astronomy",
+   "didyouknow",
+   "science"
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "en_001_quiz_japan",
+ "format": "quiz",
+ "title": "Guess the country: Japan",
+ "header": "GEO QUIZ",
+ "data": {
+  "country": "Japan",
+  "options": [
+   "Philippines",
+   "Japan",
+   "New Zealand"
+  ],
+  "answer": 1,
+  "side": "#bc002d",
+  "title": [
+   "GUESS THE COUNTRY",
+   "FROM ITS SHAPE"
+  ]
+ },
+ "beats": [
+  {
+   "say": "Can you guess this country from its shape alone? Most people get it wrong."
+  },
+  {
+   "say": "Is it A, the Philippines? B, Japan? Or C, New Zealand?",
+   "ask": "COMMENT A, B OR C",
+   "askY": 1060
+  },
+  {
+   "say": "You have three seconds.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's Japan! And here's a twist. A 2023 recount found Japan has 14,125 islands, more than double the old count."
+  },
+  {
+   "say": "Did you get it right? Comment your answer, and follow for tomorrow's quiz.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "NPR / Japan Times / nippon.com: GSI 2023 recount 14,125 islands (was 6,852 since 1987)"
+ ],
+ "post": {
+  "text": "Only 1 in 3 get this right 👀 Which country is this? Comment A, B or C before the answer!",
+  "hashtags": [
+   "quiz",
+   "geography",
+   "guessthecountry",
+   "japan",
+   "didyouknow",
+   "worldfacts",
+   "trivia"
+  ]
+ }
+}

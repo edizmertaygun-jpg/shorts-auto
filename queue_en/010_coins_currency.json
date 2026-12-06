@@ -1,0 +1,86 @@
+{
+ "id": "en_010_coins_currency",
+ "format": "stacks",
+ "title": "Most valuable currency",
+ "header": "MONEY FACTS",
+ "data": {
+  "unit": "coin",
+  "dark": false,
+  "hi": "#ffd24a",
+  "bg": [
+   "#05140c",
+   "#0f3d24"
+  ],
+  "title": [
+   "THE MOST VALUABLE",
+   "CURRENCY",
+   "isn't the dollar"
+  ],
+  "items": [
+   {
+    "name": "Kuwaiti dinar",
+    "value": 3.25,
+    "label": "$3.25",
+    "color": "#e6c35c"
+   },
+   {
+    "name": "Bahraini dinar",
+    "value": 2.65,
+    "label": "$2.65",
+    "color": "#d9b14a"
+   },
+   {
+    "name": "Omani rial",
+    "value": 2.6,
+    "label": "$2.60",
+    "color": "#c9a23f"
+   },
+   {
+    "name": "US dollar",
+    "value": 1.0,
+    "label": "$1.00",
+    "color": "#b8c2cc"
+   }
+  ]
+ },
+ "beats": [
+  {
+   "say": "The most valuable currency in the world isn't the dollar, the euro, or the pound."
+  },
+  {
+   "say": "It's the Kuwaiti dinar. One dinar is worth about $3.25."
+  },
+  {
+   "say": "Then the Bahraini dinar, about $2.65."
+  },
+  {
+   "say": "The Omani rial, about $2.60."
+  },
+  {
+   "say": "And the US dollar? Just one."
+  },
+  {
+   "say": "How much is your currency worth in dollars? Tell us in the comments.",
+   "step": 4,
+   "ask": "WHAT'S YOURS WORTH?",
+   "askY": 1520,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "SoFi (US Treasury FiscalData), Aug 2026: 1 KWD = 3.25 USD",
+  "capital.com / LiteFinance 2026: BHD ≈ 2.65, OMR ≈ 2.60 USD"
+ ],
+ "post": {
+  "text": "The world's most valuable currency isn't the dollar 💰 How much is YOUR currency worth?",
+  "hashtags": [
+   "money",
+   "currency",
+   "finance",
+   "didyouknow",
+   "worldfacts",
+   "kuwait",
+   "facts"
+  ]
+ }
+}

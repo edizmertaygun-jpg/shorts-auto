@@ -1,0 +1,72 @@
+{
+ "id": "en_003_vs_vatican_russia",
+ "format": "versus",
+ "title": "Smallest vs largest country",
+ "header": "WORLD FACTS",
+ "data": {
+  "left": {
+   "label": "SMALLEST",
+   "name": "VATICAN",
+   "value": "0.44 km²",
+   "flag": [
+    "#ffe000",
+    "#ffffff"
+   ],
+   "vertical": true,
+   "size": 0.06,
+   "bg": "#ffd400",
+   "ink": "#111"
+  },
+  "right": {
+   "label": "LARGEST",
+   "name": "RUSSIA",
+   "value": "17.1M km²",
+   "flag": [
+    "#ffffff",
+    "#0039a6",
+    "#d52b1e"
+   ],
+   "size": 1,
+   "bg": "#d52b1e",
+   "ink": "#fff"
+  },
+  "verdict": "≈39 MILLION × BIGGER"
+ },
+ "beats": [
+  {
+   "say": "The smallest country in the world, versus the largest. The gap is insane."
+  },
+  {
+   "say": "Vatican City covers just 0.44 square kilometers."
+  },
+  {
+   "say": "Russia covers more than 17 million."
+  },
+  {
+   "say": "That makes Russia almost 39 million times bigger."
+  },
+  {
+   "say": "Which two countries should we compare next? Tell us in the comments.",
+   "step": 3,
+   "ask": "WHICH ONES NEXT?",
+   "askY": 1520,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Britannica: Vatican City 0.44 km², Russia almost 39 million times bigger",
+  "CIA World Factbook / Wikipedia: Russia 17,098,242 km²"
+ ],
+ "post": {
+  "text": "Smallest country vs largest country 🇻🇦🆚🇷🇺 Which two should we compare next?",
+  "hashtags": [
+   "vatican",
+   "russia",
+   "geography",
+   "worldfacts",
+   "didyouknow",
+   "maps",
+   "versus"
+  ]
+ }
+}

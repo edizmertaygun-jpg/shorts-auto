@@ -1,0 +1,58 @@
+{
+ "id": "en_005_older_oxford",
+ "format": "older",
+ "title": "Oxford vs the Aztec Empire",
+ "header": "HISTORY QUIZ",
+ "data": {
+  "left": {
+   "name": "Oxford",
+   "sub": "University",
+   "obj": "castle",
+   "year": "1096"
+  },
+  "right": {
+   "name": "Aztec",
+   "sub": "Empire",
+   "obj": "pyramid",
+   "year": "1325"
+  },
+  "answer": 0
+ },
+ "beats": [
+  {
+   "say": "Which is older: Oxford University, or the Aztec Empire?"
+  },
+  {
+   "say": "Oxford, in England. Or the Aztecs, in Mexico.",
+   "ask": "COMMENT YOUR ANSWER",
+   "askY": 1030
+  },
+  {
+   "say": "Lock in your answer.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's Oxford! Teaching there began by 1096. The Aztec capital, Tenochtitlan, was founded in 1325."
+  },
+  {
+   "say": "That's 229 years later. Did you get it right? Follow for more.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Smithsonian / Britannica: teaching at Oxford by 1096; Tenochtitlán founded c. 1325"
+ ],
+ "post": {
+  "text": "Most people get this wrong 🤯 Oxford or the Aztec Empire, which is older? Answer before the reveal!",
+  "hashtags": [
+   "history",
+   "quiz",
+   "oxford",
+   "aztec",
+   "didyouknow",
+   "historyfacts",
+   "mindblown"
+  ]
+ }
+}
