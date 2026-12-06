@@ -14,22 +14,28 @@ permissions:
   contents: write
 
 env:
+  TR_VOICE_PATH: tr/tr_TR/dfki/medium/tr_TR-dfki-medium
   MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/media/
 
 jobs:
   make-and-post:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-
-      - name: Üret (kuyruktan sıradaki konu)
-        run: python tools/run_daily.py
-
+      - run: pip install -r requirements.txt piper-tts && python -m playwright install --with-deps chromium
+      - name: Türkçe ses modeli
+        run: |
+          mkdir -p models
+          for e in onnx onnx.json; do curl -sSL -o models/tr_TR-voice.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/${TR_VOICE_PATH}.$e"; done
+          ls -la models
+      - name: Üret (sıradaki Türkçe çizgi hikâye)
+        env:
+          TR_VOICE: models/tr_TR-voice.onnx
+        run: python tools/cartoon_daily.py
       - name: Videoyu kaydet (media dalı)
         env:
           GH_TOKEN: ${{ github.token }}
