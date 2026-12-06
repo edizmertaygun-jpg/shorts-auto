@@ -1,0 +1,5 @@
+token_len: 203 uid_len: 17
+account: {"id": "17841405495699367", "followers_count": 96771, "media_count": 2, "username": "ai.batuhan"}
+publish_limit: {"data": [{"quota_usage": 1, "config": {"quota_total": 100, "quota_duration": 86400}}]}
+permissions: {"data": [{"permission": "pages_show_list", "status": "granted"}, {"permission": "instagram_basic", "status": "granted"}, {"permission": "instagram_content_publish", "status": "granted"}, {"permission": "pages_read_engagement", "status": "granted"}, {"permission": "public_profile", "status": "granted"}]}
+latest: {"data": [{"id": "18150206521576893", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DgnKUMahQb5/", "timestamp": "2026-12-06T15:20:23+0000"}, {"id": "18363174751173648", "media_type": "VIDEO", "permalink": "https://www.instagram.com/reel/DgmlTMJN9SU/", "timestamp": "2026-12-06T09:57:00+0000"}], "paging": {"cursors": {"before": "QVFIVGtfVzNYdmdIaUhENFd4RGtBXzRSVmFJRlJsOW1YT1E5bm1ROTNKUV9JcTczUjljejNYaWpLQnc0d29GWGRwOWxCemNreVkteHBhNXQ1dTl0cS1rWk1B", "after": "QVFIVE0xcUMyY05sMlZA5WlA4TEl0dVNtaGg2c204ZAkU1M1hqZA2E4WWc4WDhFT3lyVktLdmJKdVVYTjZAHTlM3Q0tBSEVYWVAzamx3MEhWYVV3UVZAURFZAXN0pn"}}}
