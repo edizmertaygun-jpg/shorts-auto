@@ -7,6 +7,7 @@
 
 Çıktılar: out/<id>.mp4, out/caption.txt, out/video_url.txt, out/item_id.txt
 Ortam: SCALE (varsayılan 1.0), MEDIA_BASE_URL (video herkese açık adresi, sonu / ile biter)
+       QUEUE_DIR (varsayılan queue) · VOICE=1 ise sahnelerin "say" satırları Piper ile seslendirilir (tools/tts_scenes.py)
 """
 import argparse, glob, json, os, shutil, subprocess, sys
 
@@ -33,7 +34,7 @@ def main():
     if a.item: path = a.item
     else:
         done = set(posted())
-        todo = [f for f in sorted(glob.glob(os.path.join(ROOT, "queue", "*.json"))) if json.load(open(f))["id"] not in done]
+        todo = [f for f in sorted(glob.glob(os.path.join(ROOT, os.environ.get("QUEUE_DIR", "queue"), "*.json"))) if json.load(open(f))["id"] not in done]
         if not todo: sys.exit("Kuyruk boş: yeni konular eklenmeli (queue/*.json).")
         path = todo[0]
     c = json.load(open(path, encoding="utf-8")); vid = c["id"]
@@ -41,6 +42,7 @@ def main():
     for d in ("work", "out"):                                  # temiz başla (eski kareler videoya karışmasın)
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True); os.makedirs(os.path.join(ROOT, d), exist_ok=True)
     cj = os.path.join(ROOT, "content", "_today.json"); json.dump(c, open(cj, "w", encoding="utf-8"), ensure_ascii=False)
+    if os.environ.get("VOICE") == "1": sh(sys.executable, "tools/tts_scenes.py", cj)
     sh(sys.executable, "tools/plan_story.py", cj)
     sh(sys.executable, "tools/sounddesign_story.py")
     sh(sys.executable, "tools/render.py", "frames", "--scale", os.environ.get("SCALE", "1.0"), "--workers", "2")

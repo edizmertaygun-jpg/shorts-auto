@@ -1,7 +1,7 @@
 name: en-daily-short
 
-# İkinci hesap (@ai.batuhan): İngilizce çizgi hikâyeler. Türkçe hattan (daily.yml) tamamen ayrı:
-# hikâyeler cartoon/stories/en_*, video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
+# İkinci hesap (@ai.batuhan): İngilizce 3D dünya/genel kültür videoları (küre şablonu, Piper seslendirme).
+# Türkçe hattan (daily.yml) tamamen ayrı: konular queue_en/*.json, video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
 on:
   schedule:
     # paylaşım 16:00 / 21:00 / 02:00 TR (13:00 / 18:00 / 23:00 UTC, ABD öğlen-akşam). Üretim ~47 dk, 70 dk önce başlar.
@@ -28,8 +28,8 @@ permissions:
 env:
   EN_VOICE_PATH: en/en_US/ryan/high/en_US-ryan-high
   MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/media-en/
-  STORY_PREFIX: en
-  TTS_SCRIPT: tools/tts_en.py
+  QUEUE_DIR: queue_en
+  VOICE: "1"
 
 jobs:
   make-and-post:
@@ -46,10 +46,10 @@ jobs:
           mkdir -p models
           for e in onnx onnx.json; do curl -sSL -o models/en_US-voice.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/${EN_VOICE_PATH}.$e"; done
           ls -la models
-      - name: Render (next English story)
+      - name: Render (next English 3D topic)
         env:
           EN_VOICE: models/en_US-voice.onnx
-        run: python tools/cartoon_daily.py
+        run: python tools/run_daily.py
       - name: Save video (media-en branch)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +58,7 @@ jobs:
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           mkdir /tmp/media && git -C /tmp/media init -q -b media-en && git -C /tmp/media remote add origin "$REMOTE"
           cp "out/$ID.mp4" out/caption.txt /tmp/media/
-          cp cartoon/out/qa_sheet.jpg /tmp/media/ 2>/dev/null || true
+          cp out/qa_sheet.jpg /tmp/media/ 2>/dev/null || true
           cd /tmp/media
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
           git add . && git commit -q -m "video $ID" && git push -q -f origin media-en

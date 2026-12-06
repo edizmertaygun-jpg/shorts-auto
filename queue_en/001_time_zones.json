@@ -1,0 +1,51 @@
+{
+ "id": "en_001_time_zones",
+ "template": "story",
+ "lang": "en",
+ "title": "The country with the most time zones",
+ "header": "WORLD FACTS",
+ "source": "Sources: Guinness World Records · timeanddate.com",
+ "sources": [
+  "Guinness World Records: Country with the most time zones — France, 12 (13 for part of the year)",
+  "timeanddate.com: France 12 time zones; Russia and USA 11 each; Tahiti UTC-10, Réunion UTC+4, New Caledonia UTC+11",
+  "Wikipedia: List of time zones by country (France 12, 13 incl. Antarctic claim); Time in China (single UTC+8 zone, spans ~5 geographic zones)",
+  "Statista: UK 9 time zones incl. overseas territories; Guinness: China largest country in one time zone (since 1949)"
+ ],
+ "post": {
+  "text": "Not Russia. Not the USA. The country with the most time zones is... France. 🌍⏰ Which fact surprised you most?",
+  "hashtags": ["didyouknow", "worldfacts", "geography", "timezones", "france", "facts", "learnontiktok", "mindblown"]
+ },
+ "scenes": [
+  {"id": "s1", "kind": "headline", "focus": {"lon": 60, "lat": 35, "dist": 520}, "heat": 0,
+   "lines": [["THE COUNTRY WITH", "#ffffff", 84], ["THE MOST", "#ffffff", 100], ["TIME ZONES", "#ffc933", 150], ["IS NOT RUSSIA", "#ff5a3c", 104]],
+   "say": "Which country has the most time zones? It's not Russia. And it's not the USA."},
+  {"id": "s2", "kind": "stat", "viz": "rank", "focus": {"lon": 2.3, "lat": 46.5, "dist": 330}, "heat": 0,
+   "marker": {"lon": 2.35, "lat": 48.86, "label": "PARIS"},
+   "kicker": "MOST TIME ZONES", "from": 0, "value": 12, "decimals": 0, "sep": false, "prefix": "", "suffix": "", "note": "France · world record",
+   "rank": [["France", 12], ["Russia", 11], ["USA", 11]], "hi": 0,
+   "say": "It's France. Twelve time zones, more than any other country on Earth."},
+  {"id": "s3", "kind": "place", "focus": {"lon": -149.5, "lat": -17.6, "dist": 260}, "heat": 0,
+   "marker": {"lon": -149.4, "lat": -17.65, "label": "TAHITI"},
+   "name": "Tahiti", "sub": "FRENCH POLYNESIA · PACIFIC", "badges": ["PART OF FRANCE", "UTC −10"],
+   "say": "How? Tahiti, in the middle of the Pacific, is part of France. In winter, when it's noon in Paris, it's one in the morning in Tahiti."},
+  {"id": "s4", "kind": "place", "focus": {"lon": 55.5, "lat": -21.1, "dist": 260}, "heat": 0,
+   "marker": {"lon": 55.53, "lat": -21.12, "label": "RÉUNION"},
+   "name": "Réunion", "sub": "INDIAN OCEAN", "badges": ["PART OF FRANCE", "UTC +4"],
+   "say": "Réunion, in the Indian Ocean, is France too."},
+  {"id": "s5", "kind": "place", "focus": {"lon": 165.6, "lat": -24.8, "dist": 260}, "heat": 0,
+   "marker": {"lon": 166.45, "lat": -22.27, "label": "NEW CALEDONIA"},
+   "name": "New Caledonia", "sub": "SOUTH PACIFIC · NEAR AUSTRALIA", "badges": ["PART OF FRANCE", "UTC +11"],
+   "say": "So is New Caledonia, near Australia. Add the Caribbean islands and South America, and you get twelve."},
+  {"id": "s6", "kind": "stat", "viz": "rank", "focus": {"lon": 100, "lat": 55, "dist": 620}, "heat": 0,
+   "kicker": "THE RUNNERS-UP", "from": 0, "value": 11, "decimals": 0, "sep": false, "prefix": "", "suffix": "", "note": "Russia and the USA tie",
+   "rank": [["Russia", 11], ["USA", 11], ["UK", 9]], "hi": 0,
+   "say": "Russia and the United States tie for second, with eleven each. The UK has nine."},
+  {"id": "s7", "kind": "place", "focus": {"lon": 104, "lat": 35, "dist": 420}, "heat": 0,
+   "marker": {"lon": 116.4, "lat": 39.9, "label": "BEIJING"},
+   "name": "China", "sub": "BEIJING TIME · UTC +8", "badges": ["SPANS 5 GEOGRAPHIC ZONES", "USES JUST ONE CLOCK"],
+   "say": "And China? It is almost as wide as the US, but the whole country runs on just one time zone."},
+  {"id": "s8", "kind": "outro", "focus": {"lon": 2.3, "lat": 46.5, "dist": 600}, "heat": 0,
+   "cta": "FOLLOW", "sub": "World facts in 60 seconds",
+   "say": "Which one surprised you the most? Follow for more world facts."}
+ ]
+}
