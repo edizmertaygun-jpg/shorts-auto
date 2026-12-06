@@ -1,0 +1,32 @@
+name: fetch-sfx
+
+# Openverse API'den CC0 + freesound ses efektlerini indirir, cartoon/sfx/ altına kaynak listesiyle commit eder.
+on:
+  workflow_dispatch:
+    inputs:
+      per_kind:
+        description: "Her efekt türünden kaç dosya"
+        default: "1"
+      kinds:
+        description: "Virgüllü tür listesi (boş = hepsi)"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/fetch_sfx.py --per-kind "${{ inputs.per_kind }}" --kinds "${{ inputs.kinds }}"
+      - name: Commit
+        run: |
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add cartoon/sfx
+          git diff --cached --quiet && { echo "değişiklik yok"; exit 0; }
+          git commit -q -m "sfx: Openverse (freesound, CC0) efektleri ve kaynak listesi"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
