@@ -100,3 +100,11 @@ jobs:
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
           git add posted.json && git commit -q -m "posted $(cat out/item_id.txt)"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+      - name: YouTube'a yükle (@çizgitarih, Shorts)
+        if: ${{ github.event_name == 'schedule' || inputs.dry == false }}
+        continue-on-error: true          # YouTube hatası Instagram paylaşımını etkilemesin
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt

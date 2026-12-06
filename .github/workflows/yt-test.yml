@@ -1,0 +1,24 @@
+name: yt-test
+
+# YouTube bağlantı denemesi: media dalındaki son videoyu LİSTE DIŞI (unlisted) yükler.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: media, path: media }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          V=$(ls media/*.mp4 | head -1); echo "video: $V"
+          ID=$(basename "$V" .mp4); python3 -c "import json;p=json.load(open('cartoon/stories/$ID/post.json'));print(p.get('text',''));print();print(' '.join('#'+t for t in p.get('hashtags',[])))" > cap.txt || echo "Deneme #Shorts" > cap.txt
+          python tools/publish_youtube.py --video "$V" --caption-file cap.txt --privacy unlisted
