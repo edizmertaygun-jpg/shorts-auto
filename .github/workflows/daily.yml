@@ -2,13 +2,20 @@ name: daily-short
 
 on:
   schedule:
-    - cron: "0 9 * * *"        # her gün 12:00 (Türkiye saati)
+    # paylaşım 10:00 / 15:00 / 20:00 (Türkiye, UTC+3); üretim ~40 dk sürdüğü için 45 dk önce başlar (cron UTC)
+    - cron: "15 6 * * *"
+    - cron: "15 11 * * *"
+    - cron: "15 16 * * *"
   workflow_dispatch:           # elle de çalıştırılabilir
     inputs:
       dry:
         description: "Yalnızca video üret, Instagram'a yükleme"
         type: boolean
         default: true
+
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
 
 permissions:
   contents: write
