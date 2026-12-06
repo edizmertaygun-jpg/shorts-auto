@@ -2,10 +2,11 @@ name: daily-short
 
 on:
   schedule:
-    # paylaşım 10:00 / 15:00 / 20:00 (Türkiye, UTC+3). Üretim ~47 dk sürer: 70 dk önce başlar, bitince saati bekler (cron UTC)
-    - cron: "50 5 * * *"
-    - cron: "50 10 * * *"
-    - cron: "50 15 * * *"
+    # paylaşım 10:00 / 15:00 / 20:00 (Türkiye, UTC+3). Üretim ~50-60 dk, GitHub zamanlayıcısı 30-40 dk gecikebilir:
+    # ~2 saat önce başlar, bitince tam saati bekler (cron UTC; :00 yoğunluğundan kaçmak için :07)
+    - cron: "7 5 * * *"
+    - cron: "7 10 * * *"
+    - cron: "7 15 * * *"
   workflow_dispatch:           # elle de çalıştırılabilir
     inputs:
       dry:
@@ -27,7 +28,7 @@ env:
 jobs:
   make-and-post:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -73,7 +74,7 @@ jobs:
           now = d.datetime.now(d.timezone.utc)
           for h in (7, 12, 17):
               t = now.replace(hour=h, minute=0, second=0, microsecond=0)
-              if d.timedelta(0) < t - now < d.timedelta(minutes=100):
+              if d.timedelta(0) < t - now < d.timedelta(minutes=180):
                   print("bekleniyor:", t); time.sleep((t - now).total_seconds()); break
           else:
               print("bekleme yok, hemen paylaşılıyor")
