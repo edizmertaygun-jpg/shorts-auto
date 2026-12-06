@@ -72,8 +72,8 @@ export function build(E) {
   E.label(T.sign("RADARANGE · 1947", { bg: "#2b2633", fg: "#ffd86a", border: "#ffd86a", size: 120 }), 3.2, 0.55, [SX, 3.1, -3.45]);
   R.ruler = E.group(null, [SX - 0.75, 0, -1.4]);
   E.box(0.06, 1.8, 0.06, E.mat("#b8262e"), [0, 0, 0], { parent: R.ruler }); E.box(0.3, 0.05, 0.06, E.mat("#b8262e"), [0, 1.78, 0], { parent: R.ruler }); E.box(0.3, 0.05, 0.06, E.mat("#b8262e"), [0, 0.0, 0], { parent: R.ruler });
-  R.hLbl = E.label(T.sign("1,8 m", { bg: "#b8262e", fg: "#ffffff", border: "#ffffff", size: 190 }), 0.8, 0.32, [SX - 1.25, 1.0, -1.35]);
-  R.wLbl = E.label(T.sign("340 kg", { bg: "#2b2633", fg: "#ffd86a", border: "#ffd86a", size: 180 }), 0.9, 0.34, [SX, 0.3, -1.33]);
+  R.hLbl = E.label(T.sign("1,8 m", { bg: "#b8262e", fg: "#ffffff", border: "#ffffff", size: 190 }), 0.8, 0.32, [SX - 1.25, 1.9, -1.35]);
+  R.wLbl = E.label(T.sign("340 kg", { bg: "#2b2633", fg: "#ffd86a", border: "#ffd86a", size: 180 }), 0.9, 0.34, [SX - 1.25, 1.45, -1.33]);
   S.hangLamp(SX, 7, -1.2, { col: "#c9a24a", i: 8 });
   // ---- mutfak (x = KX) ----
   E.ground(T.tiles("#f3d9d9", "#d9a8a8", 6), 30, 0.25, [KX, -0.015, 0]);
