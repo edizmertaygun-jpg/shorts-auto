@@ -1,0 +1,109 @@
+{
+  "id": "turkiye_en_yuksek_10_dag",
+  "template": "countdown",
+  "title": "Türkiye'nin en yüksek 10 dağı",
+  "short_title": "TÜRKİYE'NİN EN YÜKSEK 10 DAĞI",
+  "unit": "m",
+  "max_value": 5137,
+  "hook": "Türkiye'nin en yüksek dağı, ikincisinden bin metreden fazla yüksek! İşte ilk on.",
+  "items": [
+    {
+      "rank": 10,
+      "name": "Medetsiz",
+      "place": "Bolkar Dağları",
+      "value": 3524,
+      "approx": true,
+      "say": "On: Bolkar'daki Medetsiz. Yaklaşık {v} metre.",
+      "theme": "jagged_dusk"
+    },
+    {
+      "rank": 9,
+      "name": "Tendürek",
+      "place": "Ağrı",
+      "value": 3584,
+      "approx": true,
+      "say": "Dokuz: Ağrı'nın yanındaki volkan Tendürek. Yaklaşık {v}.",
+      "theme": "volcano_cold"
+    },
+    {
+      "rank": 8,
+      "name": "İhtiyar Şahap",
+      "place": "Van",
+      "value": 3684,
+      "approx": true,
+      "say": "Sekiz: Van'daki İhtiyar Şahap. Yaklaşık {v}.",
+      "theme": "jagged_rock"
+    },
+    {
+      "rank": 7,
+      "name": "Aladağlar",
+      "place": "Niğde",
+      "value": 3767,
+      "approx": true,
+      "say": "Yedi: Niğde'deki Aladağlar. Yaklaşık {v}.",
+      "theme": "limestone"
+    },
+    {
+      "rank": 6,
+      "name": "Küçük Ağrı",
+      "place": "Iğdır",
+      "value": 3896,
+      "approx": false,
+      "say": "Altı: Büyük Ağrı'nın kardeşi Küçük Ağrı, {v} metre.",
+      "theme": "twin_cone"
+    },
+    {
+      "rank": 5,
+      "name": "Erciyes",
+      "place": "Kayseri",
+      "value": 3917,
+      "approx": false,
+      "say": "Beş: İç Anadolu'nun devi Erciyes, {v} metre.",
+      "theme": "volcano_crater"
+    },
+    {
+      "rank": 4,
+      "name": "Kaçkar",
+      "place": "Rize",
+      "value": 3932,
+      "approx": false,
+      "say": "Dört: Kaçkar. Zirvesi Artvin sınırında, {v} metre.",
+      "theme": "green_alpine"
+    },
+    {
+      "rank": 3,
+      "name": "Süphan",
+      "place": "Bitlis",
+      "value": 4058,
+      "approx": false,
+      "say": "Üç: Bitlis'teki dev volkan Süphan, {v} metre.",
+      "theme": "cone_sunset"
+    },
+    {
+      "rank": 2,
+      "name": "Cilo Dağı",
+      "place": "Hakkari",
+      "value": 4135,
+      "approx": false,
+      "say": "İki: Hakkari'deki Cilo, {v} metre. Zirvelerinde buzullar var!",
+      "theme": "glacier_peaks"
+    },
+    {
+      "rank": 1,
+      "name": "Ağrı Dağı",
+      "place": "Iğdır · Ağrı",
+      "value": 5137,
+      "approx": false,
+      "say": "Bir: Ağrı Dağı, {v} metre! Zirvesi yıl boyunca buzla kaplı. Türkiye'nin çatısı!",
+      "theme": "ararat"
+    }
+  ],
+  "outro": "Sence en güzel dağ hangisi? Yorumlara yaz, takip et!",
+  "sources": [
+    "Ağrı 5.137 m — CNN Türk (Ağrı Dağı haberi)",
+    "Cilo/Uludoruk 4.135 m — Nihayet Dergi/Gzt, GeoNames; Süphan 4.058 m — Wikipedia, GeoNames",
+    "Kaçkar 3.932 m (zirve Artvin sınırında) — Wikipedia, Webtekno; Erciyes 3.917 m — Sorubak; Küçük Ağrı 3.896 m — Wikipedia",
+    "Aladağlar/Kızılkaya 3.767, İhtiyar Şahap/Başet 3.684, Tendürek 3.584 — Wikipedia 'List of mountains in Turkey'; Medetsiz 3.524 — Wikipedia",
+    "Not: 7-10. sıradaki yükseklikler kaynaklara göre birkaç yüz metre oynayabildiği için videoda 'yaklaşık' denir."
+  ]
+}

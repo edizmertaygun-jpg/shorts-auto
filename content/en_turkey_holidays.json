@@ -1,0 +1,318 @@
+{
+ "id": "en_turkey_holiday_spots",
+ "template": "story",
+ "lang": "en",
+ "title": "Turkey's best holiday spots",
+ "header": "TRAVEL WATCH · TURKEY",
+ "highlight": "turkey",
+ "source": "Sources: FEE Blue Flag 2026 · UNESCO · IUGS",
+ "scenes": [
+  {
+   "id": "s1",
+   "kind": "headline",
+   "dur": 5,
+   "focus": {
+    "lon": 33,
+    "lat": 38,
+    "dist": 235
+   },
+   "heat": 0,
+   "lines": [
+    [
+     "ONLY TWO COUNTRIES",
+     "#ffffff",
+     84
+    ],
+    [
+     "HAVE MORE",
+     "#ffffff",
+     84
+    ],
+    [
+     "BLUE FLAG BEACHES",
+     "#ffc933",
+     92
+    ],
+    [
+     "THAN TURKEY",
+     "#ffffff",
+     124
+    ]
+   ],
+   "say": "Only two countries have more Blue Flag beaches than Turkey. Here's the holiday route."
+  },
+  {
+   "id": "s2",
+   "kind": "stat",
+   "viz": "rank",
+   "dur": 5,
+   "focus": {
+    "lon": 32,
+    "lat": 37,
+    "dist": 235
+   },
+   "heat": 0,
+   "kicker": "BLUE FLAG BEACHES · 2026",
+   "from": 0,
+   "value": 580,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "",
+   "note": "Turkey ranks 3rd in the world",
+   "rank": [
+    [
+     "Spain",
+     677
+    ],
+    [
+     "Greece",
+     624
+    ],
+    [
+     "Turkey",
+     580
+    ]
+   ],
+   "hi": 2,
+   "sync": {
+    "counter": "Five"
+   },
+   "say": "Five hundred eighty Turkish beaches fly the Blue Flag. Third in the world."
+  },
+  {
+   "id": "s3",
+   "kind": "stat",
+   "viz": "rank",
+   "dur": 5,
+   "focus": {
+    "lon": 31,
+    "lat": 37,
+    "dist": 205
+   },
+   "heat": 0,
+   "marker": {
+    "lon": 30.7,
+    "lat": 36.9,
+    "label": "ANTALYA"
+   },
+   "kicker": "ANTALYA · BLUE FLAG BEACHES",
+   "from": 0,
+   "value": 232,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "",
+   "note": "most of any Turkish province",
+   "rank": [
+    [
+     "Antalya",
+     232
+    ],
+    [
+     "Muğla",
+     113
+    ],
+    [
+     "İzmir",
+     60
+    ]
+   ],
+   "hi": 0,
+   "sync": {
+    "counter": "Two"
+   },
+   "say": "Stop one, Antalya. Two hundred thirty-two Blue Flag beaches, the most of any province."
+  },
+  {
+   "id": "s4",
+   "kind": "stat",
+   "viz": "rank",
+   "dur": 5,
+   "focus": {
+    "lon": 28,
+    "lat": 37.4,
+    "dist": 205
+   },
+   "heat": 0,
+   "marker": {
+    "lon": 27.6,
+    "lat": 37.1,
+    "label": "MUĞLA"
+   },
+   "kicker": "MUĞLA · BLUE FLAG BEACHES",
+   "from": 0,
+   "value": 113,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "",
+   "note": "Bodrum · Marmaris · Fethiye",
+   "rank": [
+    [
+     "Antalya",
+     232
+    ],
+    [
+     "Muğla",
+     113
+    ],
+    [
+     "İzmir",
+     60
+    ]
+   ],
+   "hi": 1,
+   "sync": {
+    "counter": "One"
+   },
+   "say": "Stop two, Muğla. Bodrum, Marmaris, Fethiye. One hundred thirteen Blue Flag beaches."
+  },
+  {
+   "id": "s5",
+   "kind": "stat",
+   "viz": "rank",
+   "dur": 5,
+   "focus": {
+    "lon": 27.4,
+    "lat": 38.2,
+    "dist": 205
+   },
+   "heat": 0,
+   "marker": {
+    "lon": 27.1,
+    "lat": 38.4,
+    "label": "İZMİR"
+   },
+   "kicker": "İZMİR · BLUE FLAG BEACHES",
+   "from": 0,
+   "value": 60,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "",
+   "note": "Çeşme · Alaçatı",
+   "rank": [
+    [
+     "Antalya",
+     232
+    ],
+    [
+     "Muğla",
+     113
+    ],
+    [
+     "İzmir",
+     60
+    ]
+   ],
+   "hi": 2,
+   "sync": {
+    "counter": "Sixty"
+   },
+   "say": "Stop three, İzmir. Çeşme and Alaçatı. Sixty Blue Flag beaches."
+  },
+  {
+   "id": "s6",
+   "kind": "place",
+   "dur": 6,
+   "focus": {
+    "lon": 29.4,
+    "lat": 38,
+    "dist": 205
+   },
+   "heat": 0,
+   "marker": {
+    "lon": 29.12,
+    "lat": 37.92,
+    "label": "PAMUKKALE"
+   },
+   "name": "Pamukkale",
+   "sub": "WHITE TERRACES · DENİZLİ",
+   "badges": [
+    "UNESCO WORLD HERITAGE · 1988",
+    "FIRST 100 GEOLOGICAL SITES"
+   ],
+   "sync": {
+    "badges": [
+     "UNESCO",
+     "hundred"
+    ]
+   },
+   "say": "Then Pamukkale. UNESCO World Heritage since nineteen eighty-eight. One of the world's first hundred geological heritage sites."
+  },
+  {
+   "id": "s7",
+   "kind": "place",
+   "dur": 6,
+   "focus": {
+    "lon": 34.2,
+    "lat": 38.5,
+    "dist": 205
+   },
+   "heat": 0,
+   "marker": {
+    "lon": 34.83,
+    "lat": 38.64,
+    "label": "CAPPADOCIA"
+   },
+   "name": "Cappadocia",
+   "sub": "FAIRY CHIMNEYS · ROCK VALLEYS",
+   "badges": [
+    "UNESCO · CULTURE + NATURE",
+    "FIRST 100 GEOLOGICAL SITES"
+   ],
+   "sync": {
+    "badges": [
+     "UNESCO-listed",
+     "nature."
+    ]
+   },
+   "say": "And Cappadocia. Fairy chimneys, rock valleys, and UNESCO-listed for both culture and nature."
+  },
+  {
+   "id": "s8",
+   "kind": "stat",
+   "viz": "dots",
+   "dot": "star",
+   "dur": 6,
+   "focus": {
+    "lon": 33,
+    "lat": 39,
+    "dist": 285
+   },
+   "heat": 0,
+   "kicker": "UNESCO WORLD HERITAGE SITES",
+   "from": 0,
+   "value": 22,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": " in Turkey",
+   "note": "from Göbeklitepe to Troy to Cappadocia",
+   "sync": {
+    "counter": "twenty-two"
+   },
+   "say": "Turkey has twenty-two UNESCO World Heritage Sites. Holidays and history, in one country."
+  },
+  {
+   "id": "s9",
+   "kind": "outro",
+   "dur": 4,
+   "focus": {
+    "lon": 33,
+    "lat": 38,
+    "dist": 260
+   },
+   "heat": 0,
+   "cta": "FOLLOW",
+   "sub": "World stories, explained in 50 seconds",
+   "say": "Which would you visit first? Comment, and follow for more."
+  }
+ ],
+ "sources": [
+  "FEE Blue Flag 2026 (Turkey 580 beaches, 3rd after Spain 677 and Greece 624; Antalya 232, Muğla 113, İzmir 60): gzt.com, ulusal.com.tr, tgrthaber.com",
+  "UNESCO WHC list: Hierapolis-Pamukkale inscribed 1988; Turkey has 22 sites (2025 Sardis); Pamukkale and Cappadocia are mixed sites (KTB)",
+  "IUGS First 100 Geological Heritage Sites includes Pamukkale and Cappadocia (cumhuriyet.com.tr)"
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "id": "en_elnino_2026_12",
+ "template": "story",
+ "lang": "en",
+ "title": "The strongest El Niño on record",
+ "header": "WORLD WATCH · DEC 2026",
+ "source": "Source: WMO El Niño/La Niña update, 3 Dec 2026",
+ "scenes": [
+  {
+   "id": "s1",
+   "kind": "headline",
+   "dur": 5.5,
+   "focus": {
+    "lon": -140,
+    "lat": 2,
+    "dist": 430
+   },
+   "heat": 0.9,
+   "marker": true,
+   "lines": [
+    [
+     "THE STRONGEST",
+     "#ffffff",
+     100
+    ],
+    [
+     "EL NIÑO",
+     "#ffc933",
+     190
+    ],
+    [
+     "EVER RECORDED",
+     "#ffffff",
+     98
+    ]
+   ],
+   "caption": "The strongest El Niño ever recorded is here. And it peaks this winter.",
+   "say": "The strongest El Niño ever recorded is here. And it peaks this winter."
+  },
+  {
+   "id": "s2",
+   "kind": "stat",
+   "viz": "years",
+   "dur": 5.0,
+   "focus": {
+    "lon": -150,
+    "lat": 8,
+    "dist": 520
+   },
+   "heat": 0.7,
+   "kicker": "STRONGEST SINCE RECORDS BEGAN",
+   "from": 2026,
+   "value": 1950,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "",
+   "note": "No El Niño since then has been stronger",
+   "caption": "Since modern records began in nineteen fifty, nothing has matched it.",
+   "say": "Since modern records began in nineteen fifty, nothing has matched it.",
+   "sync": {
+    "counter": "records"
+   }
+  },
+  {
+   "id": "s3",
+   "kind": "stat",
+   "viz": "gauge",
+   "gmax": 4,
+   "dur": 6.0,
+   "focus": {
+    "lon": -125,
+    "lat": 0,
+    "dist": 380
+   },
+   "heat": 1.0,
+   "marker": true,
+   "kicker": "PACIFIC SEA SURFACE, DEC–FEB FORECAST",
+   "from": 0,
+   "value": 3.6,
+   "decimals": 1,
+   "sep": false,
+   "prefix": "+",
+   "suffix": "°C",
+   "note": "above normal: a record",
+   "caption": "The central Pacific is forecast to run three point six degrees Celsius above normal. A record.",
+   "say": "The central Pacific is forecast to run three point six degrees Celsius above normal. A record.",
+   "sync": {
+    "counter": "three"
+   }
+  },
+  {
+   "id": "s4",
+   "kind": "stat",
+   "viz": "gauge",
+   "gmax": 10,
+   "dur": 5.0,
+   "focus": {
+    "lon": -135,
+    "lat": -4,
+    "dist": 400
+   },
+   "heat": 1.0,
+   "kicker": "BELOW THE SURFACE",
+   "from": 0,
+   "value": 8,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": "°C+",
+   "note": "warmer than average in parts of the Pacific",
+   "caption": "Deeper down, parts of the ocean are more than eight degrees warmer than average.",
+   "say": "Deeper down, parts of the ocean are more than eight degrees warmer than average.",
+   "sync": {
+    "counter": "eight"
+   }
+  },
+  {
+   "id": "s5",
+   "kind": "bars",
+   "dur": 6.5,
+   "focus": {
+    "lon": -60,
+    "lat": 15,
+    "dist": 720
+   },
+   "heat": 0.8,
+   "title": "CHANCE EL NIÑO CONTINUES",
+   "bars": [
+    [
+     "Through Mar 2027",
+     "~100%",
+     1.0
+    ],
+    [
+     "Feb – Apr 2027",
+     "90%",
+     0.9
+    ],
+    [
+     "Mar – May 2027",
+     "80%",
+     0.8
+    ]
+   ],
+   "caption": "The World Meteorological Organization sees near-certainty it lasts through March, with eighty percent odds into May.",
+   "say": "The World Meteorological Organization sees near-certainty it lasts through March, with eighty percent odds into May.",
+   "sync": {
+    "bars": [
+     "near-certainty",
+     "March,",
+     "eighty"
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "kind": "icons",
+   "dur": 5.5,
+   "focus": {
+    "lon": 20,
+    "lat": 10,
+    "dist": 760
+   },
+   "heat": 0.6,
+   "title": "EXPECT MORE EXTREMES",
+   "icons": [
+    [
+     "sun",
+     "EXTREME HEAT"
+    ],
+    [
+     "rain",
+     "FLOODS"
+    ],
+    [
+     "dry",
+     "DROUGHT"
+    ]
+   ],
+   "caption": "That raises the risk of extreme heat, floods, and droughts worldwide.",
+   "say": "That raises the risk of extreme heat, floods, and droughts worldwide.",
+   "sync": {
+    "icons": [
+     "heat,",
+     "floods,",
+     "droughts"
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "kind": "stat",
+   "viz": "dots",
+   "dur": 6.0,
+   "focus": {
+    "lon": 80,
+    "lat": 10,
+    "dist": 900
+   },
+   "heat": 0.5,
+   "kicker": "ADDITIONAL PEOPLE AT RISK",
+   "from": 0,
+   "value": 49,
+   "decimals": 0,
+   "sep": false,
+   "prefix": "",
+   "suffix": " million",
+   "note": "could face acute food insecurity by end of 2027",
+   "caption": "It could push forty-nine million more people into acute hunger by the end of twenty twenty-seven.",
+   "say": "It could push forty-nine million more people into acute hunger by the end of twenty twenty-seven.",
+   "sync": {
+    "counter": "forty-nine"
+   }
+  },
+  {
+   "id": "s8",
+   "kind": "headline",
+   "dur": 5.0,
+   "focus": {
+    "lon": -100,
+    "lat": 15,
+    "dist": 520
+   },
+   "heat": 1.0,
+   "lines": [
+    [
+     "2027",
+     "#ffc933",
+     230
+    ],
+    [
+     "COULD BE THE",
+     "#ffffff",
+     92
+    ],
+    [
+     "WARMEST YEAR",
+     "#ffffff",
+     118
+    ],
+    [
+     "ON RECORD",
+     "#ff5a3c",
+     132
+    ]
+   ],
+   "caption": "And twenty twenty-seven could be the warmest year on record.",
+   "say": "And twenty twenty-seven could be the warmest year on record."
+  },
+  {
+   "id": "s9",
+   "kind": "outro",
+   "dur": 4.5,
+   "focus": {
+    "lon": -150,
+    "lat": 5,
+    "dist": 600
+   },
+   "heat": 0.8,
+   "cta": "FOLLOW",
+   "sub": "World stories, explained in 50 seconds",
+   "caption": "Follow for more world stories.",
+   "say": "Follow for more world stories."
+  }
+ ],
+ "sources": [
+  "WMO, 'Record-breaking El Niño set to continue until at least March 2027', 3 Dec 2026 (near-100% through March 2027; 90% Feb-Apr; 80% Mar-May)",
+  "Down To Earth / WMO: record +3.6°C forecast for Dec 2026-Feb 2027; strongest since at least 1950",
+  "Reuters via TimesLive, 3 Dec 2026: subsurface >8°C warmer; additional 49 million in acute food insecurity by end of 2027",
+  "Al Jazeera, 3 Dec 2026: peak in December-January; 2027 'potential to be warmest on record' (WMO Sec-Gen Saulo, via AAP)"
+ ]
+}
