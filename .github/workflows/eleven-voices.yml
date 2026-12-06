@@ -1,0 +1,29 @@
+name: eleven-voices
+
+# ElevenLabs ses kütüphanesinden Türkçe anlatıcı önizlemeleri indirir (kredi harcamaz) ya da seçilen sesi hesaba ekler.
+on:
+  workflow_dispatch:
+    inputs:
+      add:
+        description: "Hesaba eklenecek ses: VOICE_ID:PUBLIC_OWNER_ID (boş = önizleme listesi)"
+        default: ""
+      n:
+        description: "Kaç aday"
+        default: "12"
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python tools/eleven_voices.py --n "${{ inputs.n }}" --add "${{ inputs.add }}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.add == '' }}
+        with:
+          name: voices
+          path: out/voices

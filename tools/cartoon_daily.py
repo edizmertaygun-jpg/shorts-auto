@@ -53,6 +53,9 @@ def main():
     for d in ("work", "frames", "out"): shutil.rmtree(os.path.join(CART, d), ignore_errors=True); os.makedirs(os.path.join(CART, d))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     for f in ("script.txt", "story.js"): shutil.copy(os.path.join(sd, f), os.path.join(CART, f))
+    # ElevenLabs: seriye göre ses (ELEVEN_VOICE_YO / ELEVEN_VOICE_TR), yoksa ELEVEN_VOICE_ID
+    ev = os.environ.get("ELEVEN_VOICE_" + sid.split("_")[0].upper(), "").strip()
+    if ev: os.environ["ELEVEN_VOICE_ID"] = ev
     sh(sys.executable, os.environ.get("TTS_SCRIPT", "tools/tts_tr.py"), CART)
     # efektleri nominal zamandan gerçek zamana taşı
     words = json.load(open(os.path.join(CART, "work", "words.json"), encoding="utf-8"))

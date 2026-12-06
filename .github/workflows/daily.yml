@@ -43,6 +43,12 @@ jobs:
       - name: Üret (sıradaki Türkçe çizgi hikâye)
         env:
           TR_VOICE: models/tr_TR-voice.onnx
+          # ElevenLabs anahtarı varsa onu kullanır, yoksa/hata olursa Piper'a düşer
+          TTS_SCRIPT: tools/tts_eleven.py
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVEN_VOICE_ID: ${{ vars.ELEVEN_VOICE_ID }}
+          ELEVEN_VOICE_YO: ${{ vars.ELEVEN_VOICE_YO }}
+          ELEVEN_VOICE_TR: ${{ vars.ELEVEN_VOICE_TR }}
         run: python tools/cartoon_daily.py
       - name: Videoyu kaydet (media dalı)
         env:
