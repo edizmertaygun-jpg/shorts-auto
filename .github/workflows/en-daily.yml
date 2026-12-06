@@ -1,0 +1,96 @@
+name: en-daily-short
+
+# İkinci hesap (@ai.batuhan): İngilizce çizgi hikâyeler. Türkçe hattan (daily.yml) tamamen ayrı:
+# hikâyeler cartoon/stories/en_*, video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
+on:
+  schedule:
+    # paylaşım 16:00 / 21:00 / 02:00 TR (13:00 / 18:00 / 23:00 UTC, ABD öğlen-akşam). Üretim ~47 dk, 70 dk önce başlar.
+    - cron: "50 11 * * *"
+    - cron: "50 16 * * *"
+    - cron: "50 21 * * *"
+  push:
+    branches: [main]
+    paths: [".github/en-test"]   # bu dosya değişince deneme videosu üretilir (yükleme yok)
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Only render, do not post to Instagram"
+        type: boolean
+        default: true
+
+concurrency:
+  group: en-daily-short
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  EN_VOICE_PATH: en/en_US/ryan/high/en_US-ryan-high
+  MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/media-en/
+  STORY_PREFIX: en
+  TTS_SCRIPT: tools/tts_en.py
+
+jobs:
+  make-and-post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt piper-tts && python -m playwright install --with-deps chromium
+      - name: English voice model
+        run: |
+          mkdir -p models
+          for e in onnx onnx.json; do curl -sSL -o models/en_US-voice.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/${EN_VOICE_PATH}.$e"; done
+          ls -la models
+      - name: Render (next English story)
+        env:
+          EN_VOICE: models/en_US-voice.onnx
+        run: python tools/cartoon_daily.py
+      - name: Save video (media-en branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID=$(cat out/item_id.txt)
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          mkdir /tmp/media && git -C /tmp/media init -q -b media-en && git -C /tmp/media remote add origin "$REMOTE"
+          cp "out/$ID.mp4" out/caption.txt /tmp/media/
+          cp cartoon/out/qa_sheet.jpg /tmp/media/ 2>/dev/null || true
+          cd /tmp/media
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add . && git commit -q -m "video $ID" && git push -q -f origin media-en
+          sleep 20
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-en
+          path: |
+            out/*.mp4
+            out/caption.txt
+      - name: Wait for posting time (16:00 / 21:00 / 02:00 TR)
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          python - <<'PY'
+          import datetime as d, time
+          now = d.datetime.now(d.timezone.utc)
+          for h in (13, 18, 23):
+              t = now.replace(hour=h, minute=0, second=0, microsecond=0)
+              if d.timedelta(0) < t - now < d.timedelta(minutes=100):
+                  print("waiting:", t); time.sleep((t - now).total_seconds()); break
+          else:
+              print("no wait, posting now")
+          PY
+      - name: Post to Instagram (@ai.batuhan)
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry == false) }}
+        env:
+          IG_TOKEN: ${{ secrets.IG2_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG2_USER_ID }}
+        run: |
+          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt
+          python tools/run_daily.py --mark "$(cat out/item_id.txt)"
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add posted.json && git commit -q -m "posted $(cat out/item_id.txt)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done

@@ -1,0 +1,38 @@
+name: ig2-check
+# IG2_TOKEN'ın @ai.batuhan'a erişimini sınar; sonucu (token olmadan) diag dalına yazar.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/ig2-check.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Graph API checks
+        env:
+          TOK: ${{ secrets.IG2_TOKEN }}
+          UID: ${{ secrets.IG2_USER_ID }}
+        run: |
+          python3 - <<'PY' > result.txt
+          import os, json, urllib.request, urllib.parse, urllib.error
+          tok, uid = os.environ["TOK"], os.environ["UID"]
+          def get(path, **p):
+              p["access_token"] = tok
+              try:
+                  with urllib.request.urlopen(f"https://graph.facebook.com/v21.0/{path}?" + urllib.parse.urlencode(p), timeout=30) as r: return json.load(r)
+              except urllib.error.HTTPError as e: return {"HTTP": e.code, "body": e.read().decode()[:400]}
+          print("token_len:", len(tok), "uid_len:", len(uid))
+          print("account:", json.dumps(get(uid, fields="username,followers_count,media_count")))
+          print("publish_limit:", json.dumps(get(f"{uid}/content_publishing_limit", fields="config,quota_usage")))
+          print("permissions:", json.dumps(get("me/permissions")))
+          PY
+          sed -i "s/${TOK:-__none__}/<redacted>/g" result.txt; cat result.txt
+      - name: Save result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/d && cp result.txt /tmp/d/ && cd /tmp/d && git init -q -b diag
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add . && git commit -q -m diag && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" diag

@@ -5,6 +5,7 @@
   python tools/cartoon_daily.py --story tr_001_eyfel
 Çıktı: out/<id>.mp4, out/caption.txt, out/video_url.txt, out/item_id.txt
 Ortam: SCALE (0.75), TR_VOICE (Piper modeli), MEDIA_BASE_URL
+       STORY_PREFIX (tr | en, varsayılan tr) · TTS_SCRIPT (varsayılan tools/tts_tr.py; İngilizce: tools/tts_en.py)
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys
 
@@ -35,14 +36,14 @@ def main():
     done = set(json.load(open(POSTED))) if os.path.exists(POSTED) else set()
     if a.story: sid = a.story
     else:
-        todo = [os.path.basename(d) for d in sorted(glob.glob(os.path.join(CART, "stories", "tr_*"))) if os.path.basename(d) not in done]
+        todo = [os.path.basename(d) for d in sorted(glob.glob(os.path.join(CART, "stories", os.environ.get("STORY_PREFIX", "tr") + "_*"))) if os.path.basename(d) not in done]
         if not todo: sys.exit("Kuyruk boş: cartoon/stories/ altına yeni hikâye eklenmeli.")
         sid = todo[0]
     sd = os.path.join(CART, "stories", sid); print("hikâye:", sid)
     for d in ("work", "frames", "out"): shutil.rmtree(os.path.join(CART, d), ignore_errors=True); os.makedirs(os.path.join(CART, d))
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     for f in ("script.txt", "story.js"): shutil.copy(os.path.join(sd, f), os.path.join(CART, f))
-    sh(sys.executable, "tools/tts_tr.py", CART)
+    sh(sys.executable, os.environ.get("TTS_SCRIPT", "tools/tts_tr.py"), CART)
     # efektleri nominal zamandan gerçek zamana taşı
     words = json.load(open(os.path.join(CART, "work", "words.json"), encoding="utf-8"))
     js = open(os.path.join(sd, "story.js"), encoding="utf-8").read()

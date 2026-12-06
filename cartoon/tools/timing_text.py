@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """cizgi-short (sessiz sürüm) · senaryo metninden kelime zamanları üretir (ses dosyası yok).
-Kullanım: python timing_text.py <proje>
+Kullanım: python timing_text.py <proje> [--en]   (--en: İngilizce hece sayımı)
 Girdi : <proje>/script.txt        Çıktı: work/words.json, work/phrases.json
 Okuma hızı: hece başına SYL sn + noktalama payı. Zamanlama tahminidir; altyazı bu hızla akar.
 """
@@ -11,7 +11,12 @@ VOW = set("aeıioöuüâîûAEIİOÖUÜ")
 def syl(w):
     d = sum(c.isdigit() for c in w)
     return 2 * d + 1 if d else max(1, sum(c in VOW for c in w))
+def syl_en(w):
+    w = re.sub(r"\d", "aa", w.lower()); g = re.findall(r"[aeiouy]+", w)
+    return max(1, len(g) - (1 if w.rstrip(".,!?;:'\"").endswith("e") and len(g) > 1 else 0))
 def main():
+    global syl
+    if "--en" in sys.argv: sys.argv.remove("--en"); syl = syl_en
     proj = os.path.abspath(sys.argv[1]); work = os.path.join(proj, "work"); os.makedirs(work, exist_ok=True)
     sw = re.split(r"\s+", open(os.path.join(proj, "script.txt"), encoding="utf-8").read().strip())
     t, words = PAD0, []
