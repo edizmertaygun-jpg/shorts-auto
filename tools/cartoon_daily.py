@@ -83,6 +83,7 @@ def main():
     cap = post.get("text", post.get("title", "")).strip() + "\n\n" + tags
     open(os.path.join(ROOT, "out", "caption.txt"), "w", encoding="utf-8").write(cap.strip() + "\n")
     open(os.path.join(ROOT, "out", "item_id.txt"), "w").write(sid)
+    open(os.path.join(ROOT, "out", "title.txt"), "w", encoding="utf-8").write(post.get("title", ""))
     open(os.path.join(ROOT, "out", "video_url.txt"), "w").write(os.environ.get("MEDIA_BASE_URL", "") + sid + ".mp4")
     print("hazır:", "out/" + sid + ".mp4")
 

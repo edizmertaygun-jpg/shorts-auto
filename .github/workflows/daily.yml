@@ -107,4 +107,4 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt
+        run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt --title "$(cat out/title.txt 2>/dev/null)"
