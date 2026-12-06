@@ -49,15 +49,12 @@ jobs:
         run: |
           ID=$(cat out/item_id.txt)
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
-          if git ls-remote --exit-code --heads "$REMOTE" media >/dev/null 2>&1; then
-            git clone --depth 1 -b media "$REMOTE" /tmp/media
-          else
-            mkdir /tmp/media && git -C /tmp/media init -q -b media && git -C /tmp/media remote add origin "$REMOTE"
-          fi
+          # media dalı her seferinde sıfırdan: yalnızca son video tutulur (depo büyümez)
+          mkdir /tmp/media && git -C /tmp/media init -q -b media && git -C /tmp/media remote add origin "$REMOTE"
           cp "out/$ID.mp4" /tmp/media/
           cd /tmp/media
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
-          git add . && git commit -q -m "video $ID" && git push -q origin media
+          git add . && git commit -q -m "video $ID" && git push -q -f origin media
           sleep 20
 
       - name: Videoyu yükle (artifact, her zaman)
