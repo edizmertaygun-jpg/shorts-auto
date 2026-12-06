@@ -1,0 +1,26 @@
+name: voice-test
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install piper-tts numpy && sudo apt-get install -y ffmpeg
+      - name: Modelleri indir
+        run: |
+          mkdir -p models
+          for v in fahrettin dfki fettah; do for e in onnx onnx.json; do
+            curl -sSL -o models/tr_TR-$v-medium.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/$v/medium/tr_TR-$v-medium.$e"; done; done
+          ls -la models
+      - name: Örnek sesler
+        run: |
+          mkdir -p /tmp/p && echo "Bir adam Eyfel Kulesi'ni sattı. Ama kule hiç onun olmadı. Paris, bin dokuz yüz yirmi beş. Dolandırıcı Victor Lustig bir gazete okuyor." > /tmp/p/script.txt
+          mkdir -p samples
+          for v in fahrettin dfki fettah; do python tools/tts_tr.py /tmp/p --voice models/tr_TR-$v-medium.onnx && ffmpeg -v error -y -i /tmp/p/work/voice.wav -b:a 96k samples/ses_$v.mp3; done
+      - name: Örnekleri kaydet
+        run: |
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout -b samples && git add samples && git commit -q -m "voice samples" && git push -f -q origin samples
