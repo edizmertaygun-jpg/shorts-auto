@@ -4,6 +4,17 @@ on:
   schedule:
     - cron: "0 9 * * *"        # her gün 12:00 (Türkiye saati)
   workflow_dispatch:           # elle de çalıştırılabilir
+    inputs:
+      dry:
+        description: "Yalnızca video üret, Instagram'a yükleme"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/media/
 
 jobs:
   make-and-post:
@@ -15,11 +26,42 @@ jobs:
         with: { python-version: "3.12" }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-      # 1) sıradaki konuyu seç, 2) videoyu üret, 3) yükle (adımlar hazır olunca açılacak)
-      - name: Üret
+
+      - name: Üret (kuyruktan sıradaki konu)
         run: python tools/run_daily.py
+
+      - name: Videoyu kaydet (media dalı)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID=$(cat out/item_id.txt)
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads "$REMOTE" media >/dev/null 2>&1; then
+            git clone --depth 1 -b media "$REMOTE" /tmp/media
+          else
+            mkdir /tmp/media && git -C /tmp/media init -q -b media && git -C /tmp/media remote add origin "$REMOTE"
+          fi
+          cp "out/$ID.mp4" /tmp/media/
+          cd /tmp/media
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add . && git commit -q -m "video $ID" && git push -q origin media
+          sleep 20
+
+      - name: Videoyu yükle (artifact, her zaman)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            out/*.mp4
+            out/caption.txt
+
       - name: Instagram'a yükle
+        if: ${{ github.event_name == 'schedule' || inputs.dry == false }}
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        run: python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt
+        run: |
+          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt
+          python tools/run_daily.py --mark "$(cat out/item_id.txt)"
+          git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
+          git add posted.json && git commit -q -m "posted $(cat out/item_id.txt)" && git push -q

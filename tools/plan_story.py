@@ -54,7 +54,7 @@ def main():
                 d = (b - a) * w / tot
                 words.append({"w": tok, "f0": round(t), "f1": round(t + d), "seg": sc["id"]}); t += d
         f += n
-    tl = {"fps": FPS, "w": 1080, "h": 1920, "frames": f, "template": "story", "entry": "engine/story.html",
+    tl = {"fps": FPS, "w": 1080, "h": 1920, "frames": f, "template": "story", "entry": "engine/story.html", "highlight": c.get("highlight"),
           "title": c["title"], "header": c["header"], "source": c["source"], "segments": segs, "words": words}
     json.dump(tl, open(os.path.join(ROOT, "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"timeline.json (story): {f} kare · {f/FPS:.1f} sn · {len(segs)} sahne · {len(words)} altyazı kelimesi")
