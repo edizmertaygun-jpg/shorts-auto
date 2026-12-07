@@ -1,0 +1,59 @@
+{
+ "id": "en_011_quiz_sweden",
+ "format": "quiz",
+ "title": "Guess the country: Sweden",
+ "header": "GEO QUIZ",
+ "data": {
+  "country": "Sweden",
+  "options": [
+   "Sweden",
+   "Norway",
+   "Finland"
+  ],
+  "answer": 0,
+  "side": "#005b99",
+  "title": [
+   "GUESS THE COUNTRY",
+   "FROM ITS SHAPE"
+  ]
+ },
+ "beats": [
+  {
+   "say": "This country switched sides of the road in a single morning. Can you name it?"
+  },
+  {
+   "say": "Is it A, Sweden? B, Norway? Or C, Finland?",
+   "ask": "COMMENT A, B OR C",
+   "askY": 1170
+  },
+  {
+   "say": "You have three seconds.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's Sweden! On September 3, 1967, at 5 in the morning, everyone moved from the left to the right. In a 1955 vote, 83 percent had said no."
+  },
+  {
+   "say": "Which side does your country drive on? Left or right? Comment below.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Wikipedia, Dagen H (https://en.wikipedia.org/wiki/Dagen_H): 3 Sept 1967, 05:00, left to right; 1955 referendum 83% to keep left",
+  "Popular Science (https://www.popsci.com/technology/sweden-switch-sides-of-road/): 4:50 a.m. stop, 83 percent against the switch",
+  "99% Invisible, H-Day (https://99percentinvisible.org/episode/h-day/): 4:50 a.m. changeover"
+ ],
+ "post": {
+  "text": "This country switched sides of the road in ONE morning 🚗↔️ Sweden, Norway or Finland? Comment A, B or C, and tell us: does your country drive on the left or the right?",
+  "hashtags": [
+   "quiz",
+   "geography",
+   "guessthecountry",
+   "sweden",
+   "didyouknow",
+   "worldfacts",
+   "trivia"
+  ]
+ }
+}
