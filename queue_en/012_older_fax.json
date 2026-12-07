@@ -1,0 +1,61 @@
+{
+ "id": "en_012_older_fax",
+ "format": "older",
+ "title": "Fax machine vs telephone",
+ "header": "HISTORY QUIZ",
+ "data": {
+  "left": {
+   "name": "Telephone",
+   "sub": "Bell's patent",
+   "obj": "smartphone",
+   "year": "1876"
+  },
+  "right": {
+   "name": "Fax machine",
+   "sub": "Bain's patent",
+   "obj": "paper",
+   "year": "1843"
+  },
+  "answer": 1
+ },
+ "beats": [
+  {
+   "say": "Which is older: the telephone, or the fax machine?"
+  },
+  {
+   "say": "Careful. This one fools almost everyone.",
+   "ask": "PHONE OR FAX?",
+   "askY": 720
+  },
+  {
+   "say": "Lock in your answer.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's the fax! Scottish inventor Alexander Bain patented an early version in 1843. Bell's telephone patent came in 1876."
+  },
+  {
+   "say": "That's 33 years later. Have you ever sent a fax? Yes or no?",
+   "step": 3,
+   "ask": "EVER SENT A FAX?",
+   "askY": 720,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "HowStuffWorks (https://electronics.howstuffworks.com/gadgets/fax/history-of-fax.htm) and EBSCO (https://www.ebsco.com/research-starters/history/alexander-bain/): Scottish inventor Alexander Bain patented his facsimile device on 27 May 1843",
+  "Britannica (https://britannica.com/question/When-was-the-telephone-patented) and DocsTeach / US National Archives (https://docsteach.org/documents/document/drawing-for-improvements-in-telegraphy): Bell telephone patent granted 7 March 1876"
+ ],
+ "post": {
+  "text": "Telephone or fax machine: which is older? 📠☎️ Answer before the reveal! And be honest, have you ever sent a fax?",
+  "hashtags": [
+   "history",
+   "quiz",
+   "technology",
+   "inventions",
+   "didyouknow",
+   "historyfacts",
+   "mindblown"
+  ]
+ }
+}
