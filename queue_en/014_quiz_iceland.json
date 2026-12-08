@@ -1,0 +1,58 @@
+{
+ "id": "en_014_quiz_iceland",
+ "format": "quiz",
+ "title": "Guess the country: Iceland",
+ "header": "GEO QUIZ",
+ "data": {
+  "country": "Iceland",
+  "options": [
+   "Ireland",
+   "Iceland",
+   "New Zealand"
+  ],
+  "answer": 1,
+  "side": "#02529c",
+  "title": [
+   "GUESS THE COUNTRY",
+   "FROM ITS SHAPE"
+  ]
+ },
+ "beats": [
+  {
+   "say": "Until 2025, this country had no wild mosquitoes. Can you name it?"
+  },
+  {
+   "say": "Is it A, Ireland? B, Iceland? Or C, New Zealand?",
+   "ask": "COMMENT A, B OR C",
+   "askY": 1170
+  },
+  {
+   "say": "You have three seconds.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's Iceland! In October 2025, an insect fan north of Reykjavik caught the first 3 found in the wild. His trap? Ropes soaked in red wine."
+  },
+  {
+   "say": "How bad are mosquitoes where you live, from 1 to 10? Comment your country and score.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "NPR, 22 Oct 2025 (https://www.npr.org/2025/10/22/nx-s1-5582748/iceland-mosquitoes-first-time): three Culiseta annulata (two female, one male) in Kjós, north of Reykjavík, first seen 16 October on a red wine ribbon; earlier ones only in airplanes",
+  "Thisclaimer, 10 Oct 2026 (https://thisclaimer.com/2026/10/10/mosquitoes-found-in-iceland-first-time/): three caught 16-18 October 2025 on red-wine-soaked ropes; none confirmed living outdoors before"
+ ],
+ "post": {
+  "text": "Until 2025 this country had NO wild mosquitoes 🦟 Ireland, Iceland or New Zealand? Comment A, B or C, then rate the mosquitoes where you live from 1 to 10!",
+  "hashtags": [
+   "quiz",
+   "geography",
+   "guessthecountry",
+   "iceland",
+   "didyouknow",
+   "worldfacts",
+   "trivia"
+  ]
+ }
+}
