@@ -23,7 +23,7 @@ m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
 af = f"loudnorm=I=-14:TP=-1:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
 dst = os.path.join(out, slug + ".mp4")
 subprocess.run([ff(), "-v", "error", "-y", "-framerate", "30", "-i", os.path.join(proj, "frames", "f%05d.jpg"), "-i", mix,
-    "-af", af, "-ar", "48000", "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+    "-af", af, "-ar", "48000", "-vf", "scale=1080:1920:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
     "-c:a", "aac", "-b:a", "192k", "-shortest", dst], check=True)
 # 2) kalite kontrol: donma / siyah kare + ses seviyesi
 q = subprocess.run([ff(), "-hide_banner", "-i", dst, "-vf", "freezedetect=n=0.002:d=0.4,blackdetect=d=0.1:pix_th=0.06", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
