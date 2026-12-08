@@ -1,0 +1,62 @@
+{
+ "id": "en_015_older_sharks",
+ "format": "older",
+ "title": "Sharks vs trees",
+ "header": "NATURE QUIZ",
+ "data": {
+  "left": {
+   "name": "Sharks",
+   "sub": "Ocean hunters",
+   "obj": "fish",
+   "objColor": "#8fa3b8",
+   "year": "≈450M years"
+  },
+  "right": {
+   "name": "Trees",
+   "sub": "First forests",
+   "obj": "tree",
+   "year": "≈385M years"
+  },
+  "answer": 0
+ },
+ "beats": [
+  {
+   "say": "Which came first on Earth: sharks, or trees?"
+  },
+  {
+   "say": "Think carefully. Most people pick the wrong one.",
+   "ask": "SHARKS OR TREES?",
+   "askY": 720
+  },
+  {
+   "say": "Lock in your answer.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's sharks! The oldest shark-like scales are about 450 million years old. The first trees came about 385 million years ago."
+  },
+  {
+   "say": "That's a 65 million year head start. Did you pick sharks or trees? Be honest.",
+   "step": 3,
+   "ask": "BE HONEST!",
+   "askY": 720,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "BBC Discover Wildlife, 12 Feb 2026 (https://www.discoverwildlife.com/prehistoric-life/are-sharks-older-than-trees): sharks as a group about 450 million years (isolated scales), trees 385 million years",
+  "Live Science (https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees): shark-like dermal denticles about 450 million years ago, trees 380-390 million years ago; the shark lineage goes back further than trees (modern sharks are younger)"
+ ],
+ "post": {
+  "text": "Sharks or trees: which came first? 🦈🌳 Answer before the reveal, and be honest, did you get it right?",
+  "hashtags": [
+   "sharks",
+   "nature",
+   "quiz",
+   "science",
+   "didyouknow",
+   "ocean",
+   "mindblown"
+  ]
+ }
+}
