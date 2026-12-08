@@ -1,0 +1,66 @@
+{
+ "id": "en_013_dyk_black_hole",
+ "format": "didyouknow",
+ "title": "The closest black hole to Earth",
+ "header": "SPACE NEWS",
+ "data": {
+  "kicker": "NEW RECORD",
+  "obj": "globe",
+  "objColor": "#ff8a1f",
+  "glow": "rgba(255,110,20,.6)",
+  "bg": [
+   "#020208",
+   "#1b0f3a"
+  ],
+  "big": [
+   "GAIA BH21",
+   "CLOSEST CONFIRMED BLACK HOLE"
+  ],
+  "facts": [
+   "650 light-years from Earth",
+   "As heavy as 10 Suns",
+   "Only 60 km wide"
+  ]
+ },
+ "beats": [
+  {
+   "say": "Astronomers just found a black hole closer to Earth than any confirmed before."
+  },
+  {
+   "say": "Meet Gaia BH21. It was hiding in a new map of our galaxy, released this December."
+  },
+  {
+   "say": "It's 650 light years away. The old record was about 1,560."
+  },
+  {
+   "say": "It's as heavy as 10 Suns."
+  },
+  {
+   "say": "But it's only 60 kilometers wide. And another one, not confirmed yet, may be even closer."
+  },
+  {
+   "say": "If you could visit it safely, would you go? Yes or no?",
+   "step": 4,
+   "ask": "WOULD YOU GO?",
+   "askY": 1125,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "ESA, Gaia DR4: Black holes, 2 Dec 2026 (https://www.cosmos.esa.int/web/gaia/dr4-black-holes): Gaia BH21, 650 light-years, closest known, about 10 solar masses, event horizon 60 km, dormant",
+  "Live Science, 6 Dec 2026 (https://www.livescience.com/space/black-holes/closest-black-hole-to-earth-uncovered-in-record-breaking-map-of-milky-way-stars-space-photo-of-the-week): same figures, about 1,000 light-years closer than Gaia BH1; Gaia BH27 (420 light-years) is an unreviewed preprint",
+  "Wikipedia, Gaia BH1 (https://en.wikipedia.org/wiki/Gaia_BH1): previous record, about 1,560 light-years"
+ ],
+ "post": {
+  "text": "Astronomers just found the closest confirmed black hole to Earth 🕳️ 10 Suns packed into 60 km. If you could visit it safely, would you go? Yes or no?",
+  "hashtags": [
+   "space",
+   "blackhole",
+   "astronomy",
+   "gaia",
+   "sciencenews",
+   "didyouknow",
+   "universe"
+  ]
+ }
+}
