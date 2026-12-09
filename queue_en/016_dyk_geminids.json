@@ -1,0 +1,66 @@
+{
+ "id": "en_016_dyk_geminids",
+ "format": "didyouknow",
+ "title": "The Geminids: shooting stars from an asteroid",
+ "header": "SPACE NEWS",
+ "data": {
+  "kicker": "LOOK UP",
+  "obj": "gem",
+  "objColor": "#9c8f86",
+  "glow": "rgba(90,160,255,.55)",
+  "bg": [
+   "#020208",
+   "#10244a"
+  ],
+  "big": [
+   "GEMINIDS",
+   "PEAK NIGHT: DECEMBER 13-14"
+  ],
+  "facts": [
+   "They come from an asteroid",
+   "Up to 120 an hour in perfect skies",
+   "Best around 2 AM, no telescope"
+  ]
+ },
+ "beats": [
+  {
+   "say": "One of the best shooting star shows of 2026 peaks on the night of December 13."
+  },
+  {
+   "say": "It's called the Geminids. And this year, the Moon sets early, so the sky stays dark."
+  },
+  {
+   "say": "Most meteor showers come from comets. This one comes from an asteroid, about 5 kilometers wide."
+  },
+  {
+   "say": "In perfect skies, you could see up to 120 an hour."
+  },
+  {
+   "say": "Look up around 2 in the morning. No telescope needed. It's best in the Northern Hemisphere."
+  },
+  {
+   "say": "Will you stay up for it? Yes or no? Comment where you'll watch from.",
+   "step": 4,
+   "ask": "STAYING UP? YES OR NO",
+   "askY": 1125,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "EarthSky (https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/): peaks 13-14 December 2026, crescent moon won't interfere, ZHR 120, parent asteroid 3200 Phaethon, best around 2 a.m., Northern Hemisphere favoured",
+  "Futura-Sciences citing NASA (https://www.futura-sciences.com/en/the-geminids-peak-on-the-night-of-december-13-this-year-a-thin-crescent-moon-sets-right-after-the-sun-c1_904128/): peak night 13-14 December, up to 120 per hour in perfect conditions (40-50 under dark skies), Phaethon 3.17 miles (5.1 km), radiant highest around 2 a.m.",
+  "Farmers' Almanac (https://www.farmersalmanac.com/geminid-meteor-shower): Moon sets by about 9 p.m., only major shower listed with an asteroid parent, 3 miles wide"
+ ],
+ "post": {
+  "text": "The Geminids peak on the night of December 13-14 🌠 Dark skies, and the shooting stars come from an asteroid! Will you stay up for it? Yes or no, and where will you watch from?",
+  "hashtags": [
+   "geminids",
+   "meteorshower",
+   "space",
+   "astronomy",
+   "shootingstars",
+   "didyouknow",
+   "nightsky"
+  ]
+ }
+}
