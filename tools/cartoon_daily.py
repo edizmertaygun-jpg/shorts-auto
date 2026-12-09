@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Günlük çizgi hikâye: kuyruktaki sıradaki Türkçe hikâyeyi seslendirir, çizer, MP4 + açıklama yazar.
 
-  python tools/cartoon_daily.py                 # sıradaki yayınlanmamış hikâye (STORY_PREFIX=auto: 10:00/20:00 yo_*, 15:00 tr_*)
+  python tools/cartoon_daily.py                 # sıradaki yayınlanmamış hikâye (STORY_PREFIX=auto: 10:00 pa_*, 15:00 tr_*, 20:00 ge_*; yedek yo_*)
   python tools/cartoon_daily.py --story tr_001_eyfel
 Çıktı: out/<id>.mp4, out/caption.txt, out/video_url.txt, out/item_id.txt
 Ortam: SCALE (0.75), TR_VOICE (Piper modeli), MEDIA_BASE_URL
@@ -38,10 +38,11 @@ def main():
     else:
         pref = os.environ.get("STORY_PREFIX", "auto")
         if pref == "auto":
-            # Türkçe kanal karışık: 10:00 ve 20:00 "Ya … olsaydı?" (yo_), 15:00 bilgi hikâyesi (tr_). Kuyruk boşsa diğerine geç.
+            # Türkçe kanal: 10:00 para dizisi (pa_), 15:00 korku dizisi (tr_), 20:00 gerilim dizisi (ge_); hepsi A/B oylamalı.
+            # Bir dizinin bölümü yoksa önce "Ya … olsaydı?" yedekleri (yo_), sonra diğer kuyruklar.
             import datetime as _d
             h = _d.datetime.now(_d.timezone.utc).hour
-            order = ["tr", "yo"] if 9 <= h < 14 else ["yo", "tr"]
+            order = ["tr", "yo", "pa", "ge"] if 9 <= h < 14 else (["pa", "yo", "ge", "tr"] if h < 9 else ["ge", "yo", "pa", "tr"])
         else:
             order = pref.split(",")
         sid = None
