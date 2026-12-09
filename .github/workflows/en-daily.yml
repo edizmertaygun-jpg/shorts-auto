@@ -1,13 +1,15 @@
 name: en-daily-short
 
-# İkinci hesap (@ai.batuhan): İngilizce 3D dünya/genel kültür videoları (küre şablonu, Piper seslendirme).
-# Türkçe hattan (daily.yml) tamamen ayrı: konular queue_en/*.json, video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
+# İkinci hesap (@ai.batuhan): İngilizce A/B çizgi diziler (cartoon/stories/en_*), çok sesli Edge TTS.
+# 16:00 TR para (en_m), 21:00 TR gerilim (en_t), 02:00 TR korku (en_h). Oy bölümlerinde önceki bölümün A/B yorumları sayılır
+# (tools/cartoon_en_daily.py). Türkçe hattan (daily.yml) tamamen ayrı: video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
+# Eski 3D bilgi videoları (queue_en/) artık paylaşılmaz.
 on:
   schedule:
-    # paylaşım 16:00 / 21:00 / 02:00 TR (13:00 / 18:00 / 23:00 UTC, ABD öğlen-akşam). Üretim ~47 dk, 70 dk önce başlar.
-    - cron: "50 11 * * *"
-    - cron: "50 16 * * *"
-    - cron: "50 21 * * *"
+    # paylaşım 16:00 / 21:00 / 02:00 TR (13:00 / 18:00 / 23:00 UTC). Çizgi üretimi ~50-60 dk; ~2 saat önce başlar, saati bekler.
+    - cron: "7 11 * * *"
+    - cron: "7 16 * * *"
+    - cron: "7 21 * * *"
   push:
     branches: [main]
     paths: [".github/en-test"]   # bu dosya değişince deneme videosu üretilir (yükleme yok)
@@ -17,6 +19,10 @@ on:
         description: "Only render, do not post to Instagram"
         type: boolean
         default: true
+      series:
+        description: "Series: m (money) / t (thriller) / h (horror); empty = from the clock"
+        type: string
+        default: ""
 
 concurrency:
   group: en-daily-short
@@ -28,13 +34,11 @@ permissions:
 env:
   EN_VOICE_PATH: en/en_US/ryan/high/en_US-ryan-high
   MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/media-en/
-  QUEUE_DIR: queue_en
-  VOICE: "1"
 
 jobs:
   make-and-post:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,14 +50,15 @@ jobs:
           mkdir -p models
           for e in onnx onnx.json; do curl -sSL -o models/en_US-voice.$e "https://huggingface.co/rhasspy/piper-voices/resolve/main/${EN_VOICE_PATH}.$e"; done
           ls -la models
-      - name: Render (next English 3D topic)
+      - name: Render (next English A/B cartoon episode)
         env:
-          EN_VOICE: models/en_US-voice.onnx
-          # ücretsiz Edge TTS; hata olursa Piper (tools/tts_scenes.py)
-          TTS_SCENES: tools/tts_scenes_edge.py
+          EN_VOICE: models/en_US-voice.onnx          # Piper, only if Edge TTS fails
           EDGE_VOICE_EN: ${{ vars.EDGE_VOICE_EN || 'en-US-AndrewNeural' }}
-          EDGE_RATE_EN: ${{ vars.EDGE_RATE_EN || '+8%' }}
-        run: python tools/run_daily.py
+          IG_TOKEN: ${{ secrets.IG2_TOKEN }}          # read-only here: counts the A/B comments of the previous episode
+          IG_USER_ID: ${{ secrets.IG2_USER_ID }}
+        run: |
+          if [ -n "${{ inputs.series }}" ]; then python tools/cartoon_en_daily.py --series "${{ inputs.series }}"; else python tools/cartoon_en_daily.py; fi
+          cat out/choice.txt
       - name: Save video (media-en branch)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,8 +66,7 @@ jobs:
           ID=$(cat out/item_id.txt)
           REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
           mkdir /tmp/media && git -C /tmp/media init -q -b media-en && git -C /tmp/media remote add origin "$REMOTE"
-          cp "out/$ID.mp4" out/caption.txt /tmp/media/
-          cp out/qa_sheet.jpg /tmp/media/ 2>/dev/null || true
+          cp "out/$ID.mp4" out/caption.txt out/choice.txt /tmp/media/
           cd /tmp/media
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
           git add . && git commit -q -m "video $ID" && git push -q -f origin media-en
@@ -82,7 +86,7 @@ jobs:
           now = d.datetime.now(d.timezone.utc)
           for h in (13, 18, 23):
               t = now.replace(hour=h, minute=0, second=0, microsecond=0)
-              if d.timedelta(0) < t - now < d.timedelta(minutes=100):
+              if d.timedelta(0) < t - now < d.timedelta(minutes=180):
                   print("waiting:", t); time.sleep((t - now).total_seconds()); break
           else:
               print("no wait, posting now")
@@ -93,8 +97,11 @@ jobs:
           IG_TOKEN: ${{ secrets.IG2_TOKEN }}
           IG_USER_ID: ${{ secrets.IG2_USER_ID }}
         run: |
-          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt
-          python tools/run_daily.py --mark "$(cat out/item_id.txt)"
+          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt | tee out/publish.log
+          ID=$(cat out/item_id.txt)
+          python tools/run_daily.py --mark "$ID"
+          MID=$(grep -oE 'medya id: [0-9]+' out/publish.log | grep -oE '[0-9]+$' || true)
+          if [ -n "$MID" ]; then python tools/cartoon_en_daily.py --save-media "$ID" "$MID"; fi
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
-          git add posted.json && git commit -q -m "posted $(cat out/item_id.txt)"
+          git add posted.json cartoon/en_media.json && git commit -q -m "posted $ID"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 10; done

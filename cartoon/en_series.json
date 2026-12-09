@@ -1,0 +1,5 @@
+{
+ "m": {"name": "The Penny Deal", "slot": "16:00 TR (13:00 UTC)", "default": "b"},
+ "t": {"name": "The Wrong Suitcase", "slot": "21:00 TR (18:00 UTC)", "default": "a"},
+ "h": {"name": "The Third Door", "slot": "02:00 TR (23:00 UTC)", "default": "a"}
+}
