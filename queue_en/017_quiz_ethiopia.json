@@ -1,0 +1,59 @@
+{
+ "id": "en_017_quiz_ethiopia",
+ "format": "quiz",
+ "title": "Guess the country: Ethiopia",
+ "header": "GEO QUIZ",
+ "data": {
+  "country": "Ethiopia",
+  "options": [
+   "Kenya",
+   "Ethiopia",
+   "Bolivia"
+  ],
+  "answer": 1,
+  "side": "#078930",
+  "title": [
+   "GUESS THE COUNTRY",
+   "FROM ITS SHAPE"
+  ]
+ },
+ "beats": [
+  {
+   "say": "In December 2026, this country's calendar says 2019. Can you name it?"
+  },
+  {
+   "say": "Is it A, Kenya? B, Ethiopia? Or C, Bolivia?",
+   "ask": "COMMENT A, B OR C",
+   "askY": 1170
+  },
+  {
+   "say": "You have three seconds.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's Ethiopia! Its year 2019 began on September 11, 2026. And its calendar has 13 months. The last one is only 5 or 6 days long."
+  },
+  {
+   "say": "So how old would you be, 7 years younger? Comment your new age.",
+   "step": 3,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "K24 (https://k24.digital/lifestyle/inside-ethiopias-13-month-calendar-as-the-country-prepares-to-usher-in-2019): 2019 starts 11 September 2026; 12 months of 30 days plus Pagume, 5 or 6 days",
+  "Briefly (https://briefly.co.za/people/252975-somewhere-time-ethiopia-welcomes-year-2019-ancient-tradition/): Ethiopia welcomed 2019 on 11 September 2026, seven to eight years behind, 13 months",
+  "TrueCalendar (https://truecalendar.com/ethiopic/2019): Ethiopic 2019 = 11 September 2026 to 11 September 2027"
+ ],
+ "post": {
+  "text": "In this country, the calendar says 2019 🗓️ Kenya, Ethiopia or Bolivia? Comment A, B or C, then tell us: how old would you be, 7 years younger?",
+  "hashtags": [
+   "quiz",
+   "geography",
+   "guessthecountry",
+   "ethiopia",
+   "didyouknow",
+   "worldfacts",
+   "trivia"
+  ]
+ }
+}
