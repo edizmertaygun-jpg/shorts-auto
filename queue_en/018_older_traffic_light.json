@@ -1,0 +1,63 @@
+{
+ "id": "en_018_older_traffic_light",
+ "format": "older",
+ "title": "Traffic light vs gasoline car",
+ "header": "HISTORY QUIZ",
+ "data": {
+  "left": {
+   "name": "Car",
+   "sub": "Benz's gasoline car",
+   "obj": "car",
+   "year": "1886"
+  },
+  "right": {
+   "name": "Traffic light",
+   "sub": "London",
+   "obj": "bulb",
+   "year": "1868"
+  },
+  "answer": 1
+ },
+ "beats": [
+  {
+   "say": "Which is older: the gasoline car, or the traffic light?"
+  },
+  {
+   "say": "It sounds obvious. It isn't.",
+   "ask": "CAR OR TRAFFIC LIGHT?",
+   "askY": 720
+  },
+  {
+   "say": "Lock in your answer.",
+   "hold": 2.4
+  },
+  {
+   "say": "It's the traffic light! London got one in December 1868, for horses and carriages. It ran on gas, and a policeman worked it by hand. Benz patented his car in 1886."
+  },
+  {
+   "say": "That's 18 years later. Which city has the worst traffic on Earth? Comment below.",
+   "step": 3,
+   "ask": "WORST CITY FOR TRAFFIC?",
+   "askY": 720,
+   "outro": true
+  }
+ ],
+ "sources": [
+  "Smithsonian Magazine (https://www.smithsonianmag.com/smart-news/chaotic-traffic-from-horse-drawn-carriages-inspired-the-worlds-first-traffic-lights-180985558): reported newly installed on 9 December 1868, red and green gaslights, operated by a policeman, for pedestrians and horse-based transport",
+  "NBC News (https://www.nbcnews.com/news/world/150-years-seeing-red-traffic-light-marks-milestone-n943461): 150 years in December 2018, gas-powered, police officer changed the lights manually, horse-and-buggy roads",
+  "Britannica, Karl Benz (https://www.britannica.com/biography/Karl-Benz): design patented 29 January 1886, first practical car with an internal-combustion engine, first ran 1885",
+  "Mercedes-Benz Group (https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html): patent applied for 29 January 1886"
+ ],
+ "post": {
+  "text": "Gasoline car or traffic light: which is older? 🚦🚗 Answer before the reveal! And which city has the worst traffic on Earth?",
+  "hashtags": [
+   "history",
+   "quiz",
+   "cars",
+   "london",
+   "didyouknow",
+   "historyfacts",
+   "mindblown"
+  ]
+ }
+}
