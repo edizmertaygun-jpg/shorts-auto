@@ -1,0 +1,140 @@
+{
+ "nominal": true,
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "sting",
+   "gain_db": -5
+  },
+  {
+   "t": 2.05,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 2.17,
+   "kind": "boing",
+   "gain_db": -5
+  },
+  {
+   "t": 3.35,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 3.47,
+   "kind": "swish",
+   "gain_db": -5
+  },
+  {
+   "t": 9.71,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 9.83,
+   "kind": "coin",
+   "gain_db": -5
+  },
+  {
+   "t": 12.61,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 12.73,
+   "kind": "boing",
+   "gain_db": -5
+  },
+  {
+   "t": 15.35,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 15.47,
+   "kind": "cash",
+   "gain_db": -5
+  },
+  {
+   "t": 18.45,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 18.57,
+   "kind": "success",
+   "gain_db": -5
+  },
+  {
+   "t": 20.01,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 20.13,
+   "kind": "cash",
+   "gain_db": -5
+  },
+  {
+   "t": 21.71,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 21.83,
+   "kind": "riser",
+   "gain_db": -7
+  },
+  {
+   "t": 24.98,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 25.1,
+   "kind": "riser",
+   "gain_db": -7
+  },
+  {
+   "t": 31.78,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 31.9,
+   "kind": "drumroll",
+   "gain_db": -10
+  },
+  {
+   "t": 31.9,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 34.4,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 36.5,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 37.0,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 37.5,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 38.9,
+   "kind": "impact",
+   "gain_db": -6
+  }
+ ]
+}
