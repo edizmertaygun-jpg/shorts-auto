@@ -35,8 +35,8 @@ Bitince commit + push (main). Kuyrukta en az 3 yayınlanmamış hikâye olsun.
 
 # "Ya … olsaydı?" serisi (yo_NNN_kisa_ad)
 
-Türkçe kanal karışık yayın yapar: **10:00 ve 20:00 → `yo_*`**, **15:00 → `tr_*`** (bilgi hikâyesi). Bir kuyruk boşsa diğerinden alınır
-(`tools/cartoon_daily.py`, `STORY_PREFIX=auto`). Kuyruk hedefi: en az 4 `yo_` + 2 `tr_` yayınlanmamış hikâye.
+**Artık yedek seri.** Yayın düzeni: **10:00 → `pa_*`** (para dizisi), **15:00 → `tr_000_korku_*`**, **20:00 → `ge_*`** (gerilim dizisi).
+Bir dizinin yayınlanmamış bölümü yoksa o saatte sıradaki `yo_*` gider (`tools/cartoon_daily.py`, `STORY_PREFIX=auto`). Yeni `yo_` yazılmaz; kalanlar yedek olarak bekler.
 
 - **Kurgu**, gerçek olay değil; ikinci tekil şahısla anlatılır ("Otobüse biniyorsun…"). post.json `sources`: `["Kurgu: özgün senaryo (gerçek olay değildir)"]`.
 - **Amaç:** izleyeni duygulandıran, herkesin kendinden bir şey bulduğu, yorumda "ben olsam…" dedirten, insanları birleştiren hikâyeler:
@@ -67,3 +67,18 @@ Türkçe kanal karışık yayın yapar: **10:00 ve 20:00 → `yo_*`**, **15:00 �
   Seçenekler gerçek hayatta tehlikeli bir davranışı özendirmesin. Ani tam ekran flaş veya hızlı yanıp sönme yok.
 - post.json: `text` içinde 🅰️/🅱️ seçenekleri, oy çağrısı ve "(Kurgu hikâye)"; `sources`: `["Kurgu: özgün senaryo (gerçek olay değildir)"]`.
 - Bölüm yoksa 15:00'te otomatik olarak sıradaki `yo_*` gider. Eski bilgi hikâyeleri `bekleyen_tr_*` adıyla bekletiliyor; yayına almak için adındaki `bekleyen_` silinir.
+
+---
+
+# Para dizisi (pa_, 10:00) ve Gerilim dizisi (ge_, 20:00) — A/B oylamalı
+
+Korku dizisiyle aynı kurallar (oy sayımı, yorumların veri olması, metin yapısı, sınırlar), farklı olan:
+- **Klasör:** `pa_NNN_kisa_ad` / `ge_NNN_kisa_ad` (NNN dizinin genel bölüm numarası, 3 haneli, hikâye değişse de artar). Her dizide aynı anda en fazla 1 yayınlanmamış bölüm;
+  önceki bölüm `posted.json`'da değilse yenisi yazılmaz.
+- **Para dizisi:** para, şans, miras, yanlış havale, kayıp cüzdan, piyango, borç, gizemli teklif gibi konularla gerilim. Dolandırıcılık/kumar/haksız kazanç özendirilmez;
+  seçenekler gerçek hayatta tehlikeli ya da yasa dışı bir davranışı özendirmesin (yabancıya para göndermek, kapıyı yabancıya açmak gibi seçenekler yok).
+- **Gerilim dizisi:** gizem ve tedirginlik (takip, karışan eşyalar, yanlış kimlik, kilitli oda, gece yolculuğu…); doğaüstü ve korku öğesi yok (o 15:00'in işi), şiddet yok.
+- 4–6 bölümde hikâye biter, aynı dizide yeni hikâye başlar. Örnekler: `pa_001_yanlis_havale/`, `ge_001_karisan_valiz/`.
+- story.js: korku örneğindeki `card()` A/B kartları; son 4 cümle (A…, B…, Sen olsan…, Yorumlara…) tek final sahnesi gibi akar.
+- post.json: başlıkta "(Para dizisi N. bölüm)" / "(Gerilim dizisi N. bölüm)"; `text` içinde 🅰️/🅱️, oy çağrısı ve "(Kurgu hikâye)".
+- **Oy süresi:** 10:00 bölümü ~17 saat, 20:00 bölümü ~7 saat oy toplar (yazım görevi her gece 03:23'te çalışır).
