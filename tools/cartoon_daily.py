@@ -55,9 +55,10 @@ def main():
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
     for f in ("script.txt", "story.js"): shutil.copy(os.path.join(sd, f), os.path.join(CART, f))
     # ElevenLabs: seriye göre ses (ELEVEN_VOICE_YO / ELEVEN_VOICE_TR), yoksa ELEVEN_VOICE_ID
-    ev = os.environ.get("ELEVEN_VOICE_" + sid.split("_")[0].upper(), "").strip()
+    vk = "TR"  # tüm Türkçe diziler (korku, para, gerilim, yedek yo_) aynı sesi kullanır: ELEVEN_VOICE_TR / EDGE_VOICE_TR
+    ev = os.environ.get("ELEVEN_VOICE_" + vk, "").strip()
     if ev: os.environ["ELEVEN_VOICE_ID"] = ev
-    ed = os.environ.get("EDGE_VOICE_" + sid.split("_")[0].upper(), "").strip()
+    ed = os.environ.get("EDGE_VOICE_" + vk, "").strip()
     if ed: os.environ["EDGE_VOICE"] = ed
     sh(sys.executable, os.environ.get("TTS_SCRIPT", "tools/tts_tr.py"), CART)
     # efektleri nominal zamandan gerçek zamana taşı
