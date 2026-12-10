@@ -32,6 +32,18 @@ const ballTex = (THREE, i) => canvasTex(THREE, 256, 128, (c) => {
   c.fillStyle = ["#e04848", "#3f8a4a", "#3f6fb5", "#7b5ac9"][i % 4]; c.strokeStyle = "#1d1622"; c.lineWidth = 4; c.fillRect(44, 46, 34, 30); c.strokeRect(44, 46, 34, 30);
 });
 
+// Takip çağrısı: son cümlede alt-orta bölgede çıkan sarı rozet
+const followCTA = (f, from, sub) => (g, w) => {
+  if (f < from) return; const k = w / 1080, a = Math.min(1, (f - from) / 8), s = (0.8 + 0.2 * a) * (1 + 0.025 * Math.sin((f - from) / 5));
+  const W = 760 * k, H = 150 * k, cx = w / 2, cy = 1470 * k, F = `CizgiFont, Nunito, sans-serif`;
+  g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = "#ffd86a"; g.strokeStyle = "#1d1622"; g.lineWidth = 9 * k; g.beginPath(); g.roundRect(-W / 2, -H / 2, W, H, 40 * k); g.fill(); g.stroke();
+  const ix = -W / 2 + 85 * k; g.fillStyle = "#e0303a"; g.beginPath(); g.arc(ix, 0, 50 * k, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#ffffff"; g.fillRect(ix - 26 * k, -7 * k, 52 * k, 14 * k); g.fillRect(ix - 7 * k, -26 * k, 14 * k, 52 * k);
+  g.fillStyle = "#1d1622"; g.textAlign = "center"; g.textBaseline = "middle"; const tx = 45 * k;
+  g.font = `900 ${66 * k}px ${F}`; g.fillText("TAKİP ET", tx, -22 * k); g.font = `800 ${34 * k}px ${F}`; g.fillText(sub, tx, 38 * k); g.restore();
+};
+
 export function build(E) {
   const { S, T, THREE } = E;
   const balls = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((i) => E.mat("#ffffff", { map: ballTex(THREE, i) }));
@@ -180,5 +192,6 @@ export function frame(f, E) {
     }
   }
   const dof = { focus: A.length ? [cam.look[0], 1.4, Math.max(...A.map((a) => a.pos[2]))] : cam.look, amount: blur ? 4 : 0, range: A.length ? 1.3 : 2 };
+  { const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "HER GÜN YENİ HİKÂYE"); overlay = (g, w, h, x) => { if (o0) o0(g, w, h, x); cta(g, w, h, x); }; }
   return { cam, light, dof, actors: A, fx: FX, flash, overlay, focusPt: cam.look };
 }

@@ -81,4 +81,9 @@ Korku dizisiyle aynı kurallar (oy sayımı, yorumların veri olması, metin yap
 - 4–6 bölümde hikâye biter, aynı dizide yeni hikâye başlar. Örnekler: `pa_001_yanlis_havale/`, `ge_001_karisan_valiz/`.
 - story.js: korku örneğindeki `card()` A/B kartları; son 4 cümle (A…, B…, Sen olsan…, Yorumlara…) tek final sahnesi gibi akar.
 - post.json: başlıkta "(Para dizisi N. bölüm)" / "(Gerilim dizisi N. bölüm)"; `text` içinde 🅰️/🅱️, oy çağrısı ve "(Kurgu hikâye)".
+- **Takip çağrısı (zorunlu, tüm Türkçe diziler ve yo_):** story.js'e `followCTA` yardımcısını `cartoon/stories/yo_009_son_dolmus/story.js`'ten
+  birebir kopyala ve `return { cam, ...` satırından hemen önce aynı satırla bağla (rozet son cümlenin başında, altyazının altında, y≈1470 çıkar).
+  Alt yazısı: para `"YENİ BÖLÜM YARIN 10:00"`, korku `"YENİ BÖLÜM YARIN 15:00"`, gerilim `"YENİ BÖLÜM YARIN 20:00"`, yo_ `"HER GÜN YENİ HİKÂYE"`.
+  post.json `text` sonuna: `🔔 Sonraki bölümü kaçırmamak için takip et! Yeni bölüm yarın 15:00'te.` (saati diziye göre yaz; yo_ için `🔔 Her gün yeni hikâye için takip et!`).
+  Kontak sayfasına son cümleden bir kare ekle; rozet yüzü veya A/B kartlarını örtmesin.
 - **Oy süresi:** 10:00 bölümü ~17 saat, 20:00 bölümü ~7 saat oy toplar (yazım görevi her gece 03:23'te çalışır).

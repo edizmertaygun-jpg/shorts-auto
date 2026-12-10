@@ -44,6 +44,18 @@ function coat(E, col, pos, o = {}) {
   return g;
 }
 
+// Takip çağrısı: son cümlede alt-orta bölgede çıkan sarı rozet
+const followCTA = (f, from, sub) => (g, w) => {
+  if (f < from) return; const k = w / 1080, a = Math.min(1, (f - from) / 8), s = (0.8 + 0.2 * a) * (1 + 0.025 * Math.sin((f - from) / 5));
+  const W = 760 * k, H = 150 * k, cx = w / 2, cy = 1470 * k, F = `CizgiFont, Nunito, sans-serif`;
+  g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = "#ffd86a"; g.strokeStyle = "#1d1622"; g.lineWidth = 9 * k; g.beginPath(); g.roundRect(-W / 2, -H / 2, W, H, 40 * k); g.fill(); g.stroke();
+  const ix = -W / 2 + 85 * k; g.fillStyle = "#e0303a"; g.beginPath(); g.arc(ix, 0, 50 * k, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#ffffff"; g.fillRect(ix - 26 * k, -7 * k, 52 * k, 14 * k); g.fillRect(ix - 7 * k, -26 * k, 14 * k, 52 * k);
+  g.fillStyle = "#1d1622"; g.textAlign = "center"; g.textBaseline = "middle"; const tx = 45 * k;
+  g.font = `900 ${66 * k}px ${F}`; g.fillText("TAKİP ET", tx, -22 * k); g.font = `800 ${34 * k}px ${F}`; g.fillText(sub, tx, 38 * k); g.restore();
+};
+
 export function build(E) {
   const { S, T, THREE } = E;
   // ---- sokak ----
@@ -230,5 +242,6 @@ export function frame(f, E) {
   }
   // alan derinliği arka planı yumuşatır; film grenini de azalttığı için MP4 küçük kalır (GitHub sınırı 100 MB)
   dof = { focus: A.length ? [cam.look[0], 1.4, Math.max(...A.map((a) => a.pos[2]))] : cam.look, amount: 4, range: A.length ? 0.9 : 1.5 };
+  { const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "HER GÜN YENİ HİKÂYE"); overlay = (g, w, h, x) => { if (o0) o0(g, w, h, x); cta(g, w, h, x); }; }
   return { cam, light, dof, actors: A, fx: FX, flash, overlay, focusPt: cam.look };
 }

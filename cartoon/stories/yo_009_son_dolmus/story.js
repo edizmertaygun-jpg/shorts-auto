@@ -48,6 +48,18 @@ const weather = (kind, f) => (g, w, h) => {
 };
 const both = (...a) => (g, w, h) => a.forEach((o) => o && o(g, w, h));
 
+// Takip çağrısı: son cümlede alt-orta bölgede çıkan sarı rozet
+const followCTA = (f, from, sub) => (g, w) => {
+  if (f < from) return; const k = w / 1080, a = Math.min(1, (f - from) / 8), s = (0.8 + 0.2 * a) * (1 + 0.025 * Math.sin((f - from) / 5));
+  const W = 760 * k, H = 150 * k, cx = w / 2, cy = 1470 * k, F = `CizgiFont, Nunito, sans-serif`;
+  g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(s, s);
+  g.fillStyle = "#ffd86a"; g.strokeStyle = "#1d1622"; g.lineWidth = 9 * k; g.beginPath(); g.roundRect(-W / 2, -H / 2, W, H, 40 * k); g.fill(); g.stroke();
+  const ix = -W / 2 + 85 * k; g.fillStyle = "#e0303a"; g.beginPath(); g.arc(ix, 0, 50 * k, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#ffffff"; g.fillRect(ix - 26 * k, -7 * k, 52 * k, 14 * k); g.fillRect(ix - 7 * k, -26 * k, 14 * k, 52 * k);
+  g.fillStyle = "#1d1622"; g.textAlign = "center"; g.textBaseline = "middle"; const tx = 45 * k;
+  g.font = `900 ${66 * k}px ${F}`; g.fillText("TAKİP ET", tx, -22 * k); g.font = `800 ${34 * k}px ${F}`; g.fillText(sub, tx, 38 * k); g.restore();
+};
+
 export function build(E) {
   const { S, T } = E;
   const road = (x, seed) => { E.ground(T.plaster("#8f949e"), 90, 0.1, [x, -0.02, 0]); E.box(60, 0.12, 3, E.mat("#b9b4a8"), [x, -0.02, -8]); S.row(x - 24, x + 24, -13, { seed, d: 6 }); };
@@ -130,5 +142,6 @@ export function frame(f, E) {
     case "ask": { put("kem", 21, [DX - 0.6, 0, -1.3], { face: "laugh", arms: "hip", look: 0.4, blush: true }); put("sen", 4, [DX + 0.45, 0, -1.0], { face: "smug", arms: "point", look: 0 }); cam = C([DX, 1.8, 4.2], [DX, 1.6, -1.6], 52, null, null, 50); overlay = title("SEN OLSAN\nKİMİ BEKLERDİN?\nYORUMLARA YAZ!", 210, 88, "#ffd86a"); break; }
   }
   const dof = { focus: A.length ? [cam.look[0], 1.4, Math.max(...A.map((a) => a.pos[2]))] : cam.look, amount: 3, range: 2.5 };
+  { const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "HER GÜN YENİ HİKÂYE"); overlay = (g, w, h, x) => { if (o0) o0(g, w, h, x); cta(g, w, h, x); }; }
   return { cam, light, dof, actors: A, fx: FX, flash, overlay, focusPt: cam.look };
 }
