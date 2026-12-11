@@ -1,0 +1,165 @@
+{
+ "nominal": true,
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "sting",
+   "gain_db": -5
+  },
+  {
+   "t": 1.0,
+   "kind": "riser",
+   "gain_db": -9
+  },
+  {
+   "t": 5.1,
+   "kind": "swish",
+   "gain_db": -6
+  },
+  {
+   "t": 8.8,
+   "kind": "whoosh",
+   "gain_db": -6
+  },
+  {
+   "t": 9.4,
+   "kind": "tick",
+   "gain_db": -7
+  },
+  {
+   "t": 10.1,
+   "kind": "tick",
+   "gain_db": -7
+  },
+  {
+   "t": 10.8,
+   "kind": "tick",
+   "gain_db": -7
+  },
+  {
+   "t": 11.5,
+   "kind": "ding",
+   "gain_db": -8
+  },
+  {
+   "t": 12.6,
+   "kind": "door",
+   "gain_db": -5
+  },
+  {
+   "t": 13.4,
+   "kind": "riser",
+   "gain_db": -9
+  },
+  {
+   "t": 15.6,
+   "kind": "footsteps",
+   "gain_db": -8
+  },
+  {
+   "t": 16.9,
+   "kind": "sting",
+   "gain_db": -7
+  },
+  {
+   "t": 20.9,
+   "kind": "magic",
+   "gain_db": -10
+  },
+  {
+   "t": 23.0,
+   "kind": "buzz",
+   "gain_db": -10
+  },
+  {
+   "t": 26.4,
+   "kind": "door",
+   "gain_db": -4
+  },
+  {
+   "t": 28.3,
+   "kind": "impact",
+   "gain_db": -5
+  },
+  {
+   "t": 29.8,
+   "kind": "click",
+   "gain_db": -3
+  },
+  {
+   "t": 30.4,
+   "kind": "buzz",
+   "gain_db": -5
+  },
+  {
+   "t": 31.1,
+   "kind": "buzz",
+   "gain_db": -6
+  },
+  {
+   "t": 35.0,
+   "kind": "buzz",
+   "gain_db": -5
+  },
+  {
+   "t": 37.4,
+   "kind": "pop",
+   "gain_db": -6
+  },
+  {
+   "t": 39.3,
+   "kind": "sting",
+   "gain_db": -6
+  },
+  {
+   "t": 42.2,
+   "kind": "door",
+   "gain_db": -6
+  },
+  {
+   "t": 43.9,
+   "kind": "riser",
+   "gain_db": -8
+  },
+  {
+   "t": 45.65,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 48.65,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 51.0,
+   "kind": "drumroll",
+   "gain_db": -10
+  },
+  {
+   "t": 51.65,
+   "kind": "sting",
+   "gain_db": -6
+  },
+  {
+   "t": 54.0,
+   "kind": "tick",
+   "gain_db": -5
+  },
+  {
+   "t": 55.0,
+   "kind": "tick",
+   "gain_db": -5
+  },
+  {
+   "t": 56.0,
+   "kind": "thud",
+   "gain_db": -5
+  },
+  {
+   "t": 58.6,
+   "kind": "impact",
+   "gain_db": -6
+  }
+ ]
+}
