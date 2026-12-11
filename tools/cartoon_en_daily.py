@@ -55,18 +55,24 @@ def count_votes(media_id):
     try:
         me = get(f"{API}/{uid}?" + urllib.parse.urlencode({"fields": "username", "access_token": tok})).get("username", "") if uid else ""
         url = f"{API}/{media_id}/comments?" + urllib.parse.urlencode({"fields": "text,username,timestamp", "limit": 50, "access_token": tok})
-        last, n = {}, 0
+        last, n, seen = {}, 0, 0
         while url and n < 40:
             r = get(url); n += 1
             for c in r.get("data", []):
+                seen += 1
                 u = c.get("username") or c.get("id")
                 if not u or u == me: continue
                 v = vote_of(c.get("text", ""))
                 if v and (u not in last or c.get("timestamp", "") >= last[u][0]): last[u] = (c.get("timestamp", ""), v)
             url = r.get("paging", {}).get("next")
+        print(f"comments read: {seen}, valid A/B votes: {len(last)}")      # counts only, never names or texts
         return collections.Counter(v for _, v in last.values()), None
     except Exception as e:
-        return None, str(e)[:200]
+        msg = str(e)
+        if hasattr(e, "read"):
+            try: msg += " " + e.read().decode()[:300]
+            except Exception: pass
+        print("comment read FAILED:", msg[:400]); return None, msg[:200]
 
 
 def pick(series, posted):
