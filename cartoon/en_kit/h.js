@@ -2,13 +2,13 @@
 const IN = { sun: "#ffd9a8", sunI: 0.45, az: -30, el: 55, sky: "#9a8a76", ground: "#2a1e16", hemiI: 0.6, amb: 0.18, top: "#120c08", bot: "#120c08", fog: "#120c08", fogNear: 10, fogFar: 34, card: "#e2d2bb", sat: 0.92, warm: 0.04, con: 1.12, vig: 0.55 };
 const DIM = { ...IN, sunI: 0.14, hemiI: 0.36, amb: 0.1, card: "#9a8e80", fogNear: 5, fogFar: 22, vig: 0.62 };
 const NIGHT = { sun: "#a8b8ff", sunI: 0.7, az: 30, el: 40, sky: "#4a5a90", ground: "#18241c", hemiI: 0.85, amb: 0.26, top: "#03050c", bot: "#0a1020", fog: "#05080f", fogNear: 12, fogFar: 55, card: "#a6b0cc", sat: 0.85, warm: -0.05, con: 1.12, vig: 0.6 };
-const CX = 0, MX = 40, OX = 100, NX = 300, GX = 400, BX = 500;   // cabin, mirror cabin, outside, phone, gps, guest book
+const CX = 0, MX = 40, OX = 100, NX = 300, GX = 400, BX = 500, PX = 600, LX = 700;   // cabin, mirror cabin, outside, phone, gps, guest book, old pages, last page
 const WALL = "#7a5536";
 
 function cabin(E, S, T, x, mir) {
   const m = mir ? -1 : 1;
   S.room({ x, w: 6.4, d: 5, h: 3.4, wall: T.planks(WALL, 9), floor: T.planks("#4e3522", 6), floorRep: 0.4, window: false, door: false });
-  S.door(x - 1.5 * m, -2.48, { col: "#4a2e1a" }); S.door(x, -2.48, { col: "#4a2e1a" });
+  const fd = S.door(x - 1.5 * m, -2.48, { col: "#4a2e1a" }); if (!mir) R.fd = fd; S.door(x, -2.48, { col: "#4a2e1a" });
   const d3 = E.group(null, [x + 1.5 * m, 0, -2.46]);
   E.box(1.24, 2.56, 0.04, E.mat("#3a2414"), [0, 0, 0], { parent: d3 });
   E.box(1.1, 2.45, 0.07, E.mat("#ffffff", { map: T.planks(WALL, 3) }), [0, 0, 0.02], { parent: d3 });
@@ -43,6 +43,7 @@ export function build(E) {
     photo: phoneTex(THREE, "CABIN HOST", "#3f5a7a", "00:02", ["Third door??"], "#1d1622", door),
     host1: phoneTex(THREE, "CABIN HOST", "#3f5a7a", "00:02", ["What door?", "That cabin", "only has two."]),
     host2: phoneTex(THREE, "CABIN HOST", "#3f5a7a", "00:04", ["I'm at home,", "3 hours away.", "It isn't me."], "#b8202a"),
+    self: phoneTex(THREE, "MY NUMBER", "#5a3a6a", "00:31", ["Don't open it.", "The real you", "is outside."], "#b8202a"),
   };
   for (const k in R.ph) R.ph[k] = E.plane(1.75, 2.7, E.flat("#ffffff", { fog: false, map: R.ph[k] }), [NX, 0.2, 0], { noShadow: true });
   // GPS screen
@@ -63,6 +64,18 @@ export function build(E) {
     c.fillStyle = "#3a2a1a"; c.font = `800 38px ${ff}`; c.fillText("TONIGHT", 60, 390);
     c.fillStyle = "#b8202a"; c.font = `italic 900 62px ${ff}`; c.fillText("Don't trust the voice.", 60, 470);
   }) }), [BX, 0.2, 0], { noShadow: true });
+  // guest book: old pages + last page
+  const paper = (c, head) => { c.fillStyle = "#f3e8cf"; c.fillRect(0, 0, 900, 700); c.strokeStyle = "#c9b48a"; c.lineWidth = 3; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(40, 150 + i * 62); c.lineTo(860, 150 + i * 62); c.stroke(); }
+    c.fillStyle = "#3a2a1a"; c.textAlign = "center"; c.font = `900 64px ${ff}`; c.fillText(head, 450, 90); c.textAlign = "left"; };
+  E.plane(30, 30, E.flat("#140e0a", { fog: false }), [PX, 0, -4], { noink: true, noShadow: true });
+  E.plane(2.6, 2.0, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 900, 700, (c) => { paper(c, "GUEST BOOK");
+    [["1987", "R."], ["1994", "Ana"], ["2003", "T.K."], ["2011", "Lou"], ["2019", "M.B."], ["2024", "Sam"]].forEach(([y, n], i) => {
+      c.fillStyle = "#3a2a1a"; c.font = `800 38px ${ff}`; c.fillText(y, 60, 140 + i * 93); c.fillStyle = "#b8202a"; c.font = `italic 800 44px ${ff}`; c.fillText("Don't trust the voice.", 200, 140 + i * 93);
+      c.fillStyle = "#4a5a7a"; c.font = `italic 700 36px ${ff}`; c.fillText("- " + n, 720, 140 + i * 93); }); }) }), [PX, 0.2, 0], { noShadow: true });
+  E.plane(30, 30, E.flat("#140e0a", { fog: false }), [LX, 0, -4], { noink: true, noShadow: true });
+  E.plane(2.6, 2.0, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 900, 700, (c) => { paper(c, "LAST PAGE");
+    c.fillStyle = "#3a2a1a"; c.font = `800 44px ${ff}`; c.fillText("TOMORROW", 60, 220);
+    c.fillStyle = "#b8202a"; c.font = `italic 900 60px ${ff}`; c.fillText("Every guest who stays", 60, 360); c.fillText("becomes the voice.", 60, 450); }) }), [LX, 0.2, 0], { noShadow: true });
   const me = { shirt: "#e8e0d0", jacket: "#9a3428", hair: "short", hairCol: "#3a2a1d", skin: "#f0cfae", seed: 5, pants: "#2f3a52" };
   E.actor("you", me); E.actor("double", { ...me, skin: "#3a3440", hairCol: "#0c0a10" });
 }
@@ -76,7 +89,7 @@ export function frame(f, E) {
   const flick = (a = 0.4) => [IN, DIM, a * (0.5 + 0.5 * Math.sin(t / 5) * Math.sin(t / 13))];
   const shake = 1.5 * Math.sin(t * 1.4);
   for (const k in R.ph) R.ph[k].visible = false;
-  R.d3.position.x = CX + 1.5; R.out3.visible = false; R.outL.intensity = 0;
+  R.d3.position.x = CX + 1.5; R.d3.rotation.y = 0; R.m3.position.x = MX - 1.5; R.fd.position.x = CX - 1.5; R.out3.visible = false; R.outL.intensity = 0;
   const K = { X, t, d, f, f0, f1, A, FX, st, C, put, on, flick, shake, E };
   const r = EP(sh.name, K) || {}, cam = r.cam;
   const dof = { focus: A.length ? A[0].pos.map((v, i) => (i === 1 ? 1.4 : v)) : cam.look, amount: 4, range: A.length ? 0.9 : 2 };

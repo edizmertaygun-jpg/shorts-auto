@@ -11,7 +11,9 @@ FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "s
       "grab": "footsteps", "tag": "paper", "ring": "bell", "answer": "click", "caller": "riser", "click": "click", "speaker": "ding", "look": "riser", "dark": "sting",
       "late": "impact", "shake": "swish", "pass": "paper", "warn": "riser", "steps": "footsteps", "smile": "pop", "bag": "success", "lean": "riser", "cctv": "sting",
       "bench": "whoosh", "case": "click", "env1": "cash", "env2": "coin", "rule": "stamp", "watch": "tick", "most": "pop", "notebook": "paper",
-      "d10": "coin", "lost": "crash", "key": "magic", "offer": "riser", "laugh": "boing", "d1": "coin", "friend": "boing", "d20": "cash", "nobody": "success", "d29": "cash"}
+      "d10": "coin", "lost": "crash", "key": "magic", "offer": "riser", "laugh": "boing", "d1": "coin", "friend": "boing", "d20": "cash", "nobody": "success", "d29": "cash",
+      "flip": "paper", "old": "riser", "turn": "paper", "last": "sting", "rise": "riser", "slam": "impact", "quiet": "whoosh",
+      "plead": "riser", "yours": "sting", "self": "buzz", "stops": "riser", "front": "thud"}
 GAIN = {"sting": -5, "riser": -7, "footsteps": -8, "buzz": -8, "drumroll": -10, "tick": -5, "whoosh": -7}
 import sys
 for sid in sys.argv[1:]:
