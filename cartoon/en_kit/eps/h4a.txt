@@ -1,0 +1,18 @@
+You rip tomorrow's page out of the book.
+That was a mistake.
+Behind a door that shouldn't exist, you found a backwards cabin, your double, and a book that says every guest becomes the voice.
+The knocking stops.
+Your double stares at you.
+[DOUBLE] What did you do?
+The torn page turns warm in your hand.
+New words appear on it.
+Tomorrow is cancelled.
+Then the lamp goes out.
+When it comes back, you're on the couch.
+Your double stands at the third door, holding the page.
+[DOUBLE] Thank you, I've waited since 1987.
+Then the door slams shut.
+A, you chase your double through the door.
+B, you stay and wait for the next guest.
+What would you do?
+Comment A or B!
