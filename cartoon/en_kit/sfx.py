@@ -3,7 +3,7 @@ Add new shot names to FX. post.json is written by hand (see GUIDE_EN.md)."""
 import json, re, os
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stories") + "/"
 V = {"h": {"N": "en-US-ChristopherNeural", "VOICE": "en-US-GuyNeural", "DOUBLE": "en-US-AndrewNeural", "RATE": "+4%"},
-     "t": {"N": "en-US-AndrewNeural", "CALLER": "en-US-ChristopherNeural", "ANNOUNCER": "en-US-MichelleNeural", "WOMAN": "en-US-AriaNeural", "AGENT": "en-US-JennyNeural", "RATE": "+6%"},
+     "t": {"N": "en-US-AndrewNeural", "CALLER": "en-US-ChristopherNeural", "ANNOUNCER": "en-US-MichelleNeural", "WOMAN": "en-US-AriaNeural", "AGENT": "en-US-JennyNeural", "GREY": "en-US-GuyNeural", "RATE": "+6%"},
      "m": {"N": "en-US-AndrewNeural", "STRANGER": "en-GB-RyanNeural", "FRIEND": "en-US-EricNeural", "RATE": "+6%"}}
 FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "send": "click", "photo": "click", "host1": "buzz", "knock": "thud", "voice": "door",
       "buzz": "buzz", "host2": "buzz", "stare": "riser", "recap": "swish", "handle": "door", "reveal": "sting", "mirror": "magic", "double": "impact", "table": "whoosh",
@@ -13,7 +13,9 @@ FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "s
       "bench": "whoosh", "case": "click", "env1": "cash", "env2": "coin", "rule": "stamp", "watch": "tick", "most": "pop", "notebook": "paper",
       "d10": "coin", "lost": "crash", "key": "magic", "offer": "riser", "laugh": "boing", "d1": "coin", "friend": "boing", "d20": "cash", "nobody": "success", "d29": "cash",
       "flip": "paper", "old": "riser", "turn": "paper", "last": "sting", "rise": "riser", "slam": "impact", "quiet": "whoosh",
-      "plead": "riser", "yours": "sting", "self": "buzz", "stops": "riser", "front": "thud"}
+      "plead": "riser", "yours": "sting", "self": "buzz", "stops": "riser", "front": "thud",
+      "aisle": "footsteps", "env": "paper", "cockpit": "door", "pilot": "impact", "doors": "tick", "test": "riser", "badge": "stamp", "gone": "sting", "home": "buzz", "dont": "impact",
+      "rip": "paper", "warm": "magic", "blackout": "thud", "swap": "sting", "exit": "riser", "shut": "impact", "write": "paper", "mine": "paper", "sink": "magic", "reply": "sting", "lock": "door"}
 GAIN = {"sting": -5, "riser": -7, "footsteps": -8, "buzz": -8, "drumroll": -10, "tick": -5, "whoosh": -7}
 import sys
 for sid in sys.argv[1:]:

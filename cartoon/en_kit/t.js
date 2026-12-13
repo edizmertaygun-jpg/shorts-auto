@@ -3,6 +3,8 @@ const AIR = { sun: "#f2f6ff", sunI: 0.75, az: -20, el: 60, sky: "#cfd8e8", groun
 const TENSE = { ...AIR, sunI: 0.4, hemiI: 0.5, amb: 0.14, card: "#c9cede", vig: 0.6, warm: -0.05 };
 const GATE = { ...AIR, sun: "#9fb0e0", sunI: 0.3, hemiI: 0.45, amb: 0.12, sky: "#3a4a7a", top: "#05070f", bot: "#05070f", fog: "#05070f", fogNear: 8, fogFar: 30, card: "#aab4d0", vig: 0.62 };
 const BX = 0, GX = 100, DX = 200, NX = 300, SX = 400, PX = 500;   // baggage, gate, desk, phone, screen, pass
+const AX = 600, EX = 700;   // plane cabin, close-ups (photo, badge)
+const CABIN = { ...AIR, sun: "#c8d4ff", sunI: 0.45, hemiI: 0.6, amb: 0.16, sky: "#6a7aa0", top: "#0a0e1a", bot: "#0a0e1a", fog: "#0a0e1a", fogNear: 10, fogFar: 34, card: "#b8c2dc", vig: 0.55 };
 const CASE = "#1c1f26";
 
 export function build(E) {
@@ -53,10 +55,46 @@ export function build(E) {
     c.fillStyle = "#1d1622"; c.font = `900 64px ${ff}`; c.fillText("YOU", 40, 235); c.fillText("??????", 40, 360); c.fillText("23:20", 620, 360);
     for (let i = 0; i < 30; i++) c.fillRect(620 + i * 12, 130, i % 3 ? 4 : 8, 90);
   }) }), [PX, 0.2, 0], { noShadow: true });
+  // plane cabin (camera at the back, looking down the aisle to the cockpit)
+  S.room({ x: AX, w: 4.6, d: 12, h: 3, wall: T.plaster("#cfd3dc"), floor: T.carpet("#2a3550", "#24304a"), floorRep: 0.4, window: false, door: false });
+  for (const sx of [-1, 1]) for (let i = 0; i < 7; i++) { const z = -3.9 + i * 1.3; E.plane(0.34, 0.46, E.flat("#1b2a5a"), [AX + sx * 2.28, 1.55, z], { rot: [0, -sx * Math.PI / 2, 0], noShadow: true }); }
+  for (const sx of [-1, 1]) E.box(1.3, 0.5, 11.4, E.mat("#e4e6ec"), [AX + sx * 1.65, 2.3, 0]);
+  R.seats = []; for (let r = 0; r < 7; r++) { const z = -3.9 + r * 1.3; for (const x of [-1.65, -1.05, 1.05, 1.65]) { const c = r === 3 && x === 1.05 ? "#8a3a3a" : "#2f4f8a";
+    E.box(0.56, 0.12, 0.55, E.mat(c), [AX + x, 0.42, z]); E.box(0.56, 0.8, 0.12, E.mat(c), [AX + x, 0.42, z + 0.3]); E.box(0.4, 0.16, 0.13, E.mat("#e8ecf2"), [AX + x, 1.06, z + 0.31]); } }
+  E.label(T.sign("14C", { bg: "#f2c230", fg: "#1d1622", size: 200, border: null }), 0.4, 0.2, [AX + 1.05, 0.82, 0.37], { lit: false });
+  R.env = E.box(0.36, 0.03, 0.26, E.mat("#f2c230"), [AX + 1.05, 0.55, 0.05]);
+  E.plane(1.1, 2.4, E.flat("#ffe9b0"), [AX, 1.2, -5.97], { noShadow: true });
+  R.ckL = new THREE.PointLight(0xffe0a0, 0, 7, 1.4); R.ckL.position.set(AX, 1.8, -5.2); E.scene.add(R.ckL);
+  R.ck = E.group(null, [AX - 0.55, 0, -5.94]); E.box(1.1, 2.4, 0.06, E.mat("#9aa0aa", { map: T.metal("#9aa0aa") }), [0.55, 0, 0], { parent: R.ck }); E.sphere(0.05, E.mat("#e8c45a"), [0.95, 1.15, 0.06], { parent: R.ck });
+  for (let i = 0; i < 12; i++) E.sphere(0.035, E.flat("#7ad0ff"), [AX + (i % 2 ? 0.62 : -0.62), 0.03, 5 - (i >> 1) * 1.8], { seg: 8 });
+  // close-ups: photo, back of photo, security badge
+  E.plane(30, 30, E.flat("#0b0e16", { fog: false }), [EX, 0, -4], { noink: true, noShadow: true });
+  R.cu = {
+    env: canvasTex(THREE, 900, 700, (c) => { c.fillStyle = "#6a2a2a"; c.fillRect(0, 0, 900, 700); c.fillStyle = "#8a3a3a"; c.beginPath(); c.roundRect(40, 40, 820, 620, 60); c.fill();
+      c.strokeStyle = "#5a2222"; c.lineWidth = 6; for (const x of [300, 600]) { c.beginPath(); c.moveTo(x, 60); c.lineTo(x, 640); c.stroke(); }
+      c.save(); c.translate(450, 360); c.rotate(-0.08); c.fillStyle = "#f2c230"; c.fillRect(-300, -190, 600, 380); c.strokeStyle = "#b8901a"; c.lineWidth = 8; c.beginPath(); c.moveTo(-300, -190); c.lineTo(0, 30); c.lineTo(300, -190); c.stroke();
+      c.fillStyle = "#1d1622"; c.textAlign = "center"; c.font = `900 110px ${ff}`; c.fillText("14C", 0, 140); c.restore(); }),
+    photo: canvasTex(THREE, 900, 700, (c) => { c.fillStyle = "#f6f3ea"; c.fillRect(0, 0, 900, 700); c.fillStyle = "#c9ccd4"; c.fillRect(50, 50, 800, 500); c.fillStyle = "#5a606c"; c.fillRect(50, 400, 800, 70);
+      c.fillStyle = "#1c1f26"; for (const x of [120, 300, 640]) c.fillRect(x, 360, 110, 50); c.fillStyle = "#1b2a4a"; c.fillRect(300, 80, 300, 60); c.fillStyle = "#fff"; c.font = `900 30px ${ff}`; c.textAlign = "center"; c.fillText("BAGGAGE CLAIM 3", 450, 120);
+      c.fillStyle = "#e8c39e"; c.beginPath(); c.arc(470, 250, 42, 0, 7); c.fill(); c.fillStyle = "#2a1d16"; c.fillRect(428, 205, 84, 22); c.fillStyle = "#2f6a5a"; c.fillRect(420, 292, 100, 150); c.fillStyle = "#1c1f26"; c.fillRect(530, 380, 90, 70);
+      c.strokeStyle = "#ff3a3a"; c.lineWidth = 8; c.beginPath(); c.arc(470, 300, 120, 0, 7); c.stroke(); c.fillStyle = "#ff3a3a"; c.font = `900 44px ${ff}`; c.textAlign = "left"; c.fillText("23:04", 660, 530); }),
+    back: canvasTex(THREE, 900, 700, (c) => { c.fillStyle = "#efe9d8"; c.fillRect(0, 0, 900, 700); c.fillStyle = "#b8202a"; c.textAlign = "center"; c.font = `italic 900 150px ${ff}`; c.fillText("Finally.", 450, 400); }),
+    badge: canvasTex(THREE, 900, 600, (c) => { c.fillStyle = "#2a5fa8"; c.fillRect(0, 0, 900, 600); c.fillStyle = "#ffffff"; c.fillRect(30, 140, 840, 430); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = `900 70px ${ff}`; c.fillText("AIRPORT SECURITY", 450, 100);
+      c.fillStyle = "#c9ced8"; c.fillRect(70, 180, 260, 340); c.fillStyle = "#f0d0b0"; c.beginPath(); c.arc(200, 300, 70, 0, 7); c.fill(); c.fillStyle = "#7f8796"; c.fillRect(110, 380, 180, 140); c.fillStyle = "#55504a"; c.fillRect(135, 225, 130, 30);
+      c.textAlign = "left"; c.fillStyle = "#7a8494"; c.font = `800 38px ${ff}`; c.fillText("OFFICER", 380, 250); c.fillText("ID", 380, 390); c.fillStyle = "#1d1622"; c.font = `900 64px ${ff}`; c.fillText("GREY", 380, 320); c.fillText("0914", 380, 460); }),
+  };
+  for (const k in R.cu) R.cu[k] = E.plane(k === "badge" ? 3.0 : 2.6, 2.0, E.flat("#ffffff", { fog: false, map: R.cu[k] }), [EX, 0.2, 0], { noShadow: true });
+  R.ph.home = E.plane(1.75, 2.7, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 700, 1080, (c) => { c.fillStyle = "#23262f"; c.fillRect(0, 0, 700, 1080); c.fillStyle = "#151a24"; c.fillRect(34, 34, 632, 1012);
+    c.fillStyle = "#ffffff"; c.textAlign = "center"; c.font = `900 110px ${ff}`; c.fillText("HOME", 350, 340); c.fillStyle = "#8a93a6"; c.font = `800 40px ${ff}`; c.fillText("calling...", 350, 420);
+    c.fillStyle = "#2fbf5a"; c.beginPath(); c.arc(220, 640, 80, 0, 7); c.fill(); c.fillStyle = "#e0403a"; c.beginPath(); c.arc(480, 640, 80, 0, 7); c.fill(); }) }), [NX, 0.2, 0], { noShadow: true });
+  // red coat left on a gate seat
+  R.coat = E.group(null, [GX + 0.35, 0, 1.4]); E.box(0.62, 0.12, 0.55, E.mat("#e0343a"), [0, 0.53, 0.02], { parent: R.coat }); E.box(0.62, 0.55, 0.08, E.mat("#a8222a"), [0, 0.6, -0.26], { parent: R.coat });
+  for (const x of [-0.22, 0.22]) E.box(0.14, 0.5, 0.12, E.mat("#e0343a"), [x, 0.12, 0.3], { parent: R.coat }); E.box(0.5, 0.1, 0.16, E.mat("#8a1a20"), [0, 1.12, -0.24], { parent: R.coat }); E.box(0.16, 0.05, 0.24, E.mat("#7ad0ff", { emissive: "#7ad0ff", glow: 2 }), [0.12, 0.66, 0.08], { parent: R.coat, rot: [0, 0.4, 0] });
   const me = { shirt: "#e8e0d0", jacket: "#2f6a5a", hair: "spiky", hairCol: "#2a1d16", skin: "#e8c39e", seed: 7, pants: "#2a2d3a" };
   E.actor("you", me);
   E.actor("woman", { shirt: "#f2e6d8", jacket: "#c0282e", hair: "long", hairCol: "#1a1210", skin: "#c98f66", seed: 3, pants: "#1d1622" });
   E.actor("grey", { shirt: "#ffffff", jacket: "#7f8796", tie: "#2a2d3a", hair: "short", hairCol: "#55504a", skin: "#f0d0b0", seed: 9, pants: "#6a7280", glasses: true });
+  E.actor("pilot", { shirt: "#ffffff", jacket: "#7f8796", tie: "#2a2d3a", hair: "short", hairCol: "#55504a", skin: "#f0d0b0", seed: 9, pants: "#6a7280", glasses: true, hat: "cap", hatCol: "#1d2a44" });
   E.actor("agent", { shirt: "#ffffff", jacket: "#2a5fa8", hair: "bun", hairCol: "#5a3a22", skin: "#f2d6b8", seed: 2, pants: "#1d2a44" });
 }
 
@@ -68,6 +106,7 @@ export function frame(f, E) {
   const on = (i, n = 10) => X.smooth(X.span(f, meta.anchors[i] - 2, meta.anchors[i] + n));
   const shake = 1.2 * Math.sin(t * 1.4);
   for (const k in R.ph) R.ph[k].visible = false;
+  for (const k in R.cu) R.cu[k].visible = false; R.coat.visible = false; R.ck.rotation.y = 0; R.ckL.intensity = 0;
   R.cases.forEach((m, i) => { m.position.x = BX - 3.6 + ((i * 1.5 + f / 90) % 7.2); });
   const K = { X, t, d, f, f0, f1, A, FX, st, C, put, on, shake, E };
   const r = EP(sh.name, K) || {}, cam = r.cam;
