@@ -1,0 +1,16 @@
+The man in grey opens the suitcase right in front of you.
+It's completely empty.
+You handed him a stranger's ringing suitcase at a closed gate, even though a woman in red warned you not to.
+[GREY] Good, you didn't open it.
+[GREY] That was the test.
+He shows you an airport security badge.
+You turn to the woman in red, but her seat is empty.
+Only her red coat is left behind.
+In its pocket, a phone starts ringing.
+The screen says, Home.
+You live alone.
+[GREY] Don't answer that.
+A, you answer the call.
+B, you walk away with airport security.
+What would you do?
+Comment A or B!
