@@ -1,0 +1,140 @@
+{
+ "nominal": true,
+ "sfx": [
+  {
+   "t": 0.1,
+   "kind": "sting",
+   "gain_db": -4
+  },
+  {
+   "t": 3.67,
+   "kind": "door",
+   "gain_db": -6
+  },
+  {
+   "t": 5.33,
+   "kind": "impact",
+   "gain_db": -6
+  },
+  {
+   "t": 6.2,
+   "kind": "whoosh",
+   "gain_db": -6
+  },
+  {
+   "t": 6.33,
+   "kind": "cash",
+   "gain_db": -6
+  },
+  {
+   "t": 10.2,
+   "kind": "footsteps",
+   "gain_db": -5
+  },
+  {
+   "t": 12.5,
+   "kind": "door",
+   "gain_db": -6
+  },
+  {
+   "t": 18.13,
+   "kind": "swish",
+   "gain_db": -6
+  },
+  {
+   "t": 21.63,
+   "kind": "magic",
+   "gain_db": -8
+  },
+  {
+   "t": 23.33,
+   "kind": "sting",
+   "gain_db": -6
+  },
+  {
+   "t": 24.23,
+   "kind": "whoosh",
+   "gain_db": -7
+  },
+  {
+   "t": 26.67,
+   "kind": "impact",
+   "gain_db": -6
+  },
+  {
+   "t": 30.0,
+   "kind": "click",
+   "gain_db": -4
+  },
+  {
+   "t": 31.33,
+   "kind": "click",
+   "gain_db": -5
+  },
+  {
+   "t": 32.2,
+   "kind": "door",
+   "gain_db": -6
+  },
+  {
+   "t": 34.33,
+   "kind": "paper",
+   "gain_db": -5
+  },
+  {
+   "t": 36.87,
+   "kind": "swish",
+   "gain_db": -6
+  },
+  {
+   "t": 38.33,
+   "kind": "paper",
+   "gain_db": -5
+  },
+  {
+   "t": 41.77,
+   "kind": "paper",
+   "gain_db": -5
+  },
+  {
+   "t": 43.33,
+   "kind": "sting",
+   "gain_db": -5
+  },
+  {
+   "t": 46.4,
+   "kind": "whoosh",
+   "gain_db": -6
+  },
+  {
+   "t": 46.6,
+   "kind": "pop",
+   "gain_db": -6
+  },
+  {
+   "t": 49.53,
+   "kind": "whoosh",
+   "gain_db": -6
+  },
+  {
+   "t": 49.73,
+   "kind": "pop",
+   "gain_db": -6
+  },
+  {
+   "t": 52.53,
+   "kind": "riser",
+   "gain_db": -10
+  },
+  {
+   "t": 54.9,
+   "kind": "ding",
+   "gain_db": -6
+  },
+  {
+   "t": 59.0,
+   "kind": "impact",
+   "gain_db": -6
+  }
+ ]
+}
