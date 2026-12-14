@@ -94,7 +94,7 @@ export function build(E) {
   };
   for (const k in R.pg) R.pg[k] = E.plane(2.6, 2.0, E.flat("#ffffff", { fog: false, map: R.pg[k] }), [TX, 0.2, 0], { noShadow: true });
   const me = { shirt: "#e8e0d0", jacket: "#9a3428", hair: "short", hairCol: "#3a2a1d", skin: "#f0cfae", seed: 5, pants: "#2f3a52" };
-  E.actor("you", me); E.actor("double", { ...me, skin: "#3a3440", hairCol: "#0c0a10" });
+  E.actor("you", me); E.actor("double", { ...me, skin: "#3a3440", hairCol: "#0c0a10" }); E.actor("twin", me);
 }
 
 export function frame(f, E) {
