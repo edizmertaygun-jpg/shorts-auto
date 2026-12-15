@@ -6,6 +6,7 @@ const CX = 0, MX = 40, OX = 100, NX = 300, GX = 400, BX = 500, PX = 600, LX = 70
 const WALL = "#7a5536";
 const TX = 800;   // torn / written page close-ups
 const BLACK = { ...DIM, sunI: 0.03, hemiI: 0.1, amb: 0.04, card: "#4a443e", vig: 0.75 };
+const DAWN = { ...NIGHT, sun: "#ffc890", sunI: 0.95, az: -40, el: 18, sky: "#d89a80", ground: "#2a3020", hemiI: 0.95, amb: 0.3, top: "#3a3458", bot: "#f0a070", fog: "#8a6a70", card: "#d8c0b0", sat: 0.95, warm: 0.08, vig: 0.5 };
 
 function cabin(E, S, T, x, mir) {
   const m = mir ? -1 : 1;
@@ -46,6 +47,11 @@ export function build(E) {
     host1: phoneTex(THREE, "CABIN HOST", "#3f5a7a", "00:02", ["What door?", "That cabin", "only has two."]),
     host2: phoneTex(THREE, "CABIN HOST", "#3f5a7a", "00:04", ["I'm at home,", "3 hours away.", "It isn't me."], "#b8202a"),
     self: phoneTex(THREE, "MY NUMBER", "#5a3a6a", "00:31", ["Don't open it.", "The real you", "is outside."], "#b8202a"),
+    listing: phoneTex(THREE, "CABIN LISTING", "#3f5a7a", "NEW REVIEW", ["Lovely stay,", "don't trust", "the voice."], "#b8202a", (c, x, y, w, h) => { c.fillStyle = "#7a5536"; c.fillRect(x, y, w, h); for (let i = 0; i < 3; i++) { const dx = x + 22 + i * (w - 44) / 3, dw = (w - 44) / 3 - 22; c.fillStyle = "#3a2414"; c.fillRect(dx + 11, y + 40, dw, h - 40); }
+      c.fillStyle = "#fbf3dc"; c.fillRect(x + w - 22 - (w - 44) / 6 - 30, y + 100, 60, 40); }),
+    photo3: phoneTex(THREE, "CABIN LISTING", "#3f5a7a", "PHOTOS", ["3 doors?"], "#1d1622", (c, x, y, w, h) => { c.fillStyle = "#7a5536"; c.fillRect(x, y, w, h); for (let i = 0; i < 3; i++) { const dx = x + 22 + i * (w - 44) / 3, dw = (w - 44) / 3 - 22; c.fillStyle = "#3a2414"; c.fillRect(dx + 11, y + 40, dw, h - 40); }
+      c.fillStyle = "#fbf3dc"; c.fillRect(x + w - 22 - (w - 44) / 6 - 30, y + 100, 60, 40); }),
+    ride: phoneTex(THREE, "MY NUMBER", "#5a3a6a", "06:12", ["Thanks for", "the ride."], "#b8202a"),
   };
   for (const k in R.ph) R.ph[k] = E.plane(1.75, 2.7, E.flat("#ffffff", { fog: false, map: R.ph[k] }), [NX, 0.2, 0], { noShadow: true });
   // GPS screen
@@ -90,6 +96,7 @@ export function build(E) {
     cancel: canvasTex(THREE, 900, 700, (c) => { page(c, true); ink(c, "Tomorrow is", 330, "#b8202a", 84); ink(c, "cancelled.", 450, "#b8202a", 84); }),
     mine: canvasTex(THREE, 900, 700, (c) => { page(c); ink(c, "Nobody becomes", 280, "#2f4f9a"); ink(c, "the voice.", 360, "#2f4f9a"); }),
     blank: canvasTex(THREE, 900, 700, (c) => page(c)),
+    holds: canvasTex(THREE, 900, 700, (c) => { page(c, true); ink(c, "The one who", 330, "#b8202a", 84); ink(c, "holds me leaves.", 450, "#b8202a", 84); }),
     reply: canvasTex(THREE, 900, 700, (c) => { page(c); ink(c, "Nobody becomes", 280, "#9aa6c4"); ink(c, "the voice.", 360, "#9aa6c4"); ink(c, "Then open the door.", 500, "#b8202a", 70); }),
   };
   for (const k in R.pg) R.pg[k] = E.plane(2.6, 2.0, E.flat("#ffffff", { fog: false, map: R.pg[k] }), [TX, 0.2, 0], { noShadow: true });
