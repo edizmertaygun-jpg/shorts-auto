@@ -19,6 +19,8 @@ sıradaki yayınlanmamış hikâyeyi (alfabetik sıra, `posted.json`'da olmayan)
   `anchors` ve `frames` değerlerini story.js içinde `export const meta = { fps: 30, frames: N, anchors: [...] };` olarak yaz.
   Çekimleri bu nominal karelere göre kur. Gerçek ses gelince motor kareleri cümle başlarına göre otomatik eşler.
 - **anchors sayısı = cümle sayısı** olmalı.
+- **Görsel stil: 3D cel-shaded.** `E.actor(...)` karakterleri artık gerçek 3D modeldir (`engine/rig3d.js`): iki tonlu sert ışık, ters kabuk kalın kontur, ince rim ışık; yüz ifadeleri, `arms`/`legs` pozları, saç, şapka ve `prop` aynı adlarla çalışır.
+  Eski 2D karton görünüm yalnızca özel durumda: `E.actor(id, spec, { card: true })`. Kontak sayfasında karakterin kafası/şapkası tabela veya ekranla iç içe geçmiyor mu bak.
 - Ekrandaki tüm yazılar Türkçe. Karakterler özgün; gerçek kişiler isim kartlı temsilî karakter.
 - Kontrol: `cp stories/<id>/story.js story.js && python tools/render.py . stills 30,200,... --scale 0.5 && python tools/sheet.py stills stills/sheet.jpg` → sayfaya bak, düzelt.
 

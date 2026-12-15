@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { drawChar, drawFx, INK } from "./cast.js";
 import { T } from "./paint.js";
+import { Rig, OUTLINE } from "./rig3d.js";
 
 // ---------------- matematik / hareket ----------------
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -133,7 +134,7 @@ export class Engine {
     this.gl = new THREE.WebGLRenderer({ canvas: cv, antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
     this.gl.setPixelRatio(1); this.gl.setSize(this.rw, this.rh, false);
     this.gl.outputColorSpace = THREE.LinearSRGBColorSpace;
-    this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = this.hd2d ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap; // cel: sert kenarlı gölge
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(40, this.W / this.H, 0.1, this.far);
     this.THREE = THREE; this.T = T; this.INK = INK;
@@ -155,7 +156,7 @@ export class Engine {
     this.ndMat = new THREE.ShaderMaterial({ vertexShader: ND_VERT, fragmentShader: ND_FRAG, uniforms: { uFar: { value: this.far }, map: { value: null }, uCard: { value: 0 } }, side: THREE.DoubleSide });
     this.fsScene = new THREE.Scene(); this.fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.compMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: COMP_FRAG, uniforms: {
-      tColor: { value: this.rtColor.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uInk: { value: 2.4 * this.scale * (this.H / 1920) * 1.0 },
+      tColor: { value: this.rtColor.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uInk: { value: (this.hd2d ? 2.4 : 3.0) * this.scale * (this.H / 1920) * 1.0 },
       uInkCol: { value: new THREE.Color(0x1d1622) }, uSat: { value: 1.1 }, uCon: { value: 1.05 }, uWarm: { value: 0 }, uVig: { value: 0.3 }, uFlash: { value: 0 }, uFlashCol: { value: new THREE.Color(1, 1, 1) }, uFar: { value: this.far }, uTime: { value: 0 }, uFade: { value: 1 } } });
     this.dofMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: DOF_FRAG, uniforms: {
       tImg: { value: this.rtComp.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uFocus: { value: 5 }, uAmt: { value: 0 }, uFar: { value: this.far }, uRange: { value: 4 },
@@ -221,6 +222,7 @@ export class Engine {
   // ---------- karakterler (karton kart) ----------
   /** id ile karakter tanımla; spec = cast.js drawChar spec'i; h = boy (m) */
   actor(id, spec, o = {}) {
+    if (!(this.hd2d || o.card || spec.style === "card" || this.cardActors)) return this._actor3d(id, spec, o);
     const wide = o.wide || 1, cw = Math.round(720 * wide), ch = 1200, c = document.createElement("canvas"); c.width = cw; c.height = ch;
     let px = null; if (this.hd2d) { px = document.createElement("canvas"); px.width = Math.round(cw / this.pix); px.height = Math.round(ch / this.pix); }
     const tex = new THREE.CanvasTexture(px || c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -234,7 +236,25 @@ export class Engine {
     this.scene.add(mesh, blob); mesh.visible = blob.visible = false;
     const a = { id, spec, c, g: c.getContext("2d"), px, tex, mesh, blob, h, wide, key: "" }; this.actors.set(id, a); return a;
   }
+  /** 3D cel-shaded karakter (Türkçe diziler için varsayılan; HD-2D stilinde kullanılmaz). Eski karton görünüm: actor(id, spec, { card: true }) */
+  _actor3d(id, spec, o = {}) {
+    OUTLINE.uRes.value.set(this.rw, this.rh); OUTLINE.uW.value = 4.2 * this.scale * (this.H / 1920);
+    const h = o.h || (spec.build === "kid" ? 1.7 : 2.2), rig = new Rig(spec, h);
+    const blob = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.54, h * 0.24), new THREE.MeshBasicMaterial({ map: T.blob(), transparent: true, depthWrite: false, fog: false })); blob.rotation.x = -Math.PI / 2; blob.userData.noink = true; blob.renderOrder = 1;
+    this.scene.add(rig.root, blob); rig.root.visible = blob.visible = false;
+    const a = { id, spec, rig, mesh: rig.root, blob, h, wide: 1 }; this.actors.set(id, a); return a;
+  }
   _placeActor(a, s, cam) {
+    if (a.rig) {
+      const pos = s.pos || [0, 0, 0], st = s.st || {}, r = a.rig.root;
+      a.rig.update(st, s.tint || this.cardTint);
+      r.visible = a.blob.visible = true; r.position.set(pos[0], pos[1], pos[2]);
+      const yaw = s.yaw ?? Math.atan2(cam.position.x - pos[0], cam.position.z - pos[2]);
+      r.rotation.set(0, yaw, 0); r.rotateZ(-(s.roll || 0));
+      const sc = (s.scale || 1) * a.rig.k; r.scale.set((s.flip ? -1 : 1) * sc, sc, sc);
+      a.blob.position.set(pos[0], pos[1] + 0.02, pos[2]); a.blob.scale.setScalar(s.scale || 1); a.blob.visible = s.blob !== false && pos[1] < 50;
+      return;
+    }
     const st = s.st || {}, pos = s.pos || [0, 0, 0];
     const key = JSON.stringify(st, (k, v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v));
     if (key !== a.key) { a.g.clearRect(0, 0, a.c.width, a.c.height); a.g.save(); a.g.scale(a.c.height / 1000, a.c.height / 1000); a.g.translate((a.wide - 1) * 300, 0); drawChar(a.g, a.spec, st); a.g.restore(); if (a.px) this._pixelize(a.c, a.px); a.tex.needsUpdate = true; a.key = key; }

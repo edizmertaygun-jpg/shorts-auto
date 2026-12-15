@@ -431,4 +431,4 @@ export function drawFx(g, kind, t = 0, opt = {}) {
 }
 const star = (p, x, y, r, col) => { const pts = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i / 10) * Math.PI * 2, rr = i % 2 ? r * 0.45 : r; pts.push([x + rr * Math.cos(a), y + rr * Math.sin(a)]); } p.poly(pts, col); };
 const heart = (p, x, y, r) => { const pts = []; for (let i = 0; i < 40; i++) { const t = (i / 40) * Math.PI * 2; pts.push([x + r * 0.06 * 16 * Math.pow(Math.sin(t), 3), y - r * 0.06 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]); } p.poly(pts, "#ff5d7a"); };
-export { Pen, rrect, ellPts };
+export { Pen, rrect, ellPts, drawEye, drawMouth, taper, headPts };
