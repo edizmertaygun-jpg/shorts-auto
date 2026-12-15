@@ -5,14 +5,21 @@ import { INK, shade, mix } from "./cast.js";
 
 export const rng = (seed) => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
 const CACHE = new Map();
+/** HD-2D stili (meta.style = "hd2d"): yüzey dokuları piksel-art olur (küçült + en yakın komşu). Yazılı dokular (tabela, gazete) net kalır. */
+export const PIX = { on: false, tex: 8 };
+const PIXKEY = /^(planks|stone|cobble|grass|dirt|brick|plaster|roof|tiles|wp|carpet|marble|metal|water)/;
 export function ctex(key, w, h, draw, opt = {}) {
   if (CACHE.has(key)) return CACHE.get(key);
-  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  let c = document.createElement("canvas"); c.width = w; c.height = h;
   const g = c.getContext("2d"); draw(g, rng(hash(key)), w, h);
+  const px = PIX.on && PIXKEY.test(key);
+  if (px) { const s = document.createElement("canvas"); s.width = Math.max(8, Math.round(w / PIX.tex)); s.height = Math.max(8, Math.round(h / PIX.tex));
+    const sg = s.getContext("2d"); sg.imageSmoothingQuality = "high"; sg.drawImage(c, 0, 0, s.width, s.height); c = s; }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   t.wrapS = t.wrapT = opt.clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
-  t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter;
+  if (px) { t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.NearestFilter; }
+  else { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; }
   CACHE.set(key, t); return t;
 }
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };

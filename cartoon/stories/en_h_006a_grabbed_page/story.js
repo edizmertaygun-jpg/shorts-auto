@@ -1,5 +1,5 @@
 // en_h_006a_grabbed_page — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1352, anchors: [14, 94, 145, 275, 359, 423, 498, 558, 614, 669, 734, 798, 882, 953, 1009, 1131, 1244, 1288] };
+export const meta = { fps: 30, frames: 1352, anchors: [14, 94, 145, 275, 359, 423, 498, 558, 614, 669, 734, 798, 882, 953, 1009, 1131, 1244, 1288], style: "hd2d" };
 const SH = [[0, "hook"], [1, "scream"], [2, "recap"], [3, "warm"], [5, "plead"], [6, "gone"], [7, "hands"], [8, "dawn"], [9, "home"], [11, "review"], [13, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

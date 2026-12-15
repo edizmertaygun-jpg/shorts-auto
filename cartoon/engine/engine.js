@@ -90,29 +90,42 @@ void main(){
 }`;
 const DOF_FRAG = `
 uniform sampler2D tImg; uniform sampler2D tND; uniform vec2 uRes; uniform float uFocus; uniform float uAmt; uniform float uFar; uniform float uRange;
+uniform float uTilt; uniform sampler2D tBloom; uniform float uBloom;
 varying vec2 vUv;
-float coc(float d){ float z = d*uFar; if(d>0.999) z = 400.0; return clamp(abs(z-uFocus)/max(uRange,0.01), 0.0, 1.0) * uAmt; }
+float tilt(vec2 uv){ return uTilt * smoothstep(0.27, 0.5, abs(uv.y - 0.5)); }
+float coc(float d, vec2 uv){ float z = d*uFar; if(d>0.999) z = 400.0; return clamp(abs(z-uFocus)/max(uRange,0.01), 0.0, 1.0) * uAmt + tilt(uv); }
+vec3 bloom(){ return uBloom > 0.0 ? texture2D(tBloom, vUv).rgb * uBloom : vec3(0.0); }
 void main(){
-  float c0 = coc(texture2D(tND, vUv).a);
-  if(uAmt < 0.5){ gl_FragColor = texture2D(tImg, vUv); return; }
+  float c0 = coc(texture2D(tND, vUv).a, vUv);
+  if(uAmt < 0.5 && uTilt < 0.5){ gl_FragColor = vec4(texture2D(tImg, vUv).rgb + bloom(), 1.0); return; }
   vec3 acc = texture2D(tImg, vUv).rgb; float w = 1.0;
   const int N = 40; float ga = 2.39996;
   for(int i=1;i<N;i++){
     float r = sqrt(float(i)/float(N)); float a = float(i)*ga;
     vec2 o = vec2(cos(a), sin(a)) * r * max(c0, 0.0) / uRes;
     vec2 uv = vUv + o;
-    float cs = coc(texture2D(tND, uv).a);
+    float cs = coc(texture2D(tND, uv).a, uv);
     float ws = step(r*c0*0.9, cs + 0.5) ;
     acc += texture2D(tImg, uv).rgb * ws; w += ws;
   }
-  gl_FragColor = vec4(acc / w, 1.0);
+  gl_FragColor = vec4(acc / w + bloom(), 1.0);
 }`;
+// HD-2D parıltı: parlak alanları ayır (çeyrek çözünürlük) + iki geçişli bulanıklaştır
+const BRIGHT_FRAG = `
+uniform sampler2D tImg; uniform vec2 uRes; uniform float uThr; varying vec2 vUv;
+void main(){ vec3 a = vec3(0.0); for(int i=0;i<4;i++){ vec2 o = vec2(float(i/2)-0.5, float(i-(i/2)*2)-0.5) * 2.0 / uRes; a += texture2D(tImg, vUv+o).rgb; } a *= 0.25;
+  float l = max(a.r, max(a.g, a.b)); gl_FragColor = vec4(min(a, vec3(4.0)) * smoothstep(uThr, uThr + 0.4, l), 1.0); }`;
+const BLUR_FRAG = `
+uniform sampler2D tImg; uniform vec2 uDir; varying vec2 vUv;
+void main(){ float w[5]; w[0]=0.227; w[1]=0.195; w[2]=0.122; w[3]=0.054; w[4]=0.016; vec3 a = texture2D(tImg, vUv).rgb * w[0];
+  for(int i=1;i<5;i++){ a += texture2D(tImg, vUv + uDir*float(i)).rgb * w[i]; a += texture2D(tImg, vUv - uDir*float(i)).rgb * w[i]; } gl_FragColor = vec4(a, 1.0); }`;
 const SKY_VERT = `varying vec3 vP; void main(){ vP = position; vec4 p = projectionMatrix*modelViewMatrix*vec4(position,1.0); gl_Position = p.xyww; }`;
 const SKY_FRAG = `uniform vec3 uTop; uniform vec3 uBot; varying vec3 vP; void main(){ float h = normalize(vP).y; gl_FragColor = vec4(mix(uBot, uTop, smoothstep(-0.05, 0.55, h)), 1.0); }`;
 
 // ---------------- motor ----------------
 export class Engine {
   constructor(opt = {}) {
+    this.hd2d = !!opt.hd2d; this.pix = opt.pix || 10;
     this.W = opt.w || 1080; this.H = opt.h || 1920; this.fps = opt.fps || 30; this.scale = opt.scale || 1;
     this.rw = Math.round(this.W * this.scale); this.rh = Math.round(this.H * this.scale);
     this.far = 600;
@@ -145,7 +158,16 @@ export class Engine {
       tColor: { value: this.rtColor.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uInk: { value: 2.4 * this.scale * (this.H / 1920) * 1.0 },
       uInkCol: { value: new THREE.Color(0x1d1622) }, uSat: { value: 1.1 }, uCon: { value: 1.05 }, uWarm: { value: 0 }, uVig: { value: 0.3 }, uFlash: { value: 0 }, uFlashCol: { value: new THREE.Color(1, 1, 1) }, uFar: { value: this.far }, uTime: { value: 0 }, uFade: { value: 1 } } });
     this.dofMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: DOF_FRAG, uniforms: {
-      tImg: { value: this.rtComp.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uFocus: { value: 5 }, uAmt: { value: 0 }, uFar: { value: this.far }, uRange: { value: 4 } } });
+      tImg: { value: this.rtComp.texture }, tND: { value: this.rtND.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uFocus: { value: 5 }, uAmt: { value: 0 }, uFar: { value: this.far }, uRange: { value: 4 },
+      uTilt: { value: 0 }, tBloom: { value: null }, uBloom: { value: 0 } } });
+    if (this.hd2d) {
+      const qw = Math.round(this.rw / 4), qh = Math.round(this.rh / 4), q = () => new THREE.WebGLRenderTarget(qw, qh, { type: THREE.HalfFloatType, depthBuffer: false });
+      this.rtB1 = q(); this.rtB2 = q();
+      this.brightMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: BRIGHT_FRAG, uniforms: { tImg: { value: this.rtColor.texture }, uRes: { value: new THREE.Vector2(this.rw, this.rh) }, uThr: { value: 1.0 } } });
+      this.blurMat = new THREE.ShaderMaterial({ vertexShader: FS_VERT, fragmentShader: BLUR_FRAG, uniforms: { tImg: { value: null }, uDir: { value: new THREE.Vector2() } } });
+      this.dofMat.uniforms.tBloom.value = this.rtB1.texture;
+      this.compMat.uniforms.uInk.value = 0;   // HD-2D: 3B dünyada mürekkep çizgisi yok
+    }
     this.fsQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.compMat); this.fsScene.add(this.fsQuad);
     // 2D çıktı katmanı
     this.out = document.createElement("canvas"); this.out.width = this.rw; this.out.height = this.rh; this.og = this.out.getContext("2d");
@@ -158,7 +180,7 @@ export class Engine {
   mat(color = "#cccccc", o = {}) {
     const key = color + JSON.stringify(o, (k, v) => (v && v.uuid ? v.uuid : v));
     if (this.mats.has(key)) return this.mats.get(key);
-    const m = new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: GRAD, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 });
+    const m = this.hd2d ? new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.88, metalness: 0, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 }) : new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: GRAD, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 });
     if (o.map) m.color.set(o.tint || "#ffffff");
     this.mats.set(key, m); return m;
   }
@@ -192,7 +214,7 @@ export class Engine {
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI; this.amb.intensity = L.amb;
     this.skyMat.uniforms.uTop.value.set(L.top); this.skyMat.uniforms.uBot.value.set(L.bot);
     this.scene.fog.color.set(L.fog); this.scene.fog.near = L.fogNear; this.scene.fog.far = L.fogFar;
-    const u = this.compMat.uniforms; u.uSat.value = L.sat; u.uWarm.value = L.warm; u.uCon.value = L.con; u.uVig.value = L.vig;
+    const u = this.compMat.uniforms, hk = this.hd2d ? 1 : 0; u.uSat.value = L.sat * (1 + 0.08 * hk); u.uWarm.value = L.warm; u.uCon.value = L.con * (1 + 0.04 * hk); u.uVig.value = L.vig;
     this.cardTint = L.card;
   }
 
@@ -200,7 +222,9 @@ export class Engine {
   /** id ile karakter tanımla; spec = cast.js drawChar spec'i; h = boy (m) */
   actor(id, spec, o = {}) {
     const wide = o.wide || 1, cw = Math.round(720 * wide), ch = 1200, c = document.createElement("canvas"); c.width = cw; c.height = ch;
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    let px = null; if (this.hd2d) { px = document.createElement("canvas"); px.width = Math.round(cw / this.pix); px.height = Math.round(ch / this.pix); }
+    const tex = new THREE.CanvasTexture(px || c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    if (px) { tex.generateMipmaps = false; tex.minFilter = tex.magFilter = THREE.NearestFilter; }
     const h = o.h || (spec.build === "kid" ? 1.7 : 2.2), w = h * 0.6 * wide;
     const geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h * 0.475, 0);
     const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, color: new THREE.Color("#ffffff") });
@@ -208,12 +232,12 @@ export class Engine {
     mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.54, h * 0.24), new THREE.MeshBasicMaterial({ map: T.blob(), transparent: true, depthWrite: false, fog: false })); blob.rotation.x = -Math.PI / 2; blob.userData.noink = true; blob.renderOrder = 1;
     this.scene.add(mesh, blob); mesh.visible = blob.visible = false;
-    const a = { id, spec, c, g: c.getContext("2d"), tex, mesh, blob, h, wide, key: "" }; this.actors.set(id, a); return a;
+    const a = { id, spec, c, g: c.getContext("2d"), px, tex, mesh, blob, h, wide, key: "" }; this.actors.set(id, a); return a;
   }
   _placeActor(a, s, cam) {
     const st = s.st || {}, pos = s.pos || [0, 0, 0];
     const key = JSON.stringify(st, (k, v) => (typeof v === "number" ? Math.round(v * 100) / 100 : v));
-    if (key !== a.key) { a.g.clearRect(0, 0, a.c.width, a.c.height); a.g.save(); a.g.scale(a.c.height / 1000, a.c.height / 1000); a.g.translate((a.wide - 1) * 300, 0); drawChar(a.g, a.spec, st); a.g.restore(); a.tex.needsUpdate = true; a.key = key; }
+    if (key !== a.key) { a.g.clearRect(0, 0, a.c.width, a.c.height); a.g.save(); a.g.scale(a.c.height / 1000, a.c.height / 1000); a.g.translate((a.wide - 1) * 300, 0); drawChar(a.g, a.spec, st); a.g.restore(); if (a.px) this._pixelize(a.c, a.px); a.tex.needsUpdate = true; a.key = key; }
     a.mesh.visible = a.blob.visible = true;
     a.mesh.position.set(pos[0], pos[1], pos[2]);
     const yaw = s.yaw ?? Math.atan2(cam.position.x - pos[0], cam.position.z - pos[2]);
@@ -222,16 +246,29 @@ export class Engine {
     a.mesh.material.color.set(s.tint || this.cardTint);
     a.blob.position.set(pos[0], pos[1] + 0.02, pos[2]); a.blob.scale.setScalar(sc); a.blob.visible = s.blob !== false && pos[1] < 50;
   }
+  /** HD-2D: büyük çizimi küçük tuvale indir, kenarları sert (alfa eşik) + renkleri hafif kademelendir */
+  _pixelize(src, dst) {
+    const g = dst.getContext("2d", { willReadFrequently: true }); g.clearRect(0, 0, dst.width, dst.height); g.imageSmoothingQuality = "high"; g.drawImage(src, 0, 0, dst.width, dst.height);
+    const im = g.getImageData(0, 0, dst.width, dst.height), d = im.data, q = (v) => Math.min(255, Math.round(v / 20) * 20);
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 110) { d[i + 3] = 0; continue; } const a = d[i + 3] / 255; d[i] = q(d[i] / a); d[i + 1] = q(d[i + 1] / a); d[i + 2] = q(d[i + 2] / a); d[i + 3] = 255; }
+    // net 1 piksel kontur: dolu piksele komşu boş piksel = mürekkep rengi
+    const W = dst.width, H = dst.height, op = new Uint8Array(W * H); for (let j = 0; j < W * H; j++) op[j] = d[j * 4 + 3] ? 1 : 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const j = y * W + x; if (op[j]) continue;
+      if ((x > 0 && op[j - 1]) || (x < W - 1 && op[j + 1]) || (y > 0 && op[j - W]) || (y < H - 1 && op[j + W])) { d[j * 4] = 0x1d; d[j * 4 + 1] = 0x16; d[j * 4 + 2] = 0x22; d[j * 4 + 3] = 255; } }
+    g.putImageData(im, 0, 0);
+  }
   _fx(i, s, cam) {
     let m = this.fxPool[i];
     if (!m) {
       const c = document.createElement("canvas"); c.width = c.height = 512;
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      let px = null; if (this.hd2d) { px = document.createElement("canvas"); px.width = px.height = 64; }
+      const tex = new THREE.CanvasTexture(px || c); tex.colorSpace = THREE.SRGBColorSpace;
+      if (px) { tex.generateMipmaps = false; tex.minFilter = tex.magFilter = THREE.NearestFilter; }
       m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.4, side: THREE.DoubleSide, fog: false }));
-      m.userData = { card: true, c, g: c.getContext("2d"), tex, key: "" }; this.scene.add(m); this.fxPool[i] = m;
+      m.userData = { card: true, c, px, g: c.getContext("2d"), tex, key: "" }; this.scene.add(m); this.fxPool[i] = m;
     }
     const key = s.kind + (Math.round((s.t || 0) * 30)) + JSON.stringify(s.opt || {});
-    if (key !== m.userData.key) { m.userData.g.clearRect(0, 0, 512, 512); drawFx(m.userData.g, s.kind, s.t || 0, s.opt || {}); m.userData.tex.needsUpdate = true; m.userData.key = key; }
+    if (key !== m.userData.key) { m.userData.g.clearRect(0, 0, 512, 512); drawFx(m.userData.g, s.kind, s.t || 0, s.opt || {}); if (m.userData.px) this._pixelize(m.userData.c, m.userData.px); m.userData.tex.needsUpdate = true; m.userData.key = key; }
     m.visible = true; m.position.set(...s.pos); const sz = s.size || 1; m.scale.set(sz, sz, sz);
     m.lookAt(cam.position); if (s.rot) m.rotateZ(s.rot);
   }
@@ -297,13 +334,33 @@ export class Engine {
     // 4) alan derinliği
     const dof = S.dof || {}, du = this.dofMat.uniforms;
     let focus = dof.focus ?? 6; if (Array.isArray(focus)) focus = cam.position.distanceTo(new THREE.Vector3(...focus));
-    du.uFocus.value = focus; du.uAmt.value = (dof.amount ?? 0) * this.scale * (this.H / 1920); du.uRange.value = dof.range ?? Math.max(1.5, focus * 0.35);
+    if (this.hd2d) {
+      const hd = S.hd2d || {};
+      this.brightMat.uniforms.uThr.value = hd.thr ?? 1.0; this.fsQuad.material = this.brightMat; gl.setRenderTarget(this.rtB1); gl.render(this.fsScene, this.fsCam);
+      const bu = this.blurMat.uniforms, W = this.rtB1.width, H = this.rtB1.height;
+      for (let k = 0; k < 2; k++) for (const [src, dst, x, y] of [[this.rtB1, this.rtB2, 1.6 * (k + 1) / W, 0], [this.rtB2, this.rtB1, 0, 1.6 * (k + 1) / H]]) {
+        bu.tImg.value = src.texture; bu.uDir.value.set(x, y); this.fsQuad.material = this.blurMat; gl.setRenderTarget(dst); gl.render(this.fsScene, this.fsCam); }
+      du.uBloom.value = hd.bloom ?? 0.6; du.uTilt.value = (hd.tilt ?? 7) * this.scale * (this.H / 1920);
+    }
+    du.uFocus.value = focus; du.uAmt.value = (dof.amount ?? 0) * (this.hd2d ? 1.6 : 1) * this.scale * (this.H / 1920); du.uRange.value = dof.range ?? Math.max(1.5, focus * 0.35);
     this.fsQuad.material = this.dofMat; gl.setRenderTarget(null); gl.render(this.fsScene, this.fsCam);
     // 5) 2D katman
     const g = this.og; g.drawImage(gl.domElement, 0, 0);
+    if (this.hd2d && (S.hd2d || {}).motes !== 0) this._motes(f, g, (S.hd2d || {}).motes ?? 1);
     if (S.overlay) S.overlay(g, this.rw, this.rh, this.scale);
     if (this.captions && S.caption !== false) this._caption(f, g);
     return this.out;
+  }
+  /** HD-2D: ışıkta süzülen toz zerreleri (2D, kareye bağlı, deterministik) */
+  _motes(f, g, amt) {
+    const k = this.rw / 1080, t = f / this.fps; g.save(); g.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 46; i++) {
+      const r1 = Math.sin(i * 91.7) * 43758.5 % 1, r2 = Math.sin(i * 47.3 + 3) * 24634.6 % 1, r3 = Math.abs(Math.sin(i * 12.9 + 7) * 9631.1 % 1);
+      const x = ((Math.abs(r1) + t * 0.012 * (0.5 + r3) + 0.03 * Math.sin(t * 0.7 + i)) % 1) * this.rw, y = ((Math.abs(r2) - t * 0.02 * (0.4 + r3) + 10) % 1) * this.rh;
+      const a = amt * (0.18 + 0.32 * r3) * (0.6 + 0.4 * Math.sin(t * 2 + i)), s = Math.round((3 + 4 * r3) * k);
+      g.fillStyle = `rgba(255,236,190,${a.toFixed(3)})`; g.fillRect(Math.round(x / s) * s, Math.round(y / s) * s, s, s);
+    }
+    g.restore();
   }
   _caption(f, g) {
     const t = f / this.fps; let w = null;

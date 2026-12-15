@@ -36,6 +36,11 @@ The old 3D facts videos (`queue_en/`, `engine/fmt.js`) are no longer posted. The
 - `post.json`: `{"title": "<Series> (Part N)", "text": "<hook>\n\nWhat would YOU do?\n🅰️ …\n🅱️ …\n\nComment A or B, you decide what happens next 👇\n(Fiction story)", "hashtags": [8], "sources": ["Fiction: original story (not a real event)"]}`
 
 ## Building the video files (cartoon/en_kit)
+- **Visual style: HD-2D** (since Dec 2026). `build.py` writes `style: "hd2d"` into `meta`; the engine then draws characters and effects as
+  pixel-art sprites (crisp 1 px outline), pixelates surface textures, drops the cartoon ink lines, and adds bloom on lamps/emissive
+  props, tilt-shift + stronger depth blur and floating dust motes. Signs, phone screens and paper close-ups stay sharp. Per shot you can
+  return `hd2d: { bloom, tilt, thr, motes }` from `frame()` to tune it (defaults 0.6 / 7 / 1.0 / 1). The Turkish line does not set
+  `style`, so it renders exactly as before.
 - `common.js` (titles, A/B cards, tags, phone screens), one set file per series (`h.js`, `t.js`, `m.js`: lights, sets, actors, cameras),
   and per episode `eps/<ep>.txt` (script) + `eps/<ep>.js` (`const SH = [[sentenceIndex, "shot"], …]` + `EP(name, K)` returning
   `{cam, light, overlay}`). Copy the closest existing episode of the same series and adapt it. New props/sets go into the series file.

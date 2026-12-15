@@ -1,5 +1,5 @@
 // en_m_003b_penny_mountain — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1421, anchors: [14, 69, 137, 293, 366, 443, 520, 597, 724, 763, 806, 899, 983, 1056, 1158, 1238, 1313, 1357] };
+export const meta = { fps: 30, frames: 1421, anchors: [14, 69, 137, 293, 366, 443, 520, 597, 724, 763, 806, 899, 983, 1056, 1158, 1238, 1313, 1357], style: "hd2d" };
 const SH = [[0, "hook"], [2, "recap"], [3, "dawn"], [4, "d29"], [5, "beat"], [6, "back"], [7, "pile"], [9, "count"], [11, "trucks"], [12, "check"], [14, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

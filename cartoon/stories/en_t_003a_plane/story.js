@@ -1,5 +1,5 @@
 // en_t_003a_plane — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1367, anchors: [14, 95, 125, 340, 429, 510, 637, 712, 739, 807, 896, 960, 1024, 1088, 1159, 1259, 1303] };
+export const meta = { fps: 30, frames: 1367, anchors: [14, 95, 125, 340, 429, 510, 637, 712, 739, 807, 896, 960, 1024, 1088, 1159, 1259, 1303], style: "hd2d" };
 const SH = [[0, "hook"], [2, "recap"], [3, "aisle"], [4, "env"], [5, "photo"], [6, "back"], [8, "cockpit"], [9, "pilot"], [10, "speak"], [12, "doors"], [13, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

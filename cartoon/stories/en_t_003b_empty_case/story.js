@@ -1,5 +1,5 @@
 // en_t_003b_empty_case — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1257, anchors: [14, 132, 184, 409, 467, 510, 596, 718, 794, 874, 920, 958, 997, 1056, 1149, 1193] };
+export const meta = { fps: 30, frames: 1257, anchors: [14, 132, 184, 409, 467, 510, 596, 718, 794, 874, 920, 958, 997, 1056, 1149, 1193], style: "hd2d" };
 const SH = [[0, "hook"], [2, "recap"], [3, "test"], [5, "badge"], [6, "gone"], [8, "ring"], [9, "home"], [11, "dont"], [12, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

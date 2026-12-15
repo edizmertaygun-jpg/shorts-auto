@@ -1,5 +1,5 @@
 // en_h_006b_drove_away — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1404, anchors: [14, 64, 158, 288, 365, 429, 530, 586, 683, 752, 807, 887, 929, 1006, 1061, 1183, 1296, 1340] };
+export const meta = { fps: 30, frames: 1404, anchors: [14, 64, 158, 288, 365, 429, 530, 586, 683, 752, 807, 887, 929, 1006, 1061, 1183, 1296, 1340], style: "hd2d" };
 const SH = [[0, "hook"], [1, "engine"], [2, "recap"], [3, "lockcar"], [4, "gps"], [6, "drive"], [7, "mirror2"], [8, "ash"], [9, "hands"], [10, "self"], [12, "book"], [13, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

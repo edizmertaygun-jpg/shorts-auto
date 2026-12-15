@@ -1,5 +1,5 @@
 // en_m_003a_three_cases — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.
-export const meta = { fps: 30, frames: 1366, anchors: [14, 69, 137, 293, 369, 442, 524, 603, 667, 748, 850, 931, 982, 1050, 1081, 1141, 1195, 1258, 1301] };
+export const meta = { fps: 30, frames: 1366, anchors: [14, 69, 137, 293, 369, 442, 524, 603, 667, 748, 850, 931, 982, 1050, 1081, 1141, 1195, 1258, 1301], style: "hd2d" };
 const SH = [[0, "hook"], [2, "recap"], [3, "grab"], [4, "notebook"], [5, "lost"], [6, "offer"], [8, "cases"], [10, "knows"], [11, "pick"], [12, "empty"], [14, "switch"], [15, "choice"]];
 // ---------- shared helpers (@ai.batuhan English A/B series) ----------
 const ff = `CizgiFont, Nunito, sans-serif`;

@@ -18,7 +18,7 @@ anchors = re.search(r"\[([\d, ]+)\]", out).group(1); frames = re.search(r"frames
 assert len(anchors.split(",")) == len(lines), (len(anchors.split(",")), len(lines))
 epjs = open(f"{H}/eps/{ep}.js").read(); first, rest = epjs.split("\n", 1)
 js = f"// {sid} — @ai.batuhan English A/B cartoon series (fiction). Built by cartoon/en_kit/build.py; edit the parts there and rebuild.\n" \
-     f"export const meta = {{ fps: 30, frames: {frames}, anchors: [{anchors}] }};\n" + first + "\n" + open(f"{H}/common.js").read() + "\n" + open(f"{H}/{ser}.js").read() + "\n" + rest
+     f"export const meta = {{ fps: 30, frames: {frames}, anchors: [{anchors}], style: \"hd2d\" }};\n" + first + "\n" + open(f"{H}/common.js").read() + "\n" + open(f"{H}/{ser}.js").read() + "\n" + rest
 d = f"{REPO}/cartoon/stories/{sid}"; os.makedirs(d, exist_ok=True)
 open(f"{d}/story.js", "w").write(js); open(f"{d}/script.txt", "w").write("\n".join(lines) + "\n")
 words = len(clean.split()); print(f"{sid}: {len(lines)} sentences, {words} words, nominal {int(frames)/30:.1f} s")
