@@ -1,0 +1,27 @@
+{
+ "nominal": true,
+ "sfx": [
+  {"t": 0.1, "kind": "sting", "gain_db": -6},
+  {"t": 0.6, "kind": "footsteps", "gain_db": -9},
+  {"t": 2.6, "kind": "impact", "gain_db": -7},
+  {"t": 4.9, "kind": "cash", "gain_db": -6},
+  {"t": 9.1, "kind": "whoosh", "gain_db": -7},
+  {"t": 13.6, "kind": "paper", "gain_db": -5},
+  {"t": 16.4, "kind": "paper", "gain_db": -5},
+  {"t": 21.1, "kind": "thud", "gain_db": -8},
+  {"t": 24.7, "kind": "magic", "gain_db": -9},
+  {"t": 28.8, "kind": "door", "gain_db": -6},
+  {"t": 32.2, "kind": "sting", "gain_db": -7},
+  {"t": 34.7, "kind": "success", "gain_db": -9},
+  {"t": 37.0, "kind": "ding", "gain_db": -7},
+  {"t": 39.9, "kind": "whoosh", "gain_db": -7},
+  {"t": 42.0, "kind": "cash", "gain_db": -5},
+  {"t": 45.0, "kind": "whoosh", "gain_db": -6},
+  {"t": 45.2, "kind": "pop", "gain_db": -6},
+  {"t": 49.6, "kind": "whoosh", "gain_db": -6},
+  {"t": 49.8, "kind": "pop", "gain_db": -6},
+  {"t": 54.3, "kind": "riser", "gain_db": -10},
+  {"t": 56.6, "kind": "ding", "gain_db": -6},
+  {"t": 61.2, "kind": "impact", "gain_db": -7}
+ ]
+}
