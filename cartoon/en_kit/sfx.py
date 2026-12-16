@@ -18,7 +18,8 @@ FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "s
       "rip": "paper", "warm": "magic", "blackout": "thud", "swap": "sting", "exit": "riser", "shut": "impact", "write": "paper", "mine": "paper", "sink": "magic", "reply": "sting", "lock": "door",
       "real": "riser", "hands": "sting", "glow": "magic", "car": "zip", "wait": "riser", "clock": "tick", "arrive": "thud", "guest": "footsteps", "hello": "riser", "pen": "click",
       "cases": "whoosh", "pick": "pop", "empty": "sting", "dawn": "riser", "pile": "crash", "check": "paper", "trucks": "boing", "knows": "riser", "switch": "riser", "count": "coin", "beat": "success",
-      "scream": "sting", "review": "paper", "lockcar": "click", "mirror2": "riser", "ash": "magic"}
+      "scream": "sting", "review": "paper", "lockcar": "click", "mirror2": "riser", "ash": "magic",
+      "slam2": "impact", "window": "riser", "screen": "sting", "unlock": "click", "rollback": "whoosh", "lights": "impact", "clap": "pop", "seat": "buzz", "sprint": "footsteps"}
 GAIN = {"sting": -5, "riser": -7, "footsteps": -8, "buzz": -8, "drumroll": -10, "tick": -5, "whoosh": -7}
 import sys
 for sid in sys.argv[1:]:

@@ -4,6 +4,8 @@ const TENSE = { ...AIR, sunI: 0.4, hemiI: 0.5, amb: 0.14, card: "#c9cede", vig: 
 const GATE = { ...AIR, sun: "#9fb0e0", sunI: 0.3, hemiI: 0.45, amb: 0.12, sky: "#3a4a7a", top: "#05070f", bot: "#05070f", fog: "#05070f", fogNear: 8, fogFar: 30, card: "#aab4d0", vig: 0.62 };
 const BX = 0, GX = 100, DX = 200, NX = 300, SX = 400, PX = 500;   // baggage, gate, desk, phone, screen, pass
 const AX = 600, EX = 700;   // plane cabin, close-ups (photo, badge)
+const WX = 800;   // part 4 close-ups (plane window, tarmac)
+const GATEON = { ...AIR, sunI: 0.6, hemiI: 0.75, amb: 0.2, card: "#e8ecf4", vig: 0.45 };
 const CABIN = { ...AIR, sun: "#c8d4ff", sunI: 0.45, hemiI: 0.6, amb: 0.16, sky: "#6a7aa0", top: "#0a0e1a", bot: "#0a0e1a", fog: "#0a0e1a", fogNear: 10, fogFar: 34, card: "#b8c2dc", vig: 0.55 };
 const CASE = "#1c1f26";
 
@@ -87,6 +89,30 @@ export function build(E) {
   R.ph.home = E.plane(1.75, 2.7, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 700, 1080, (c) => { c.fillStyle = "#23262f"; c.fillRect(0, 0, 700, 1080); c.fillStyle = "#151a24"; c.fillRect(34, 34, 632, 1012);
     c.fillStyle = "#ffffff"; c.textAlign = "center"; c.font = `900 110px ${ff}`; c.fillText("HOME", 350, 340); c.fillStyle = "#8a93a6"; c.font = `800 40px ${ff}`; c.fillText("calling...", 350, 420);
     c.fillStyle = "#2fbf5a"; c.beginPath(); c.arc(220, 640, 80, 0, 7); c.fill(); c.fillStyle = "#e0403a"; c.beginPath(); c.arc(480, 640, 80, 0, 7); c.fill(); }) }), [NX, 0.2, 0], { noShadow: true });
+  // part 4: plane window close-ups, tarmac view with a moving jet, courier badge, suitcase phone
+  E.plane(30, 30, E.flat("#0b0e16", { fog: false }), [WX, 0, -4], { noink: true, noShadow: true });
+  const oval = (c, inner) => { c.fillStyle = "#d8dce4"; c.fillRect(0, 0, 700, 900); c.save(); c.beginPath(); c.roundRect(110, 110, 480, 680, 240); c.clip(); inner(c); c.restore();
+    c.strokeStyle = "#9aa0aa"; c.lineWidth = 26; c.beginPath(); c.roundRect(110, 110, 480, 680, 240); c.stroke(); };
+  const gateView = (c) => { c.fillStyle = "#0d1630"; c.fillRect(0, 0, 700, 900); c.fillStyle = "#3a4256"; c.fillRect(0, 420, 700, 480); c.fillStyle = "#f2c230"; c.fillRect(190, 300, 320, 130);
+    c.fillStyle = "#1d1622"; c.textAlign = "center"; c.font = `900 84px ${ff}`; c.fillText("GATE 9", 350, 395); c.fillStyle = "#59647e"; for (let i = 0; i < 4; i++) c.fillRect(150 + i * 110, 600, 90, 70); };
+  R.win = {
+    gate: canvasTex(THREE, 700, 900, (c) => oval(c, gateView)),
+    glitch: canvasTex(THREE, 700, 900, (c) => oval(c, (c) => { gateView(c); for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? "rgba(122,208,255,.55)" : "rgba(255,90,74,.45)"; c.fillRect(0, 120 + i * 52, 700, 10 + (i * 7) % 18); } })),
+    tarmac: canvasTex(THREE, 1000, 700, (c) => { c.fillStyle = "#070b18"; c.fillRect(0, 0, 1000, 700); c.fillStyle = "#e8eefc"; for (let i = 0; i < 50; i++) c.fillRect((i * 137) % 1000, (i * 61) % 260, 3, 3);
+      c.fillStyle = "#2a3044"; c.fillRect(0, 430, 1000, 270); c.fillStyle = "#f2c230"; for (let i = 0; i < 8; i++) c.fillRect(40 + i * 130, 600, 70, 10);
+      c.fillStyle = "#3a4256"; c.fillRect(560, 160, 420, 280); c.fillStyle = "#ffe9a0"; c.fillRect(600, 230, 340, 210); c.fillStyle = "#1d1622"; c.font = `900 50px ${ff}`; c.textAlign = "center"; c.fillText("HANGAR 2", 770, 210);
+      c.strokeStyle = "#9aa0aa"; c.lineWidth = 18; c.strokeRect(9, 9, 982, 682); }),
+  };
+  for (const k in R.win) R.win[k] = E.plane(k === "tarmac" ? 3.2 : 1.6, k === "tarmac" ? 2.24 : 2.06, E.flat("#ffffff", { fog: false, map: R.win[k] }), [WX, 0.2, 0], { noShadow: true });
+  R.jet = E.plane(1.5, 0.6, E.flat("#ffffff", { fog: false, transparent: true, map: canvasTex(THREE, 600, 240, (c) => { c.fillStyle = "#c8d0e0"; c.beginPath(); c.ellipse(300, 150, 260, 42, 0, 0, 7); c.fill();
+    c.fillRect(90, 60, 60, 100); c.fillStyle = "#a8b0c0"; c.beginPath(); c.moveTo(250, 160); c.lineTo(420, 160); c.lineTo(330, 225); c.fill(); c.fillStyle = "#1d2a44"; for (let i = 0; i < 9; i++) c.fillRect(200 + i * 30, 135, 14, 12); c.fillStyle = "#ffe9a0"; c.beginPath(); c.arc(548, 150, 10, 0, 7); c.fill(); }) }), [WX, 0, 0.05], { noShadow: true });
+  R.cu.courier = E.plane(3.0, 2.0, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 900, 600, (c) => { c.fillStyle = "#0b0e16"; c.fillRect(0, 0, 900, 600);
+    const g = c.createLinearGradient(0, 80, 0, 520); g.addColorStop(0, "#eef2f8"); g.addColorStop(1, "#9aa4b4"); c.fillStyle = g; c.beginPath(); c.roundRect(110, 80, 680, 440, 50); c.fill();
+    c.strokeStyle = "#5a6474"; c.lineWidth = 10; c.stroke(); c.fillStyle = "#1d2a44"; c.textAlign = "center"; c.font = `900 84px ${ff}`; c.fillText("COURIER", 450, 220);
+    c.fillStyle = "#b8202a"; c.font = `900 120px ${ff}`; c.fillText("YOU", 450, 360); c.fillStyle = "#1d2a44"; c.font = `800 46px ${ff}`; c.fillText("LEVEL ONE · 14C", 450, 455); }) }), [EX, 0.2, 0], { noShadow: true });
+  R.ph.seat = E.plane(1.75, 2.7, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 700, 1080, (c) => { c.fillStyle = "#23262f"; c.fillRect(0, 0, 700, 1080); c.fillStyle = "#151a24"; c.fillRect(34, 34, 632, 1012);
+    c.fillStyle = "#ffffff"; c.textAlign = "center"; c.font = `900 80px ${ff}`; c.fillText("SEAT 14C", 350, 330); c.fillStyle = "#8a93a6"; c.font = `800 40px ${ff}`; c.fillText("calling...", 350, 410);
+    c.fillStyle = "#2fbf5a"; c.beginPath(); c.arc(220, 640, 80, 0, 7); c.fill(); c.fillStyle = "#e0403a"; c.beginPath(); c.arc(480, 640, 80, 0, 7); c.fill(); }) }), [NX, 0.2, 0], { noShadow: true });
   // red coat left on a gate seat
   R.coat = E.group(null, [GX + 0.35, 0, 1.4]); E.box(0.62, 0.12, 0.55, E.mat("#e0343a"), [0, 0.53, 0.02], { parent: R.coat }); E.box(0.62, 0.55, 0.08, E.mat("#a8222a"), [0, 0.6, -0.26], { parent: R.coat });
   for (const x of [-0.22, 0.22]) E.box(0.14, 0.5, 0.12, E.mat("#e0343a"), [x, 0.12, 0.3], { parent: R.coat }); E.box(0.5, 0.1, 0.16, E.mat("#8a1a20"), [0, 1.12, -0.24], { parent: R.coat }); E.box(0.16, 0.05, 0.24, E.mat("#7ad0ff", { emissive: "#7ad0ff", glow: 2 }), [0.12, 0.66, 0.08], { parent: R.coat, rot: [0, 0.4, 0] });
@@ -106,7 +132,7 @@ export function frame(f, E) {
   const on = (i, n = 10) => X.smooth(X.span(f, meta.anchors[i] - 2, meta.anchors[i] + n));
   const shake = 1.2 * Math.sin(t * 1.4);
   for (const k in R.ph) R.ph[k].visible = false;
-  for (const k in R.cu) R.cu[k].visible = false; R.coat.visible = false; R.ck.rotation.y = 0; R.ckL.intensity = 0;
+  for (const k in R.cu) R.cu[k].visible = false; R.coat.visible = false; R.ck.rotation.y = 0; R.ckL.intensity = 0; for (const k in R.win) R.win[k].visible = false; R.jet.visible = false;
   R.cases.forEach((m, i) => { m.position.x = BX - 3.6 + ((i * 1.5 + f / 90) % 7.2); });
   const K = { X, t, d, f, f0, f1, A, FX, st, C, put, on, shake, E };
   const r = EP(sh.name, K) || {}, cam = r.cam;

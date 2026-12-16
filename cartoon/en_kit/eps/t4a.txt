@@ -1,0 +1,18 @@
+You buckle into seat 14C.
+The doors slam shut.
+A ringing suitcase that wasn't yours put you on an empty plane, flown by the man in grey.
+The engines roar.
+You look out the window.
+Gate 9 is still right there.
+The window is just a screen.
+This plane never left the ground.
+The man in grey walks down the aisle.
+[GREY] Relax, it's a training plane.
+[GREY] You carried my case all night and never opened it.
+He hands you a silver badge with your name on it.
+Courier, level one.
+Then the suitcase on your lap clicks open by itself.
+A, you look inside the suitcase.
+B, you pin on the badge instead.
+What would you do?
+Comment A or B!
