@@ -2,7 +2,7 @@
 Add new shot names to FX. post.json is written by hand (see GUIDE_EN.md)."""
 import json, re, os
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stories") + "/"
-V = {"h": {"N": "en-US-ChristopherNeural", "VOICE": "en-US-GuyNeural", "DOUBLE": "en-US-AndrewNeural", "RATE": "+4%"},
+V = {"h": {"N": "en-US-ChristopherNeural", "VOICE": "en-US-GuyNeural", "DOUBLE": "en-US-AndrewNeural", "CLERK": "en-US-JennyNeural", "RADIO": "en-US-AndrewNeural", "RATE": "+4%"},
      "t": {"N": "en-US-AndrewNeural", "CALLER": "en-US-ChristopherNeural", "ANNOUNCER": "en-US-MichelleNeural", "WOMAN": "en-US-AriaNeural", "AGENT": "en-US-JennyNeural", "GREY": "en-US-GuyNeural", "RATE": "+6%"},
      "m": {"N": "en-US-AndrewNeural", "STRANGER": "en-GB-RyanNeural", "FRIEND": "en-US-EricNeural", "RATE": "+6%"}}
 FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "send": "click", "photo": "click", "host1": "buzz", "knock": "thud", "voice": "door",
@@ -19,7 +19,9 @@ FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "s
       "real": "riser", "hands": "sting", "glow": "magic", "car": "zip", "wait": "riser", "clock": "tick", "arrive": "thud", "guest": "footsteps", "hello": "riser", "pen": "click",
       "cases": "whoosh", "pick": "pop", "empty": "sting", "dawn": "riser", "pile": "crash", "check": "paper", "trucks": "boing", "knows": "riser", "switch": "riser", "count": "coin", "beat": "success",
       "scream": "sting", "review": "paper", "lockcar": "click", "mirror2": "riser", "ash": "magic",
-      "slam2": "impact", "window": "riser", "screen": "sting", "unlock": "click", "rollback": "whoosh", "lights": "impact", "clap": "pop", "seat": "buzz", "sprint": "footsteps"}
+      "slam2": "impact", "window": "riser", "screen": "sting", "unlock": "click", "rollback": "whoosh", "lights": "impact", "clap": "pop", "seat": "buzz", "sprint": "footsteps",
+      "panel": "sting", "floors": "riser", "lobby": "ding", "clerk": "riser", "press": "click", "climb": "riser", "display": "sting", "slide": "whoosh", "hall": "riser", "room": "thud",
+      "card": "magic", "hello2": "sting", "sea": "riser", "desk": "paper", "notecu": "paper", "clock3": "tick", "crackle": "buzz", "radio": "riser", "voice2": "sting", "stairs": "footsteps", "slow": "footsteps", "beam": "whoosh", "speakr": "riser"}
 GAIN = {"sting": -5, "riser": -7, "footsteps": -8, "buzz": -8, "drumroll": -10, "tick": -5, "whoosh": -7}
 import sys
 for sid in sys.argv[1:]:

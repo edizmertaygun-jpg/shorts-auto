@@ -1,0 +1,18 @@
+The elevator has a button for floor 13.
+This hotel only has 12 floors.
+It's 1 AM, and you're the last guest to check in.
+The clerk hands you the key to room 1208.
+[CLERK] If the elevator stops between floors, stay inside.
+You press 12.
+The elevator climbs, and then it stops.
+The screen says 13.
+The doors slide open by themselves.
+A long red hallway, perfectly quiet.
+Every door is wide open, except one.
+Room 1313.
+Your key card turns warm in your hand.
+Now it says 1313.
+A, you step out and knock on 1313.
+B, you stay inside and press 12 again.
+What would you do?
+Comment A or B!
