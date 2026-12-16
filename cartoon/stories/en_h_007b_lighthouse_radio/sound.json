@@ -1,0 +1,150 @@
+{
+ "nominal": true,
+ "sfx": [
+  {
+   "t": 0.07,
+   "kind": "riser",
+   "gain_db": -7
+  },
+  {
+   "t": 2.61,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 2.73,
+   "kind": "sting",
+   "gain_db": -5
+  },
+  {
+   "t": 3.75,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 3.87,
+   "kind": "riser",
+   "gain_db": -7
+  },
+  {
+   "t": 8.81,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 8.93,
+   "kind": "paper",
+   "gain_db": -5
+  },
+  {
+   "t": 11.78,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 11.9,
+   "kind": "paper",
+   "gain_db": -5
+  },
+  {
+   "t": 14.61,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 14.73,
+   "kind": "tick",
+   "gain_db": -5
+  },
+  {
+   "t": 15.65,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 15.77,
+   "kind": "buzz",
+   "gain_db": -8
+  },
+  {
+   "t": 17.08,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 17.2,
+   "kind": "riser",
+   "gain_db": -7
+  },
+  {
+   "t": 25.15,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 25.27,
+   "kind": "sting",
+   "gain_db": -5
+  },
+  {
+   "t": 27.15,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 27.27,
+   "kind": "footsteps",
+   "gain_db": -8
+  },
+  {
+   "t": 30.35,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 30.47,
+   "kind": "footsteps",
+   "gain_db": -8
+  },
+  {
+   "t": 32.51,
+   "kind": "swish",
+   "gain_db": -9
+  },
+  {
+   "t": 32.63,
+   "kind": "drumroll",
+   "gain_db": -10
+  },
+  {
+   "t": 32.63,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 34.73,
+   "kind": "stamp",
+   "gain_db": -4
+  },
+  {
+   "t": 37.1,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 37.6,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 38.1,
+   "kind": "tick",
+   "gain_db": -6
+  },
+  {
+   "t": 39.5,
+   "kind": "impact",
+   "gain_db": -6
+  }
+ ]
+}
