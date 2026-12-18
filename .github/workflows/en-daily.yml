@@ -5,11 +5,11 @@ name: en-daily-short
 # (tools/cartoon_en_daily.py). Türkçe hattan (daily.yml) tamamen ayrı: video media-en dalı, sırlar IG2_TOKEN / IG2_USER_ID.
 # Eski 3D bilgi videoları (queue_en/) artık paylaşılmaz.
 on:
-  schedule:
-    # paylaşım 16:00 / 21:00 / 02:00 TR (13:00 / 18:00 / 23:00 UTC). Çizgi üretimi ~50-60 dk; ~2 saat önce başlar, saati bekler.
-    - cron: "7 11 * * *"
-    - cron: "7 16 * * *"
-    - cron: "7 21 * * *"
+  # DURDURULDU (18.12.2026, kullanıcı isteği): otomatik paylaşım kapalı. Yeniden açmak için aşağıdaki satırların başındaki # işaretlerini kaldır.
+  # schedule:
+  #   - cron: "7 11 * * *"
+  #   - cron: "7 16 * * *"
+  #   - cron: "7 21 * * *"
   push:
     branches: [main]
     paths: [".github/en-test"]   # bu dosya değişince deneme videosu üretilir (yükleme yok)
