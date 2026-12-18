@@ -1,0 +1,23 @@
+{
+ "nominal": true,
+ "sfx": [
+  {"t": 0.1, "kind": "buzz", "gain_db": -12},
+  {"t": 2.4, "kind": "sting", "gain_db": -6},
+  {"t": 6.5, "kind": "whoosh", "gain_db": -7},
+  {"t": 9.8, "kind": "thud", "gain_db": -9},
+  {"t": 12.7, "kind": "buzz", "gain_db": -13},
+  {"t": 17.0, "kind": "riser", "gain_db": -11},
+  {"t": 21.9, "kind": "thud", "gain_db": -8},
+  {"t": 25.6, "kind": "paper", "gain_db": -5},
+  {"t": 29.3, "kind": "sting", "gain_db": -6},
+  {"t": 34.2, "kind": "whoosh", "gain_db": -7},
+  {"t": 39.9, "kind": "impact", "gain_db": -8},
+  {"t": 45.7, "kind": "whoosh", "gain_db": -6},
+  {"t": 45.9, "kind": "pop", "gain_db": -6},
+  {"t": 49.7, "kind": "whoosh", "gain_db": -6},
+  {"t": 49.9, "kind": "pop", "gain_db": -6},
+  {"t": 53.1, "kind": "riser", "gain_db": -10},
+  {"t": 55.5, "kind": "ding", "gain_db": -6},
+  {"t": 59.0, "kind": "impact", "gain_db": -7}
+ ]
+}
