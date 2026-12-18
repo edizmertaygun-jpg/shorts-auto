@@ -10,9 +10,9 @@ on:
   #   - cron: "7 11 * * *"
   #   - cron: "7 16 * * *"
   #   - cron: "7 21 * * *"
-  push:
-    branches: [main]
-    paths: [".github/en-test"]   # bu dosya değişince deneme videosu üretilir (yükleme yok)
+  # push:   (DURDURULDU)
+  #   branches: [main]
+  #   paths: [".github/en-test"]
   workflow_dispatch:
     inputs:
       dry:
