@@ -21,7 +21,9 @@ FX = {"hook": "sting", "outside": "riser", "door": "whoosh", "note": "paper", "s
       "scream": "sting", "review": "paper", "lockcar": "click", "mirror2": "riser", "ash": "magic",
       "slam2": "impact", "window": "riser", "screen": "sting", "unlock": "click", "rollback": "whoosh", "lights": "impact", "clap": "pop", "seat": "buzz", "sprint": "footsteps",
       "panel": "sting", "floors": "riser", "lobby": "ding", "clerk": "riser", "press": "click", "climb": "riser", "display": "sting", "slide": "whoosh", "hall": "riser", "room": "thud",
-      "card": "magic", "hello2": "sting", "sea": "riser", "desk": "paper", "notecu": "paper", "clock3": "tick", "crackle": "buzz", "radio": "riser", "voice2": "sting", "stairs": "footsteps", "slow": "footsteps", "beam": "whoosh", "speakr": "riser"}
+      "card": "magic", "hello2": "sting", "sea": "riser", "desk": "paper", "notecu": "paper", "clock3": "tick", "crackle": "buzz", "radio": "riser", "voice2": "sting", "stairs": "footsteps", "slow": "footsteps", "beam": "whoosh", "speakr": "riser",
+      "opens": "door", "lobby2": "riser", "clock2": "tick", "welcome": "sting", "ding": "ding", "oldkey": "paper", "hotcard": "magic",
+      "press2": "click", "stuck": "riser", "warn2": "riser", "crack": "door", "lightsout": "thud", "ring": "bell", "call": "sting", "fall": "whoosh", "lobbyopen": "ding", "who": "sting"}
 GAIN = {"sting": -5, "riser": -7, "footsteps": -8, "buzz": -8, "drumroll": -10, "tick": -5, "whoosh": -7}
 import sys
 for sid in sys.argv[1:]:

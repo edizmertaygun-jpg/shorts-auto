@@ -123,6 +123,7 @@ export function build(E) {
   for (let i = 0; i < 12; i++) E.sphere(0.03, E.mat("#e8e4d8"), [EVX + 0.92 + (i % 2) * 0.16, 1.32 + Math.floor(i / 2) * 0.11, -1.24], { seg: 8 });
   const dsp = (n) => canvasTex(THREE, 400, 220, (c) => { c.fillStyle = "#120808"; c.fillRect(0, 0, 400, 220); c.fillStyle = n === 13 ? "#ff3a2a" : "#ffb04a"; c.font = `900 150px ${ff}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(n), 200, 118); });
   for (let n = 1; n <= 13; n++) { const m = E.plane(0.7, 0.38, E.flat("#ffffff", { map: dsp(n) }), [EVX, 2.55, -1.27], { noShadow: true }); m.visible = false; R.ev.disp.push(m); }
+  E.box(0.34, 0.5, 0.06, E.mat("#b8262e"), [EVX - 0.9, 1.0, -1.26]); R.ephone = E.box(0.12, 0.38, 0.06, E.mat("#1d1622"), [EVX - 0.9, 1.06, -1.2]);   // emergency phone
   R.evL = new THREE.PointLight(0xfff0d8, 6, 6, 1.6); R.evL.position.set(EVX, 2.7, 0); E.scene.add(R.evL);
   // red hallway (camera at the elevator end, +z, looking down to room 1313 at the far wall)
   S.room({ x: HWX, w: 3.4, d: 14, h: 3.0, wall: T.wallpaper("#8a1e22", "#7a181c"), floor: T.carpet("#5a1418", "#c9a24a"), floorRep: 0.3, window: false, door: false });
@@ -130,7 +131,9 @@ export function build(E) {
     E.plane(1.05, 2.35, E.flat("#08040a"), [x - sx * 0.005, 1.18, z], { rot: [0, -sx * Math.PI / 2, 0], noShadow: true });
     E.box(0.06, 2.35, 1.0, E.mat("#4a2414", { map: T.wood("#4a2414") }), [x - sx * 0.32, 0, z + 0.95], { rot: [0, sx * 0.7, 0] });
     E.label(T.sign(String(1301 + i * 2 + (sx > 0 ? 1 : 0)), { bg: "#e9c25a", fg: "#1d1622", size: 180, border: null }), 0.34, 0.14, [x - sx * 0.01, 2.55, z], { rot: [0, -sx * Math.PI / 2, 0], lit: false }); }
-  S.door(HWX, -6.96, { col: "#3a1410" });
+  R.d1313 = S.door(HWX, -6.96, { col: "#3a1410" });
+  E.plane(1.08, 2.4, E.flat("#ff6a3a"), [0, 1.225, 0.045], { parent: R.d1313, noShadow: true });   // glow behind the panel (seen when it cracks open)
+  R.evBack = E.plane(1.5, 2.7, E.flat("#d8d0c0"), [HWX, 1.35, 6.2], { rot: [0, Math.PI, 0], noShadow: true }); R.evBack.visible = false;   // lit elevator car behind the hall doors
   E.label(T.sign("1313", { bg: "#e9c25a", fg: "#1d1622", size: 200, border: null }), 0.6, 0.24, [HWX, 2.85, -6.9], { lit: false });
   R.under = E.box(1.0, 0.03, 0.08, E.mat("#ffe0a0", { emissive: "#ffd070", glow: 3 }), [HWX, 0.0, -6.85]);
   for (const z of [-4.5, -0.5, 3]) S.hangLamp(HWX, 3.0, z, { col: "#5a1418", i: 3.5 });
@@ -149,12 +152,18 @@ export function build(E) {
     c.fillStyle = glow ? "#ff5a4a" : "#ffffff"; c.font = `900 150px ${ff}`; c.textAlign = "center"; c.fillText(num, 450, 430); });
   R.kc = {
     k1208: card("1208", false), k1313: card("1313", true),
+    clock: canvasTex(THREE, 800, 800, (c) => { c.fillStyle = "#1a0808"; c.fillRect(0, 0, 800, 800); c.fillStyle = "#5a1418"; c.beginPath(); c.arc(400, 400, 360, 0, 7); c.fill();
+      c.fillStyle = "#f2e6cc"; c.beginPath(); c.arc(400, 400, 320, 0, 7); c.fill(); c.strokeStyle = "#c9a24a"; c.lineWidth = 16; c.stroke();
+      c.fillStyle = "#1d1622"; c.font = `900 70px ${ff}`; c.textAlign = "center"; c.textBaseline = "middle"; for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; c.fillText(String(i), 400 + Math.sin(a) * 250, 404 - Math.cos(a) * 250); }
+      c.fillStyle = "#8a1e22"; c.font = `900 40px ${ff}`; c.fillText("HOTEL", 400, 540);
+      c.strokeStyle = "#1d1622"; c.lineWidth = 26; c.lineCap = "round"; c.beginPath(); c.moveTo(400, 400); c.lineTo(400 + Math.sin(Math.PI / 6) * 150, 400 - Math.cos(Math.PI / 6) * 150); c.stroke(); }),
     panel: canvasTex(THREE, 600, 900, (c) => { c.fillStyle = "#3a3d44"; c.fillRect(0, 0, 600, 900); c.fillStyle = "#2a2d34"; c.beginPath(); c.roundRect(60, 40, 480, 820, 30); c.fill();
       for (let i = 0; i < 12; i++) { const x = 200 + (i % 2) * 200, y = 760 - Math.floor(i / 2) * 105; c.fillStyle = "#d8d4c8"; c.beginPath(); c.arc(x, y, 42, 0, 7); c.fill(); c.fillStyle = "#1d1622"; c.font = `900 40px ${ff}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(i + 1), x, y + 2); }
       const g = c.createRadialGradient(300, 125, 10, 300, 125, 110); g.addColorStop(0, "rgba(255,60,40,.9)"); g.addColorStop(1, "rgba(255,60,40,0)"); c.fillStyle = g; c.fillRect(150, 20, 300, 210);
       c.fillStyle = "#ff3a2a"; c.beginPath(); c.arc(300, 125, 52, 0, 7); c.fill(); c.fillStyle = "#ffffff"; c.font = `900 50px ${ff}`; c.fillText("13", 300, 128); }),
   };
-  for (const k in R.kc) R.kc[k] = E.plane(k === "panel" ? 1.4 : 3.0, k === "panel" ? 2.1 : 2.0, E.flat("#ffffff", { fog: false, map: R.kc[k] }), [KX, 0.2, 0], { noShadow: true });
+  for (const k in R.kc) R.kc[k] = E.plane(k === "panel" ? 1.4 : k === "clock" ? 2.4 : 3.0, k === "panel" ? 2.1 : k === "clock" ? 2.4 : 2.0, E.flat("#ffffff", { fog: false, map: R.kc[k] }), [KX, 0.2, 0], { noShadow: true });
+  R.hand = E.group(null, [KX, 0.2, 0.02]); E.plane(0.07, 0.9, E.flat("#b8202a", { fog: false }), [0, 0.38, 0], { parent: R.hand, noShadow: true }); R.hand.visible = false;   // clock minute hand
   // ===== lighthouse: exterior on a rock, keeper's lamp room, close-ups =====
   const wt = T.water("#16304a").clone(); wt.needsUpdate = true; wt.repeat.set(30, 30);
   E.plane(240, 240, E.mat("#ffffff", { map: wt }), [LHX, -0.3, 0], { rot: [-Math.PI / 2, 0, 0] }).castShadow = false;
@@ -204,6 +213,7 @@ export function build(E) {
   E.actor("clerk", { shirt: "#ffffff", jacket: "#5a1418", tie: "#1d1622", hair: "part", hairCol: "#1a1210", skin: "#e0b48e", seed: 11, pants: "#1d1622" });
   const me = { shirt: "#e8e0d0", jacket: "#9a3428", hair: "short", hairCol: "#3a2a1d", skin: "#f0cfae", seed: 5, pants: "#2f3a52" };
   E.actor("you", me); E.actor("double", { ...me, skin: "#3a3440", hairCol: "#0c0a10" }); E.actor("twin", me);
+  E.actor("guest", { shirt: "#dfe6ee", jacket: "#3a5a7a", hair: "part", hairCol: "#6a4a2a", skin: "#d8a880", seed: 21, pants: "#3a3a42" });
 }
 
 export function frame(f, E) {
@@ -218,6 +228,7 @@ export function frame(f, E) {
   for (const k in R.pg) R.pg[k].visible = false; R.m3.rotation.y = 0; R.m3.position.x = MX - 1.5;
   R.d3.position.x = CX + 1.5; R.d3.rotation.y = 0; R.m3.position.x = MX - 1.5; R.fd.position.x = CX - 1.5; R.out3.visible = false; R.outL.intensity = 0;
   for (const k in R.kc) R.kc[k].visible = false; for (const k in R.lh) R.lh[k].visible = false; R.ev.disp.forEach((m) => (m.visible = false)); R.ed[0].position.x = HWX - 0.36; R.ed[1].position.x = HWX + 0.36; R.beam.rotation.y = f / 40; R.lhd.position.x = WRX - 2.99; R.radioLed.visible = true;
+  R.hand.visible = false; R.evBack.visible = false; { const p = R.d1313.children[1]; p.rotation.y = 0; p.position.set(0, 1.225, 0.05); } R.d1313.children[2].visible = true; R.ephone.rotation.z = 0;
   const K = { X, t, d, f, f0, f1, A, FX, st, C, put, on, flick, shake, E };
   const r = EP(sh.name, K) || {}, cam = r.cam;
   const dof = { focus: A.length ? A[0].pos.map((v, i) => (i === 1 ? 1.4 : v)) : cam.look, amount: 4, range: A.length ? 0.9 : 2 };
