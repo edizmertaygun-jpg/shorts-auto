@@ -1,0 +1,19 @@
+You press 12 again, and again.
+The doors won't close.
+The elevator took you to floor 13, in a hotel with only 12 floors.
+You remember the clerk's warning.
+Stay inside.
+Down the hall, room 1313 opens a crack.
+The hallway lights go out, one by one, coming closer.
+Then the elevator's emergency phone rings.
+[CLERK] Don't step out, I'm bringing you down.
+The doors close, and the numbers fall.
+They open on the lobby.
+The clerk looks up, confused.
+[CLERK] Who are you?
+[CLERK] The guest from 1208 went upstairs 5 minutes ago.
+[CLERK] And I never called the elevator.
+A, you go up to room 1208.
+B, you ask to see the security camera.
+What would you do?
+Comment A or B!
