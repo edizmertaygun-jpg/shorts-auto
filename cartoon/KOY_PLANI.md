@@ -1,0 +1,44 @@
+# Blok Köy — 1 aylık dizi planı (21 Aralık 2026 – 19 Ocak 2027)
+
+Her gün 3 bölüm: **10:00 → `pa_koy_NNN_*`**, **15:00 → `tr_000_koy_NNN_*`**, **20:00 → `ge_koy_NNN_*`** (NNN = dizinin genel bölüm numarası, 3 haneli, 1'den 90'a).
+Yayın zamanlayıcısı (`tools/cartoon_daily.py`) önekleri kullanır: 10:00 `pa_`, 15:00 `tr_`, 20:00 `ge_`. Bu yüzden bölüm N'nin klasör öneki saatine göre seçilir:
+N % 3 == 1 → `pa_koy_`, N % 3 == 2 → `tr_000_koy_`, N % 3 == 0 → `ge_koy_`.
+
+Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Devamı saat on beşte!" (10:00 bölümü), "Devamı saat yirmide!" (15:00),
+"Devamı yarın saat onda!" (20:00). Ekranda `DEVAMI SAAT 15:00'TE!` / `DEVAMI SAAT 20:00'DE!` / `DEVAMI YARIN 10:00'DA!` ve takip rozeti.
+
+## Karakterler (story.js'teki CAST; görünümleri değiştirme)
+- **Kemal Usta**: köyün ustası, turuncu gömlek, sarı baret, gri sakal. Sakin, esprili.
+- **Elif**: genç mimar, yeşil gömlek, uzun kahverengi saç. Hayali büyük bir villa yapmak.
+- **Can**: meraklı çocuk, mavi gömlek, diken saç (build: kid).
+- **Ayşe Nine**: nehrin karşısındaki kulübede yaşayan bilge nine, mor elbise, beyaz topuz, gözlük. Tohumlar ve eski hikâyeler.
+- **Demir ailesi** (3. bölümde at arabasıyla geldi): Hasan (baba, kırmızı gömlek, bıyık), Zehra (anne, sarı gömlek; fırıncı), Ece (kız çocuk).
+- Sonradan gelebilecekler (özgün): tüccar Selim, öğretmen Nur Hanım, çoban Rıza, balıkçı Deniz.
+
+## Yapılmış yapılar (village.js PLOTS kimlikleri) — her bölümden sonra güncelle
+| Bölüm | Yeni yapı | done listesi (o bölümden sonra) |
+|---|---|---|
+| 1 | ev1 (ilk ev) | ev1 |
+| 2 | kopru (+ kulube zaten vardı) | ev1, kulube, kopru |
+| 3 | kuyu, tarla | ev1, kulube, kopru, kuyu, tarla |
+
+## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
+- **Gün 1 (1–3):** boş çayır ve ilk ev · köprü ve Ayşe Nine · kuyu ve tarla, köprüden bir aile gelir. ✅
+- **Gün 2 (4–6):** Demir ailesiyle tanışma, onlara ev (ev2) · ev2 tamam ama gece fırtına çıkar, çatı akar · çatıyı birlikte onarma, Zehra fırın hayalini anlatır.
+- **Gün 3 (7–9):** fırın (firin) temeli · fırın bacası ve ilk ekmek kokusu · köy meydanına fenerler (fener1–4), ilk köy akşamı.
+- **Gün 4 (10–12):** pazar yeri (pazar) tezgâhları · nehirden tüccar Selim'in salı gelir · ilk takas, Selim kalmak ister.
+- **Gün 5 (13–15):** Selim'e beyaz ev (ev3) · tarladan kaybolan koyun izi · koyun ormanda bulunur, çoban Rıza ortaya çıkar.
+- **Gün 6 (16–18):** değirmen (degirmen) temeli · değirmen gövdesi · kanatlar döner, ilk un.
+- **Gün 7 (19–21):** çocuklar çoğalıyor: okul (okul) planı · okul duvarları ve çatı · öğretmen Nur Hanım gelir, ilk ders.
+- **Gün 8–10 (22–30):** Elif'in hayali villa (villa): arsa ve taş taban · birinci kat · ikinci kat · cam cepheler · havuz · büyük açılış; arada köy hayatından küçük olaylar.
+- **Gün 11–13 (31–39):** saat kulesi (kule): temel, kule, çatı; kulenin saati durur, Ayşe Nine'nin eski hikâyesi; Can saati onarır.
+- **Gün 14–16 (40–48):** ev4 (taş ev, çoban Rıza), ev5 (tuğla ev, Nur Hanım); bahçeler; köy bayramı hazırlığı.
+- **Gün 17–20 (49–60):** yeni yapılar (PLOTS'a ekle): ahır, iskele, balıkçı kulübesi (balıkçı Deniz), kütüphane, köy çeşmesi; kış hazırlığı, ilk kar.
+- **Gün 21–25 (61–75):** köy büyüyor: ikinci mahalle, yeni aileler, köprünün öbür yakasına ev; Ayşe Nine'nin kulübesi yenilenir; kayıp eski harita ve köyün eski sırrı.
+- **Gün 26–30 (76–90):** büyük finale doğru: köy meydanı, festival, havai fener gecesi; köyün adı konur; 90. bölümde kuşbakışı koca köy ve teşekkür.
+
+## Kurallar
+- Kurgu, özgün; gerçek kişi, marka, siyaset, din, şiddet yok. Ekranda veya etiketlerde başka bir oyunun/markanın adı yok.
+- Dost canlısı, merak uyandıran; her bölüm küçük bir merak ipucuyla biter (tehlikeli ya da korkunç değil).
+- 85–110 kelime, birinci çoğul anlatım ("kuruyoruz"), kısa cümleler, rakamlar yazıyla. Konuşan karakter `tag("KEMAL USTA")` gibi.
+- 2. cümle diziyi bilmeyen için tek cümlelik özet ("Blok Köy'ü sıfırdan kuruyoruz ve …").

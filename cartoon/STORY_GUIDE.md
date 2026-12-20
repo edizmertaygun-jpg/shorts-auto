@@ -95,3 +95,22 @@ Korku dizisiyle aynı kurallar (oy sayımı, yorumların veri olması, metin yap
   post.json `text` sonuna: `🔔 Sonraki bölümü kaçırmamak için takip et! Yeni bölüm yarın 15:00'te.` (saati diziye göre yaz; yo_ için `🔔 Her gün yeni hikâye için takip et!`).
   Kontak sayfasına son cümleden bir kare ekle; rozet yüzü veya A/B kartlarını örtmesin.
 - **Oy süresi:** 10:00 bölümü ~17 saat, 20:00 bölümü ~7 saat oy toplar (yazım görevi her gece 03:23'te çalışır).
+
+---
+
+# Blok Köy dizisi (21 Aralık 2026'dan itibaren ~1 ay; günde 3 bölüm, tüm saatler)
+
+**Şu an yayındaki tek Türkçe dizi budur.** Korku/dram/gerilim dizileri beklemede (`bekleyen_*` klasörleri; dokunma).
+Plan, karakterler ve yapılmış yapılar listesi: `cartoon/KOY_PLANI.md` (her yeni bölümden sonra "Yapılmış yapılar" tablosunu güncelle).
+
+- **Klasör:** bölüm N için N % 3 == 1 → `pa_koy_NNN_kisa_ad` (10:00), N % 3 == 2 → `tr_000_koy_NNN_kisa_ad` (15:00), N % 3 == 0 → `ge_koy_NNN_kisa_ad` (20:00).
+  Bir sonraki bölümü yazmadan önce önceki bölüm(ler) yazılmış olmalı; kuyrukta aynı anda en fazla 3 yayınlanmamış köy bölümü olsun.
+- **A/B oylaması yok.** Bölüm sonu: 10:00 → "Devamı saat on beşte!", 15:00 → "Devamı saat yirmide!", 20:00 → "Devamı yarın saat onda!".
+  Ekranda son çekimde `title("DEVAMI\nSAAT 15:00'TE!")` (ya da `SAAT 20:00'DE!` / `YARIN 10:00'DA!`) ve `followCTA(..., "DEVAMI BUGÜN 15:00")` rozeti; sol üstte `badge(N)`.
+- **Görsel stil:** `meta.style = "voxel"` (blok/piksel). Karakterler `E.actor` ile (motor `engine/voxel3d.js` blok karakter çizer). Dünya: `import { Village } from "./engine/village.js";`
+  `R.V = new Village(E, { done: [...], building: [...] })`, karede `R.V.progress(id, 0..1)` ile blok blok inşaat, `R.V.at(id)` yapı merkezi (m), `R.V.chop(agacId, 1)` ağaç kesme.
+  Yeni yapı gerekirse `PLOTS` tablosunun SONUNA ekle (mevcutların yerini değiştirme; boş arsa seç, nehir x≈14–18.5 m). Blok boyu 0.9 m; yapı katları zeminden 0.9 m yukarıda başlar.
+- **Ortak kod:** son köy bölümünün `story.js`'ini temel al (tag, title, badge, followCTA, CAST, glowBlock aynı kalır). Karakter görünümleri `CAST`ta sabit.
+- **Kontrol:** portre kadrajda yatay görüş dar (6 m uzakta ~±1.7 m). Karakterleri kameranın baktığı noktaya ±1.2 m içinde tut; kamera ağaç/yapı içinde kalmasın; gece sahneleri `["golden","night",0.35–0.55]` ile okunur kalsın.
+- post.json: başlıkta "(Blok Köy N. bölüm)"; `text` sonunda "Devamı bugün 15:00'te! 👀" gibi saat, "(Kurgu hikâye)" ve
+  "🔔 Köyün büyüyüşünü kaçırmamak için takip et! Her gün 10:00, 15:00 ve 20:00'de yeni bölüm."; etiketler: blokköy, köykuruyoruz, … (5–8; başka oyun/marka adı yok).
