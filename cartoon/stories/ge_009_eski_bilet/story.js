@@ -1,5 +1,5 @@
 // Gerilim dizisi: Gece Treni (9. bölüm, hikâyenin 3. bölümü; 8. bölümde oylar: A 0, B 1 — izleyici B'yi seçti: paketi açtın) — cizgi-short, Türkçe sesli, A/B oylamalı (kurgu)
-export const meta = { fps: 30, frames: 1688, anchors: [14, 185, 401, 477, 590, 783, 906, 1077, 1226, 1330, 1459, 1530] };
+export const meta = { fps: 30, style: "brick", frames: 1688, anchors: [14, 185, 401, 477, 590, 783, 906, 1077, 1226, 1330, 1459, 1530] };
 
 const SHOTS = [[0, "hook"], [181, "recap"], [397, "voted"], [473, "dest"], [586, "back"], [779, "kond"], [902, "whisper"], [1073, "switch"], [1222, "ca"], [1326, "cb"], [1455, "cq"], [1526, "cv"]];
 const shotAt = (f) => { let i = 0; while (i < SHOTS.length - 1 && f >= SHOTS[i + 1][0]) i++; const f0 = SHOTS[i][0], f1 = i < SHOTS.length - 1 ? SHOTS[i + 1][0] : meta.frames; return { name: SHOTS[i][1], f0, f1, t: f - f0, d: f1 - f0 }; };
