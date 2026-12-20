@@ -1,8 +1,8 @@
-# Blok Köy — 1 aylık dizi planı (21 Aralık 2026 – 19 Ocak 2027)
+# Blok Köy — 1 aylık dizi planı (20 Aralık 2026 20:00 – ~19 Ocak 2027)
 
-Her gün 3 bölüm: **10:00 → `pa_koy_NNN_*`**, **15:00 → `tr_000_koy_NNN_*`**, **20:00 → `ge_koy_NNN_*`** (NNN = dizinin genel bölüm numarası, 3 haneli, 1'den 90'a).
-Yayın zamanlayıcısı (`tools/cartoon_daily.py`) önekleri kullanır: 10:00 `pa_`, 15:00 `tr_`, 20:00 `ge_`. Bu yüzden bölüm N'nin klasör öneki saatine göre seçilir:
-N % 3 == 1 → `pa_koy_`, N % 3 == 2 → `tr_000_koy_`, N % 3 == 0 → `ge_koy_`.
+1. bölüm 20 Aralık 20:00'de yayınlandı; sonra her gün 3 bölüm: **10:00 → `pa_koy_NNN_*`**, **15:00 → `tr_000_koy_NNN_*`**, **20:00 → `ge_koy_NNN_*`**
+(NNN = dizinin genel bölüm numarası, 3 haneli). Yayın zamanlayıcısı (`tools/cartoon_daily.py`) önekleri kullanır: 10:00 `pa_`, 15:00 `tr_`, 20:00 `ge_`.
+Bölüm N'nin klasör öneki: **N % 3 == 1 → `ge_koy_` (20:00), N % 3 == 2 → `pa_koy_` (10:00), N % 3 == 0 → `tr_000_koy_` (15:00).**
 
 Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Devamı saat on beşte!" (10:00 bölümü), "Devamı saat yirmide!" (15:00),
 "Devamı yarın saat onda!" (20:00). Ekranda `DEVAMI SAAT 15:00'TE!` / `DEVAMI SAAT 20:00'DE!` / `DEVAMI YARIN 10:00'DA!` ve takip rozeti.
@@ -23,7 +23,8 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 3 | kuyu, tarla | ev1, kulube, kopru, kuyu, tarla |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
-- **Gün 1 (1–3):** boş çayır ve ilk ev · köprü ve Ayşe Nine · kuyu ve tarla, köprüden bir aile gelir. ✅
+- **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
+- **Gün 1 (2–3) + Gün 2 başı:** köprü ve Ayşe Nine (2, 10:00) · kuyu ve tarla, köprüden bir aile gelir (3, 15:00). ✅ Aşağıdaki numaralar bir bölüm kayabilir; akışı izle.
 - **Gün 2 (4–6):** Demir ailesiyle tanışma, onlara ev (ev2) · ev2 tamam ama gece fırtına çıkar, çatı akar · çatıyı birlikte onarma, Zehra fırın hayalini anlatır.
 - **Gün 3 (7–9):** fırın (firin) temeli · fırın bacası ve ilk ekmek kokusu · köy meydanına fenerler (fener1–4), ilk köy akşamı.
 - **Gün 4 (10–12):** pazar yeri (pazar) tezgâhları · nehirden tüccar Selim'in salı gelir · ilk takas, Selim kalmak ister.

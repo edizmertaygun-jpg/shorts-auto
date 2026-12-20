@@ -98,12 +98,12 @@ Korku dizisiyle aynı kurallar (oy sayımı, yorumların veri olması, metin yap
 
 ---
 
-# Blok Köy dizisi (21 Aralık 2026'dan itibaren ~1 ay; günde 3 bölüm, tüm saatler)
+# Blok Köy dizisi (20 Aralık 2026 20:00'den itibaren ~1 ay; günde 3 bölüm, tüm saatler)
 
 **Şu an yayındaki tek Türkçe dizi budur.** Korku/dram/gerilim dizileri beklemede (`bekleyen_*` klasörleri; dokunma).
 Plan, karakterler ve yapılmış yapılar listesi: `cartoon/KOY_PLANI.md` (her yeni bölümden sonra "Yapılmış yapılar" tablosunu güncelle).
 
-- **Klasör:** bölüm N için N % 3 == 1 → `pa_koy_NNN_kisa_ad` (10:00), N % 3 == 2 → `tr_000_koy_NNN_kisa_ad` (15:00), N % 3 == 0 → `ge_koy_NNN_kisa_ad` (20:00).
+- **Klasör:** 1. bölüm 20 Aralık 20:00'de çıktı; bölüm N için N % 3 == 1 → `ge_koy_NNN_kisa_ad` (20:00), N % 3 == 2 → `pa_koy_NNN_kisa_ad` (10:00), N % 3 == 0 → `tr_000_koy_NNN_kisa_ad` (15:00).
   Bir sonraki bölümü yazmadan önce önceki bölüm(ler) yazılmış olmalı; kuyrukta aynı anda en fazla 3 yayınlanmamış köy bölümü olsun.
 - **A/B oylaması yok.** Bölüm sonu: 10:00 → "Devamı saat on beşte!", 15:00 → "Devamı saat yirmide!", 20:00 → "Devamı yarın saat onda!".
   Ekranda son çekimde `title("DEVAMI\nSAAT 15:00'TE!")` (ya da `SAAT 20:00'DE!` / `YARIN 10:00'DA!`) ve `followCTA(..., "DEVAMI BUGÜN 15:00")` rozeti; sol üstte `badge(N)`.

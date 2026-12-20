@@ -1,6 +1,6 @@
-// Blok Köy 1. bölüm (10:00) — boş çayır, ilk ev. Blok/voksel stili köy dizisi (kurgu), cizgi-short, Türkçe sesli. A/B yok; sonunda "devamı" saati.
+// Blok Köy 1. bölüm (20:00) — boş çayır, ilk ev. Blok/voksel stili köy dizisi (kurgu), cizgi-short, Türkçe sesli. A/B yok; sonunda "devamı" saati.
 import { Village } from "./engine/village.js";
-export const meta = { fps: 30, style: "voxel", frames: 1457, anchors: [14, 158, 344, 486, 587, 737, 862, 1018, 1140, 1274, 1379] };
+export const meta = { fps: 30, style: "voxel", frames: 1461, anchors: [14, 158, 344, 486, 587, 737, 862, 1018, 1140, 1274, 1379] };
 const SHOTS = [[0, "hook"], [154, "plan"], [340, "site"], [482, "chop"], [583, "floor"], [733, "walls"], [858, "roof"], [1014, "evening"], [1136, "light"], [1270, "who"], [1375, "cta"]];
 const shotAt = (f) => { let i = 0; while (i < SHOTS.length - 1 && f >= SHOTS[i + 1][0]) i++; const f0 = SHOTS[i][0], f1 = i < SHOTS.length - 1 ? SHOTS[i + 1][0] : meta.frames; return { name: SHOTS[i][1], f0, f1, t: f - f0, d: f1 - f0 }; };
 const SF = (n) => SHOTS.find((s) => s[1] === n)[0];
@@ -84,9 +84,9 @@ export function frame(f, E) {
     case "light": cam = C([1.0, 2.2, 1.0], [22.5, 1.2, -1.2], 26, null, null, 18); overlay = title("KARŞI KIYIDA\nBİR IŞIK!", 200, 92, "#ffd86a"); break;
     case "who": elif({ face: "shock", arms: "hang", look: 0.8 }, [-2.6, 0, 1.0]); usta({ face: "think", arms: "chin", look: 0.8 }, [-4.0, 0, 1.0]);
       cam = C([-3.3, 1.8, 6.4], [-3.3, 1.2, 1.0], 46, null, null, 43); overlay = title("KİM\nOLABİLİR?", 200, 100, "#ffffff"); break;
-    case "cta": cam = C([-1, 9, 12], [-4.5, 0.5, -1.5], 50, [0, 8, 10.5]); overlay = title("DEVAMI\nSAAT 15:00'TE!", 220, 100, "#ffd86a"); break;
+    case "cta": cam = C([-1, 9, 12], [-4.5, 0.5, -1.5], 50, [0, 8, 10.5]); overlay = title("DEVAMI\nYARIN 10:00'DA!", 220, 100, "#ffd86a"); break;
   }
-  const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "DEVAMI BUGÜN 15:00"), bd = badge(1);
+  const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "DEVAMI YARIN 10:00"), bd = badge(1);
   overlay = (g, w, h, x) => { if (o0) o0(g, w, h, x); bd(g, w, h, x); cta(g, w, h, x); };
   const dof = { focus: A.length ? A[0].pos.map((v, i) => (i === 1 ? 1.2 : v)) : cam.look, amount: A.length ? 2 : 0, range: 2.5 };
   return { cam, light, dof, actors: A, fx: [], flash: 0, overlay, focusPt: cam.look };
