@@ -1,5 +1,5 @@
 // Deniz Feneri, 10. bölüm — hikâyenin 5. ve son bölümü (9. bölüme oy gelmedi/okunamadı; hikâyeye en iyi giden B seçildi: ışığını ufuktaki fenere çevirdin). Final, yeni hikâye için A/B sorar — A/B oylamalı korku dizisi (kurgu), cizgi-short, Türkçe sesli
-export const meta = { fps: 30, frames: 1750, anchors: [14, 170, 406, 523, 665, 756, 938, 986, 1144, 1281, 1392, 1521, 1592] };
+export const meta = { fps: 30, style: "brick", frames: 1750, anchors: [14, 170, 406, 523, 665, 756, 938, 986, 1144, 1281, 1392, 1521, 1592] };
 
 const SHOTS = [[0, "hook"], [166, "recap"], [402, "crack"], [519, "radio"], [661, "hatch"], [752, "boat"], [934, "open"], [982, "page"], [1140, "end"], [1277, "ca"], [1388, "cb"], [1517, "cq"], [1588, "cv"]];
 const shotAt = (f) => { let i = 0; while (i < SHOTS.length - 1 && f >= SHOTS[i + 1][0]) i++; const f0 = SHOTS[i][0], f1 = i < SHOTS.length - 1 ? SHOTS[i + 1][0] : meta.frames; return { name: SHOTS[i][1], f0, f1, t: f - f0, d: f1 - f0 }; };
@@ -103,9 +103,9 @@ export function build(E) {
   E.box(0.55, 0.32, 0.3, E.mat("#3f4a3a"), [LX - 0.9, 0.95, -1.5]); E.cyl(0.015, 0.015, 0.5, E.mat("#1d1622"), [LX - 0.75, 1.27, -1.5], { seg: 6 });
   R.rled = E.sphere(0.04, E.mat("#ff4a38", { emissive: "#ff4a38", glow: 2 }), [LX - 1.05, 1.18, -1.34], { seg: 8 });
   // merdiven kapağı (yerde) ve aralığından sızan ışık
-  E.box(1.1, 0.04, 1.1, E.mat("#3a2418", { map: T.planks("#3a2418") }), [LX + 1.0, -0.01, 0.7]);
-  E.cyl(0.09, 0.09, 0.03, E.mat("#8a8f98"), [LX + 1.0, 0.03, 1.1], { seg: 10 });
-  R.crack = E.box(1.14, 0.02, 0.05, E.mat("#ffcf8a", { emissive: "#ffb860", glow: 1.6 }), [LX + 1.0, 0.0, 0.14]);
+  E.box(1.1, 0.06, 1.1, E.mat("#3a2418", { map: T.planks("#3a2418") }), [LX + 1.0, 0.07, 0.7]);
+  E.cyl(0.09, 0.09, 0.03, E.mat("#8a8f98"), [LX + 1.0, 0.13, 1.1], { seg: 10 });
+  R.crack = E.box(1.14, 0.02, 0.05, E.mat("#ffcf8a", { emissive: "#ffb860", glow: 1.6 }), [LX + 1.0, 0.12, 0.14]);
   R.hl = new THREE.PointLight(0xffb870, 0, 3, 1.5); R.hl.position.set(LX + 1.0, 0.3, 0.7); E.scene.add(R.hl);
   // ---- yakın çekim ----
   E.plane(30, 30, E.flat("#0b0e16", { fog: false }), [NX, 0, -4], { noink: true, noShadow: true });
@@ -172,7 +172,7 @@ export function frame(f, E) {
   R.beam2.visible = f < SF("crack") + 60; R.beam1.visible = !morning;
   const lk = X.smooth(X.span(f, 60, 140)); R.link.visible = f >= 60 && f < SF("crack") + 30; R.linkIn.scale.set(Math.max(0.001, lk), 1, 1);
   const quiet = f >= SF("hatch");
-  R.crack.visible = !quiet; R.hl.intensity = quiet ? 0 : 3; R.crack.position.y = quiet ? 0 : 0.015 * Math.max(0, Math.sin(f * 0.45));
+  R.crack.visible = !quiet; R.hl.intensity = quiet ? 0 : 3; R.crack.position.y = 0.12 + (quiet ? 0 : 0.015 * Math.max(0, Math.sin(f * 0.45)));
   R.slip && (R.slip.visible = false);
   const sen = (o, pos = [LX - 0.4, 0, -0.5]) => put("sen", 4, pos, { look: -0.3, ...o });
   const pageCam = () => C([NX, 0.3, 7.0], [NX, 0.25, 0], 34, [NX, 0.3, 6.4]);
