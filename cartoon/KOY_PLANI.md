@@ -43,3 +43,18 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 - Dost canlısı, merak uyandıran; her bölüm küçük bir merak ipucuyla biter (tehlikeli ya da korkunç değil).
 - 85–110 kelime, birinci çoğul anlatım ("kuruyoruz"), kısa cümleler, rakamlar yazıyla. Konuşan karakter `tag("KEMAL USTA")` gibi.
 - 2. cümle diziyi bilmeyen için tek cümlelik özet ("Blok Köy'ü sıfırdan kuruyoruz ve …").
+
+## Sezon 2 — Köyün hikâyeleri (90. bölümden sonra, aynı köyde)
+Köy kurulunca dizi bitmez: aynı Blok Köy'de, aynı yerlerde ve karakterlerle **duygusal hikâyeler** başlar. Numaralandırma ve saat eşlemesi aynen devam eder
+(91, 92, … ; N % 3 == 1 → `ge_koy_`, 2 → `pa_koy_`, 0 → `tr_000_koy_`). Rozet: `badge(N)` aynı kalır; post başlığı "(Blok Köy N. bölüm)".
+- **Ton:** her 3 bölümün en az 1'i ağlatan dram (acı, hüzün, özlem, fedakârlık, yoksulluk, veda); diğerleri sıcak ve umutlu köy hayatı.
+  Dram bölümlerinde yavaş kamera, gece/akşam ışığı (`["golden","night",0.4]`), üzgün yüzler (`face: "sad"`), az ses efekti (bell, magic, düşük gain).
+- **Ana hikâye:** köye **çok fakir bir aile** gelir: yıpranmış giysili bir anne (Hatice), işini kaybetmiş bir baba (Murat) ve iki çocuk (Ali, Zeynep).
+  Kalacak yerleri yok, yıkık bir ahırda kalırlar. Hikâye bölüm bölüm ilerler: kış soğuğu, Ali'nin okula ayakkabısız gitmesi, annenin kendi yemeğini çocuklara vermesi,
+  babanın gururundan yardım istememesi, köylülerin sessizce yardım etmesi (kapıya bırakılan ekmek), Kemal Usta ile birlikte onlara blok blok ev yapılması,
+  Zeynep'in ilk doğum günü, babanın değirmende iş bulması, ailenin bir gün köye yardım eden taraf olması.
+- **Yan dramlar:** Ayşe Nine'nin yıllar önce kaybettiği kızından gelen mektup; Can'ın uzakta çalışan babasını özlemesi; yaşlı çoban Rıza'nın son sürüsü;
+  köyden ayrılmak zorunda kalan bir aile ve veda; bayram sabahı yalnız kalan biri için köyün sofra kurması.
+- **Sınırlar:** yoksulluk onurlu anlatılır (alay, aşağılama yok); intihar/kendine zarar, şiddet, kan, istismar, çocuk ölümü ya da ağır hastalık ayrıntısı yok.
+  Ölüm yalnızca yaşlılıkla, sakin ve saygılı. Her dram bölümü umut veren küçük bir ışıkla biter (iyilik, vefa, dayanışma).
+- Yeni yapılar (ahır, fakir ailenin evi vb.) `PLOTS` sonuna eklenir. Yeni karakterler `CAST`a eklenir (fakir aile: soluk, yamalı renkler).

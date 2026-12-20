@@ -114,3 +114,4 @@ Plan, karakterler ve yapılmış yapılar listesi: `cartoon/KOY_PLANI.md` (her y
 - **Kontrol:** portre kadrajda yatay görüş dar (6 m uzakta ~±1.7 m). Karakterleri kameranın baktığı noktaya ±1.2 m içinde tut; kamera ağaç/yapı içinde kalmasın; gece sahneleri `["golden","night",0.35–0.55]` ile okunur kalsın.
 - post.json: başlıkta "(Blok Köy N. bölüm)"; `text` sonunda "Devamı bugün 15:00'te! 👀" gibi saat, "(Kurgu hikâye)" ve
   "🔔 Köyün büyüyüşünü kaçırmamak için takip et! Her gün 10:00, 15:00 ve 20:00'de yeni bölüm."; etiketler: blokköy, köykuruyoruz, … (5–8; başka oyun/marka adı yok).
+- **90. bölümden sonra Sezon 2:** aynı köyde duygusal hikâyeler (fakir bir aile, özlem, fedakârlık, veda); her 3 bölümden en az 1'i ağlatan dram. Ayrıntı: `KOY_PLANI.md` → "Sezon 2".
