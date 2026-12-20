@@ -20,6 +20,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write      # yayından sonra video artifact'ini silmek için
 
 env:
   TR_VOICE_PATH: tr/tr_TR/dfki/medium/tr_TR-dfki-medium
@@ -108,3 +109,12 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt --title "$(cat out/title.txt 2>/dev/null)"
+      - name: Yayından sonra videoyu depodan sil (media dalı + artifact)
+        if: ${{ success() && (github.event_name == 'schedule' || inputs.dry == false) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" --delete media || true
+          for a in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '.artifacts[].id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$a" && echo "artifact silindi: $a"
+          done
