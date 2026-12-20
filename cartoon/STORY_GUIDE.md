@@ -115,3 +115,6 @@ Plan, karakterler ve yapılmış yapılar listesi: `cartoon/KOY_PLANI.md` (her y
 - post.json: başlıkta "(Blok Köy N. bölüm)"; `text` sonunda "Devamı bugün 15:00'te! 👀" gibi saat, "(Kurgu hikâye)" ve
   "🔔 Köyün büyüyüşünü kaçırmamak için takip et! Her gün 10:00, 15:00 ve 20:00'de yeni bölüm."; etiketler: blokköy, köykuruyoruz, … (5–8; başka oyun/marka adı yok).
 - **90. bölümden sonra Sezon 2:** aynı köyde duygusal hikâyeler (fakir bir aile, özlem, fedakârlık, veda); her 3 bölümden en az 1'i ağlatan dram. Ayrıntı: `KOY_PLANI.md` → "Sezon 2".
+- **Kapak resmi (zorunlu, tüm bölümler):** post.json'a `"cover": {"frame": <nominal kare>, "subtitle": "KISA SLOGAN!"}` ekle. Akış `tools/cover.py` ile
+  1080x1920 kapak üretir ("BLOK KÖY" rozeti + "N. BÖLÜM" + slogan; N başlıktaki "(Blok Köy N. bölüm)"dan), Instagram'a kapak ve YouTube'a küçük resim olarak yükler.
+  Kare: karakterlerin ve yapının net göründüğü, gündüz, kalabalık olmayan bir an. Kontrol: `python3 tools/cover.py . <id> /tmp/kapak.jpg` (cartoon dizininde, story.js ve script.txt kopyalanmış, timing_text çalışmışken) ve Read ile bak.

@@ -39,7 +39,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("proj"); ap.add_argument("mode", choices=["frames", "stills"]); ap.add_argument("which", nargs="?", default=None)
     ap.add_argument("--scale", type=float, default=1.0); ap.add_argument("--cpu", action="store_true"); ap.add_argument("--resume", action="store_true")
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default=None); ap.add_argument("--clean", action="store_true")  # kapak: altyazı/ekran yazısı yok
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     root = os.path.abspath(a.proj); srv = serve(root)
@@ -56,7 +56,7 @@ def main():
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("console", lambda m: print("  [sayfa]", m.text) if m.type in ("error", "warning") else None)
-        pg.goto(f"http://127.0.0.1:{srv.server_port}/engine/index.html?scale={a.scale}")
+        pg.goto(f"http://127.0.0.1:{srv.server_port}/engine/index.html?scale={a.scale}" + ("&clean=1" if a.clean else ""))
         try: pg.wait_for_function("window.ready === true", timeout=180000)
         except Exception:
             print("HATA: sahne yüklenemedi.", *errs, sep="\n  "); sys.exit(1)

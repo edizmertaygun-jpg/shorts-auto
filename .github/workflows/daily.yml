@@ -64,6 +64,7 @@ jobs:
           # media dalı her seferinde sıfırdan: yalnızca son video tutulur (depo büyümez)
           mkdir /tmp/media && git -C /tmp/media init -q -b media && git -C /tmp/media remote add origin "$REMOTE"
           cp "out/$ID.mp4" /tmp/media/
+          [ -f "out/${ID}_cover.jpg" ] && cp "out/${ID}_cover.jpg" /tmp/media/ || true
           cd /tmp/media
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
           git add . && git commit -q -m "video $ID" && git push -q -f origin media
@@ -75,6 +76,7 @@ jobs:
           name: video
           path: |
             out/*.mp4
+            out/*_cover.jpg
             out/caption.txt
 
       - name: Paylaşım saatini bekle (10:00 / 15:00 / 20:00 TR)
@@ -96,7 +98,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
-          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt
+          python tools/publish_instagram.py --video-url "$(cat out/video_url.txt)" --caption-file out/caption.txt --cover-url "$(cat out/cover_url.txt 2>/dev/null)"
           python tools/run_daily.py --mark "$(cat out/item_id.txt)"
           git config user.name "shorts-bot"; git config user.email "bot@users.noreply.github.com"
           git add posted.json && git commit -q -m "posted $(cat out/item_id.txt)"
@@ -108,7 +110,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt --title "$(cat out/title.txt 2>/dev/null)"
+        run: python tools/publish_youtube.py --video "out/$(cat out/item_id.txt).mp4" --caption-file out/caption.txt --title "$(cat out/title.txt 2>/dev/null)" --thumb "out/$(cat out/item_id.txt)_cover.jpg"
       - name: Yayından sonra videoyu depodan sil (media dalı + artifact)
         if: ${{ success() && (github.event_name == 'schedule' || inputs.dry == false) }}
         env:

@@ -19,6 +19,7 @@ const hd2d = meta.style === "hd2d"; PAINT.PIX.on = hd2d || meta.style === "voxel
 const E = new ENG.Engine({ w: 1080, h: 1920, fps: meta.fps || 30, scale, hd2d, pix: meta.pix, brick: meta.style === "brick", voxel: meta.style === "voxel" });
 E.words = words; E.S = makeSets(E); E.X = ENG; E.CAST = CAST;
 if (meta.captions === false) E.captions = false;
+const clean = q.has("clean"); if (clean) E.captions = false; // kapak resmi için: altyazı ve ekran yazıları yok
 if (meta.capStyle) E.capStyle = meta.capStyle;
 await story.build(E);
 const last = words.length ? words[words.length - 1].e : 10;
@@ -35,7 +36,7 @@ if (meta.anchors && words.length) {
   window.WARP = { A, N };
 }
 window.META = { frames, fps: E.fps, w: E.rw, h: E.rh };
-window.renderFrame = (f) => { const S = story.frame(warp(f), E); E.render(f, S); return E.out.toDataURL("image/jpeg", 0.93); };
+window.renderFrame = (f) => { const S = story.frame(clean ? f : warp(f), E); if (clean) S.overlay = null; /* kapak: nominal kare */ E.render(f, S); return E.out.toDataURL("image/jpeg", 0.93); };
 document.body.appendChild(E.out); E.out.style.height = "96vh";
 if (q.has("f")) { const S = story.frame(+q.get("f"), E); E.render(+q.get("f"), S); }
 window.ready = true;

@@ -16,7 +16,7 @@ def token():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--video", required=True); ap.add_argument("--caption-file", required=True)
-    ap.add_argument("--title", default=""); ap.add_argument("--privacy", default=os.environ.get("YT_PRIVACY", "public"))
+    ap.add_argument("--title", default=""); ap.add_argument("--thumb", default=""); ap.add_argument("--privacy", default=os.environ.get("YT_PRIVACY", "public"))
     a = ap.parse_args()
     if not all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         print("YouTube bilgileri yok, atlanıyor"); return
@@ -42,6 +42,14 @@ def main():
         res = json.loads(r.read())
     st = res.get("status", {})
     print(f"YouTube'a yüklendi: https://youtube.com/shorts/{res['id']} · durum: {st.get('privacyStatus')} · {st.get('uploadStatus')}")
+    if a.thumb and os.path.exists(a.thumb):  # küçük resim (kanal doğrulanmamışsa YouTube reddedebilir; video etkilenmez)
+        try:
+            with open(a.thumb, "rb") as f:
+                tr = urllib.request.Request(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={res['id']}", data=f.read(), method="POST",
+                                            headers={"Authorization": "Bearer " + tok, "Content-Type": "image/jpeg"})
+            urllib.request.urlopen(tr, timeout=60).read(); print("küçük resim yüklendi")
+        except urllib.error.HTTPError as e:
+            print("UYARI: küçük resim yüklenemedi:", e.code, e.read().decode()[:300])
     if a.privacy == "public" and st.get("privacyStatus") != "public":
         print("UYARI: video herkese açık değil (Google onaylanmamış API projelerinde videoları gizli tutabiliyor)")
 

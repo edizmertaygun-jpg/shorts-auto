@@ -87,6 +87,12 @@ def main():
     open(os.path.join(ROOT, "out", "item_id.txt"), "w").write(sid)
     open(os.path.join(ROOT, "out", "title.txt"), "w", encoding="utf-8").write(post.get("title", ""))
     open(os.path.join(ROOT, "out", "video_url.txt"), "w").write(os.environ.get("MEDIA_BASE_URL", "") + sid + ".mp4")
+    # kapak resmi (Instagram kapağı / YouTube küçük resmi): hata olursa paylaşım kapaksız sürer
+    try:
+        sh(sys.executable, "tools/cover.py", ".", sid, os.path.join(ROOT, "out", sid + "_cover.jpg"), cwd=CART)
+        open(os.path.join(ROOT, "out", "cover_url.txt"), "w").write(os.environ.get("MEDIA_BASE_URL", "") + sid + "_cover.jpg")
+    except Exception as e:
+        print("UYARI: kapak üretilemedi:", e)
     print("hazır:", "out/" + sid + ".mp4")
 
 

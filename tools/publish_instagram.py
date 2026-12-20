@@ -30,12 +30,15 @@ def main():
     ap.add_argument("--video-url", required=True)
     ap.add_argument("--caption-file", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--cover-url", default="")  # Reels kapak resmi (isteğe bağlı)
     a = ap.parse_args()
     caption = open(a.caption_file, encoding="utf-8").read().strip()
     if a.dry_run:
         print("DRY RUN\nvideo:", a.video_url, "\ncaption:\n" + caption); return
     tok, uid = os.environ["IG_TOKEN"], os.environ["IG_USER_ID"]
-    c = call("POST", f"{uid}/media", {"media_type": "REELS", "video_url": a.video_url, "caption": caption, "share_to_feed": "true", "access_token": tok})
+    body = {"media_type": "REELS", "video_url": a.video_url, "caption": caption, "share_to_feed": "true", "access_token": tok}
+    if a.cover_url: body["cover_url"] = a.cover_url
+    c = call("POST", f"{uid}/media", body)
     cid = c["id"]; print("container:", cid)
     for i in range(40):                       # işlenmesini bekle (en çok ~7 dk)
         st = call("GET", cid, {"fields": "status_code,status", "access_token": tok})
