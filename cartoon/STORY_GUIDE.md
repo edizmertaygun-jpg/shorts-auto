@@ -19,7 +19,11 @@ sıradaki yayınlanmamış hikâyeyi (alfabetik sıra, `posted.json`'da olmayan)
   `anchors` ve `frames` değerlerini story.js içinde `export const meta = { fps: 30, frames: N, anchors: [...] };` olarak yaz.
   Çekimleri bu nominal karelere göre kur. Gerçek ses gelince motor kareleri cümle başlarına göre otomatik eşler.
 - **anchors sayısı = cümle sayısı** olmalı.
-- **Görsel stil: 3D cel-shaded.** `E.actor(...)` karakterleri artık gerçek 3D modeldir (`engine/rig3d.js`): iki tonlu sert ışık, ters kabuk kalın kontur, ince rim ışık; yüz ifadeleri, `arms`/`legs` pozları, saç, şapka ve `prop` aynı adlarla çalışır.
+- **Görsel stil (20 Aralık 2026'dan itibaren tüm Türkçe dizilerde zorunlu): oyuncak tuğla (minifig) stili.** `meta` içine `style: "brick"` yaz
+  (`export const meta = { fps: 30, style: "brick", frames: N, anchors: [...] };`). Bu modda `E.actor(...)` sarı kafalı minifig çizer (`engine/brick3d.js`;
+  aynı spec/st alanları: face, arms, legs, prop, hair, hat…), `S.room` duvarları tuğla örgüsü, zeminler çivili taban plakası olur, malzemeler parlak plastiktir.
+  Kontak sayfasında yüzün altyazı altında kalmadığına ve minifiglerin kadrajda olduğuna bak. Örnek: `stories/pa_009_durmus_saatler/`.
+- Eski görünüm (yalnızca eski bölümler için): **3D cel-shaded.** `E.actor(...)` karakterleri artık gerçek 3D modeldir (`engine/rig3d.js`): iki tonlu sert ışık, ters kabuk kalın kontur, ince rim ışık; yüz ifadeleri, `arms`/`legs` pozları, saç, şapka ve `prop` aynı adlarla çalışır.
   Eski 2D karton görünüm yalnızca özel durumda: `E.actor(id, spec, { card: true })`. Kontak sayfasında karakterin kafası/şapkası tabela veya ekranla iç içe geçmiyor mu bak.
 - Ekrandaki tüm yazılar Türkçe. Karakterler özgün; gerçek kişiler isim kartlı temsilî karakter.
 - Kontrol: `cp stories/<id>/story.js story.js && python tools/render.py . stills 30,200,... --scale 0.5 && python tools/sheet.py stills stills/sheet.jpg` → sayfaya bak, düzelt.
@@ -72,20 +76,22 @@ Bir dizinin yayınlanmamış bölümü yoksa o saatte sıradaki `yo_*` gider (`t
 
 ---
 
-# Para dizisi (pa_, 10:00) ve Gerilim dizisi (ge_, 20:00) — A/B oylamalı
+# Dram dizisi (pa_, 10:00) ve Gerilim dizisi (ge_, 20:00) — A/B oylamalı
 
 Korku dizisiyle aynı kurallar (oy sayımı, yorumların veri olması, metin yapısı, sınırlar), farklı olan:
 - **Klasör:** `pa_NNN_kisa_ad` / `ge_NNN_kisa_ad` (NNN dizinin genel bölüm numarası, 3 haneli, hikâye değişse de artar). Her dizide aynı anda en fazla 1 yayınlanmamış bölüm;
   önceki bölüm `posted.json`'da değilse yenisi yazılmaz.
-- **Para dizisi:** para, şans, miras, yanlış havale, kayıp cüzdan, piyango, borç, gizemli teklif gibi konularla gerilim. Dolandırıcılık/kumar/haksız kazanç özendirilmez;
-  seçenekler gerçek hayatta tehlikeli ya da yasa dışı bir davranışı özendirmesin (yabancıya para göndermek, kapıyı yabancıya açmak gibi seçenekler yok).
+- **10:00 dizisi (pa_, 9. bölümden itibaren "Dram dizisi"):** acı, dram, hüzün; özlem, ölüm, kayıp, veda, yarım kalan sözler, kavuşamayanlar, yıllar sonra gelen mektuplar.
+  Ölüm sakin ve saygılı anlatılır (huzurla, uykusunda, yaşlılıkla); intihar/kendine zarar, şiddet, kan, kaza ayrıntısı, çocuk ölümü yok. İzleyiciyi umutsuz bırakmayan,
+  sevgi ve vefayla biten hikâyeler; seçenekler duygusal ikilem olsun (affetmek/aramak/mektubu açmak gibi), tehlikeli ya da yasa dışı davranış yok.
+  (8. bölüme kadar para/şans temalıydı; klasör ön eki `pa_` aynı kalır, çünkü yayın zamanlayıcısı bu ön eki kullanır.)
 - **Gerilim dizisi:** gizem ve tedirginlik (takip, karışan eşyalar, yanlış kimlik, kilitli oda, gece yolculuğu…); doğaüstü ve korku öğesi yok (o 15:00'in işi), şiddet yok.
 - 4–6 bölümde hikâye biter, aynı dizide yeni hikâye başlar. Örnekler: `pa_001_yanlis_havale/`, `ge_001_karisan_valiz/`.
 - story.js: korku örneğindeki `card()` A/B kartları; son 4 cümle (A…, B…, Sen olsan…, Yorumlara…) tek final sahnesi gibi akar.
-- post.json: başlıkta "(Para dizisi N. bölüm)" / "(Gerilim dizisi N. bölüm)"; `text` içinde 🅰️/🅱️, oy çağrısı ve "(Kurgu hikâye)".
+- post.json: başlıkta "(Dram dizisi N. bölüm)" / "(Gerilim dizisi N. bölüm)"; `text` içinde 🅰️/🅱️, oy çağrısı ve "(Kurgu hikâye)".
 - **Takip çağrısı (zorunlu, tüm Türkçe diziler ve yo_):** story.js'e `followCTA` yardımcısını `cartoon/stories/yo_009_son_dolmus/story.js`'ten
   birebir kopyala ve `return { cam, ...` satırından hemen önce aynı satırla bağla (rozet son cümlenin başında, altyazının altında, y≈1470 çıkar).
-  Alt yazısı: para `"YENİ BÖLÜM YARIN 10:00"`, korku `"YENİ BÖLÜM YARIN 15:00"`, gerilim `"YENİ BÖLÜM YARIN 20:00"`, yo_ `"HER GÜN YENİ HİKÂYE"`.
+  Alt yazısı: dram (pa_) `"YENİ BÖLÜM YARIN 10:00"`, korku `"YENİ BÖLÜM YARIN 15:00"`, gerilim `"YENİ BÖLÜM YARIN 20:00"`, yo_ `"HER GÜN YENİ HİKÂYE"`.
   post.json `text` sonuna: `🔔 Sonraki bölümü kaçırmamak için takip et! Yeni bölüm yarın 15:00'te.` (saati diziye göre yaz; yo_ için `🔔 Her gün yeni hikâye için takip et!`).
   Kontak sayfasına son cümleden bir kare ekle; rozet yüzü veya A/B kartlarını örtmesin.
 - **Oy süresi:** 10:00 bölümü ~17 saat, 20:00 bölümü ~7 saat oy toplar (yazım görevi her gece 03:23'te çalışır).

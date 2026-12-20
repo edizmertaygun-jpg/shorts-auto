@@ -16,7 +16,7 @@ let words = [];
 try { const r = await fetch("../work/words.json?v=" + Date.now()); if (r.ok) words = await r.json(); } catch (e) {}
 const meta = story.meta || {};
 const hd2d = meta.style === "hd2d"; PAINT.PIX.on = hd2d;
-const E = new ENG.Engine({ w: 1080, h: 1920, fps: meta.fps || 30, scale, hd2d, pix: meta.pix });
+const E = new ENG.Engine({ w: 1080, h: 1920, fps: meta.fps || 30, scale, hd2d, pix: meta.pix, brick: meta.style === "brick" });
 E.words = words; E.S = makeSets(E); E.X = ENG; E.CAST = CAST;
 if (meta.captions === false) E.captions = false;
 if (meta.capStyle) E.capStyle = meta.capStyle;

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { drawChar, drawFx, INK } from "./cast.js";
 import { T } from "./paint.js";
 import { Rig, OUTLINE } from "./rig3d.js";
+import { BrickRig } from "./brick3d.js";
 
 // ---------------- matematik / hareket ----------------
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -126,7 +127,7 @@ const SKY_FRAG = `uniform vec3 uTop; uniform vec3 uBot; varying vec3 vP; void ma
 // ---------------- motor ----------------
 export class Engine {
   constructor(opt = {}) {
-    this.hd2d = !!opt.hd2d; this.pix = opt.pix || 10;
+    this.hd2d = !!opt.hd2d; this.pix = opt.pix || 10; this.brick = !!opt.brick; // brick: oyuncak tuğla (minifig) stili
     this.W = opt.w || 1080; this.H = opt.h || 1920; this.fps = opt.fps || 30; this.scale = opt.scale || 1;
     this.rw = Math.round(this.W * this.scale); this.rh = Math.round(this.H * this.scale);
     this.far = 600;
@@ -181,7 +182,7 @@ export class Engine {
   mat(color = "#cccccc", o = {}) {
     const key = color + JSON.stringify(o, (k, v) => (v && v.uuid ? v.uuid : v));
     if (this.mats.has(key)) return this.mats.get(key);
-    const m = this.hd2d ? new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.88, metalness: 0, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 }) : new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: GRAD, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 });
+    const m = this.brick ? new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: o.emissive ? 0.6 : 0.36, metalness: 0, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 }) : this.hd2d ? new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.88, metalness: 0, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 }) : new THREE.MeshToonMaterial({ color: new THREE.Color(color), gradientMap: GRAD, map: o.map || null, side: o.side || THREE.FrontSide, transparent: !!o.transparent, opacity: o.opacity ?? 1, emissive: new THREE.Color(o.emissive || "#000000"), emissiveIntensity: o.glow ?? 1 });
     if (o.map) m.color.set(o.tint || "#ffffff");
     this.mats.set(key, m); return m;
   }
@@ -202,7 +203,19 @@ export class Engine {
   cone(r, h, mat, pos = [0, 0, 0], o = {}) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, o.seg || 20), typeof mat === "string" ? this.mat(mat) : mat); m.position.set(pos[0], pos[1] + h / 2, pos[2]); if (o.rot) m.rotation.set(...o.rot); return this.add(m, o.parent); }
   plane(w, h, mat, pos = [0, 0, 0], o = {}) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), typeof mat === "string" ? this.mat(mat) : mat); m.position.set(...pos); if (o.rot) m.rotation.set(...o.rot); if (o.noink) m.userData.noink = true; this.add(m, o.parent); if (o.noShadow) m.castShadow = false; return m; }
   /** yer düzlemi: texture + metre başına tekrar */
-  ground(tex, size = 200, perM = 0.25, pos = [0, 0, 0]) { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(size * perM, size * perM); const m = this.plane(size, size, this.mat("#ffffff", { map: t }), pos, { rot: [-Math.PI / 2, 0, 0] }); m.castShadow = false; return m; }
+  ground(tex, size = 200, perM = 0.25, pos = [0, 0, 0]) { const t = tex.clone(); t.needsUpdate = true; t.repeat.set(size * perM, size * perM); const m = this.plane(size, size, this.mat("#ffffff", { map: t }), pos, { rot: [-Math.PI / 2, 0, 0] }); m.castShadow = false; if (this.brick) this.studs(this.texCol(tex), Math.min(size, 24), Math.min(size, 24), [pos[0], pos[1], pos[2]]); return m; }
+  /** dokunun ortalama rengi (tuğla stilinde düz plastik renk için) */
+  texCol(tex) { try { const im = tex.image, c = document.createElement("canvas"); c.width = c.height = 8; const g = c.getContext("2d"); g.drawImage(im, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let r = 0, gg = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; } const n = d.length / 4; return new THREE.Color(r / n / 255, gg / n / 255, b / n / 255).convertSRGBToLinear(); } catch (e) { return new THREE.Color("#999999"); } }
+  /** tuğla stili: zemin çivileri (instanced) */
+  studs(col, w, d, pos, step = 0.4, parent) { const nx = Math.floor(w / step), nz = Math.floor(d / step), im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 14), new THREE.MeshStandardMaterial({ color: col, roughness: 0.36 }), nx * nz), m4 = new THREE.Matrix4(); let k = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { m4.makeTranslation(pos[0] - w / 2 + step / 2 + i * step, pos[1] + 0.04, pos[2] - d / 2 + step / 2 + j * step); im.setMatrixAt(k++, m4); }
+    im.castShadow = false; im.receiveShadow = true; (parent || this.scene).add(im); return im; }
+  /** tuğla stili: duvar örgüsü (w x h, yerel xy düzleminde, +z'ye bakar) */
+  bricks(col, w, h, parent, pos = [0, 0, 0], rotY = 0) { const bw = 0.8, bh = 0.48, rows = Math.ceil(h / bh), list = [];
+    for (let r = 0; r < rows; r++) { const off = (r % 2) * bw / 2; for (let x = -w / 2 - off; x < w / 2; x += bw) { const a = Math.max(x, -w / 2), b = Math.min(x + bw, w / 2), y1 = Math.min((r + 1) * bh, h); if (b - a < 0.05 || y1 - r * bh < 0.05) continue; list.push([a, b, r * bh, y1]); } }
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.36 }), list.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+    list.forEach(([a, b, y0, y1], i) => { m4.compose(new THREE.Vector3((a + b) / 2, (y0 + y1) / 2, 0.012), q, new THREE.Vector3(b - a - 0.03, y1 - y0 - 0.03, 0.022)); im.setMatrixAt(i, m4); c.copy(col).multiplyScalar(0.9 + 0.2 * ((i * 7919) % 13) / 13); im.setColorAt(i, c); });
+    const g = new THREE.Group(); g.position.set(...pos); g.rotation.y = rotY; g.add(im); im.castShadow = false; im.receiveShadow = true; (parent || this.scene).add(g); return g; }
   /** metinli düz yüzey (tabela, poster, gazete) — dünyada w x h metre */
   label(tex, w, h, pos, o = {}) { const m = this.plane(w, h, o.lit === false ? this.flat("#ffffff", { map: tex }) : this.mat("#ffffff", { map: tex, side: THREE.DoubleSide }), pos, o); return m; }
   cloud(x, y, z, s = 1, seed = 1) { const m = new THREE.Mesh(new THREE.PlaneGeometry(16 * s, 8 * s), this.flat("#ffffff", { map: T.cloud(seed), transparent: true, fog: false })); m.position.set(x, y, z); m.material.alphaTest = 0.5; m.userData.noink = true; m.userData.bill = true; this.scene.add(m); return m; }
@@ -239,7 +252,7 @@ export class Engine {
   /** 3D cel-shaded karakter (Türkçe diziler için varsayılan; HD-2D stilinde kullanılmaz). Eski karton görünüm: actor(id, spec, { card: true }) */
   _actor3d(id, spec, o = {}) {
     OUTLINE.uRes.value.set(this.rw, this.rh); OUTLINE.uW.value = 4.2 * this.scale * (this.H / 1920);
-    const h = o.h || (spec.build === "kid" ? 1.7 : 2.2), rig = new Rig(spec, h);
+    const h = o.h || (spec.build === "kid" ? 1.7 : 2.2), rig = this.brick ? new BrickRig(spec, h) : new Rig(spec, h);
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(h * 0.54, h * 0.24), new THREE.MeshBasicMaterial({ map: T.blob(), transparent: true, depthWrite: false, fog: false })); blob.rotation.x = -Math.PI / 2; blob.userData.noink = true; blob.renderOrder = 1;
     this.scene.add(rig.root, blob); rig.root.visible = blob.visible = false;
     const a = { id, spec, rig, mesh: rig.root, blob, h, wide: 1 }; this.actors.set(id, a); return a;
