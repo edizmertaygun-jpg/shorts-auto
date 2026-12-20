@@ -15,8 +15,8 @@ const story = await import("../story.js?v=" + Date.now());
 let words = [];
 try { const r = await fetch("../work/words.json?v=" + Date.now()); if (r.ok) words = await r.json(); } catch (e) {}
 const meta = story.meta || {};
-const hd2d = meta.style === "hd2d"; PAINT.PIX.on = hd2d;
-const E = new ENG.Engine({ w: 1080, h: 1920, fps: meta.fps || 30, scale, hd2d, pix: meta.pix, brick: meta.style === "brick" });
+const hd2d = meta.style === "hd2d"; PAINT.PIX.on = hd2d || meta.style === "voxel"; if (meta.style === "voxel") PAINT.PIX.tex = 32;
+const E = new ENG.Engine({ w: 1080, h: 1920, fps: meta.fps || 30, scale, hd2d, pix: meta.pix, brick: meta.style === "brick", voxel: meta.style === "voxel" });
 E.words = words; E.S = makeSets(E); E.X = ENG; E.CAST = CAST;
 if (meta.captions === false) E.captions = false;
 if (meta.capStyle) E.capStyle = meta.capStyle;

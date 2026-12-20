@@ -72,7 +72,7 @@ export function makeSets(E) {
     E.plane(w, h, M("#ffffff", { map: wt }), [0, h / 2, -d / 2], { parent: g });
     if (sideWalls) { const st = wall.clone(); st.needsUpdate = true; st.repeat.set(d / 4, 1); E.plane(d, h, M("#ffffff", { map: st }), [-w / 2, h / 2, 0], { rot: [0, Math.PI / 2, 0], parent: g }); E.plane(d, h, M("#ffffff", { map: st }), [w / 2, h / 2, 0], { rot: [0, -Math.PI / 2, 0], parent: g }); }
     if (ceiling) E.plane(w, d, M("#f4ecdc"), [0, h, 0], { rot: [Math.PI / 2, 0, 0], parent: g });
-    if (E.brick) { const wc = E.texCol(wall), fc = E.texCol(floor); E.bricks(wc, w, h, g, [0, 0, -d / 2]); if (sideWalls) { E.bricks(wc, d, h, g, [-w / 2, 0, 0], Math.PI / 2); E.bricks(wc, d, h, g, [w / 2, 0, 0], -Math.PI / 2); } E.studs(fc, w, d, [0, 0, 0], 0.4, g); }
+    if (E.brick || E.voxel) { const wc = E.voxel ? new THREE.Color("#ffffff") : E.texCol(wall), fc = E.texCol(floor), bt = E.voxel ? wall : null; E.bricks(wc, w, h, g, [0, 0, -d / 2], 0, bt); if (sideWalls) { E.bricks(wc, d, h, g, [-w / 2, 0, 0], Math.PI / 2, bt); E.bricks(wc, d, h, g, [w / 2, 0, 0], -Math.PI / 2, bt); } if (!E.voxel) E.studs(fc, w, d, [0, 0, 0], 0.4, g); }
     E.box(w, 0.18, 0.06, M("#8a5a36"), [0, 0, -d / 2 + 0.03], { parent: g });
     if (win) S.window(w * 0.22, 1.1, -d / 2 + 0.02, { parent: g, night: o.night });
     if (door) S.door(-w * 0.3, -d / 2 + 0.02, { parent: g });
