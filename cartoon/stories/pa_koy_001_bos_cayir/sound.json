@@ -1,0 +1,24 @@
+{
+ "nominal": true,
+ "sfx": [
+  {"t": 0.2, "kind": "whoosh", "gain_db": -8},
+  {"t": 2.4, "kind": "magic", "gain_db": -10},
+  {"t": 5.2, "kind": "pop", "gain_db": -8},
+  {"t": 11.4, "kind": "footsteps", "gain_db": -10},
+  {"t": 16.6, "kind": "thud", "gain_db": -6},
+  {"t": 17.2, "kind": "thud", "gain_db": -6},
+  {"t": 17.9, "kind": "crash", "gain_db": -10},
+  {"t": 19.8, "kind": "click", "gain_db": -6},
+  {"t": 20.6, "kind": "click", "gain_db": -6},
+  {"t": 21.4, "kind": "click", "gain_db": -6},
+  {"t": 24.6, "kind": "pop", "gain_db": -7},
+  {"t": 25.4, "kind": "pop", "gain_db": -7},
+  {"t": 26.2, "kind": "glass", "gain_db": -9},
+  {"t": 28.8, "kind": "click", "gain_db": -6},
+  {"t": 31.4, "kind": "success", "gain_db": -6},
+  {"t": 33.9, "kind": "whoosh", "gain_db": -10},
+  {"t": 38.0, "kind": "sting", "gain_db": -8},
+  {"t": 42.5, "kind": "riser", "gain_db": -11},
+  {"t": 46.0, "kind": "ding", "gain_db": -6}
+ ]
+}
