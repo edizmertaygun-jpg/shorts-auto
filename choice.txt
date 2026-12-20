@@ -1,2 +1,0 @@
-en_t_004a_training_plane
-default A (no votes or a tie: {})
