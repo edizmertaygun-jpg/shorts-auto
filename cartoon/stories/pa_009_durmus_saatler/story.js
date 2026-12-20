@@ -1,7 +1,7 @@
-// Para dizisi: Kayıp Cüzdan (9. bölüm, hikâyenin 3. bölümü; 8. bölümde oylar: A 0, B 1 — izleyici B'yi seçti: eski dükkânın anahtarını aldın) — cizgi-short, Türkçe sesli, A/B oylamalı (kurgu)
-export const meta = { fps: 30, frames: 1728, anchors: [14, 178, 411, 492, 656, 782, 977, 1085, 1284, 1392, 1499, 1570] };
+// 10:00 dizisi (dram: özlem, kayıp, veda) — Kayıp Cüzdan hikâyesi 9. bölüm (hikâyenin 3. bölümü; 8. bölümde oylar: A 0, B 1 — izleyici B'yi seçti: eski dükkânın anahtarını aldın) — oyuncak tuğla stili, Türkçe sesli, A/B oylamalı (kurgu)
+export const meta = { fps: 30, style: "brick", frames: 1716, anchors: [14, 178, 372, 453, 574, 656, 850, 1005, 1130, 1208, 1345, 1487, 1558] };
 
-const SHOTS = [[0, "hook"], [174, "recap"], [407, "voted"], [488, "clocks"], [652, "env"], [778, "note"], [973, "torun"], [1081, "offer"], [1280, "ca"], [1388, "cb"], [1495, "cq"], [1566, "cv"]];
+const SHOTS = [[0, "hook"], [174, "recap"], [368, "voted"], [449, "clocks"], [570, "env"], [652, "note"], [846, "door"], [1001, "whisper"], [1126, "name"], [1204, "ca"], [1341, "cb"], [1483, "cq"], [1554, "cv"]];
 const shotAt = (f) => { let i = 0; while (i < SHOTS.length - 1 && f >= SHOTS[i + 1][0]) i++; const f0 = SHOTS[i][0], f1 = i < SHOTS.length - 1 ? SHOTS[i + 1][0] : meta.frames; return { name: SHOTS[i][1], f0, f1, t: f - f0, d: f1 - f0 }; };
 let R = {};
 const ff = `CizgiFont, Nunito, sans-serif`;
@@ -87,10 +87,8 @@ export function build(E) {
     c.fillStyle = "#ffffff"; c.font = `900 56px ${ff}`; c.textAlign = "center"; c.lineWidth = 10; c.strokeStyle = "#1d1622"; c.strokeText("PARA", 270, 90); c.fillText("PARA", 270, 90); c.strokeText("ANAHTAR", 690, 90); c.fillText("ANAHTAR", 690, 90); }) }), [NX, 0.4, 0], { noShadow: true });
   R.note = E.plane(2.3, 1.95, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 900, 760, (c) => {
     c.fillStyle = "#f4efe0"; c.fillRect(0, 0, 900, 760); c.strokeStyle = "#1d1622"; c.lineWidth = 12; c.strokeRect(6, 6, 888, 748);
-    c.fillStyle = "#e8dcc0"; c.fillRect(40, 40, 380, 300); c.strokeStyle = "#8a6a4a"; c.lineWidth = 5; c.strokeRect(40, 40, 380, 300); c.fillStyle = "#6a4a2a"; c.font = `900 60px ${ff}`; c.textAlign = "center"; c.fillText("TAPU", 230, 150);
-    c.fillStyle = "#b8262e"; c.beginPath(); c.arc(330, 270, 40, 0, 7); c.fill(); c.fillStyle = "#8a6a4a"; for (let i = 0; i < 3; i++) c.fillRect(80, 190 + i * 34, 200, 10);
-    c.save(); c.translate(660, 140); c.rotate(0.03); c.fillStyle = "#22305a"; c.font = `italic 900 46px ${ff}`; ["Saatleri", "yeniden", "çalıştıracak"].forEach((l, i) => c.fillText(l, 0, i * 62)); c.restore();
-    c.save(); c.translate(450, 420); c.rotate(-0.02); c.fillStyle = "#22305a"; c.font = `italic 900 56px ${ff}`; c.fillText("dürüst bir el arıyordum.", 0, 0); c.font = `italic 900 48px ${ff}`; c.fillText("— Nuri", 200, 90); c.restore(); }) }), [NX, 0.4, 0], { noShadow: true, rot: [0, 0, -0.02] });
+    c.textAlign = "center";
+    c.save(); c.translate(450, 160); c.rotate(-0.02); c.fillStyle = "#22305a"; c.font = `italic 900 70px ${ff}`; ["Eşim otuz yıl önce", "bu saatte gitti.", "O günden beri", "hiçbirini kuramadım."].forEach((l, i) => c.fillText(l, 0, i * 100)); c.font = `italic 900 56px ${ff}`; c.fillText("— Nuri", 230, 500); c.restore(); }) }), [NX, 0.4, 0], { noShadow: true, rot: [0, 0, -0.02] });
   R.bid = E.plane(2.0, 2.4, E.flat("#ffffff", { fog: false, map: canvasTex(THREE, 750, 900, (c) => {
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, 750, 900); c.fillStyle = "#22305a"; c.fillRect(0, 0, 750, 130); c.strokeStyle = "#1d1622"; c.lineWidth = 14; c.strokeRect(7, 7, 736, 886);
     c.fillStyle = "#ffffff"; c.font = `900 70px ${ff}`; c.textAlign = "center"; c.fillText("SATIN ALMA", 375, 70); c.font = `800 40px ${ff}`; c.fillText("TEKLİFİ", 375, 115);
@@ -124,15 +122,15 @@ export function frame(f, E) {
     case "recap": if (t < 110) { R.offer.visible = true; cam = docCam(); overlay = title("ÖNCEKİ BÖLÜM:\nPARA MI, ANAHTAR MI?", 170, 76, "#ffd86a"); }
       else { sen({ face: "wow", arms: "hang", look: 0.2 }); cam = wide(); overlay = title("NURİ BEYİN\nESKİ DÜKKÂNI", 170, 86, "#ffffff"); } break;
     case "voted": sen({ face: "happy", arms: "holdR", prop: KEY, look: 0.3 }); cam = C([KX - 0.5, 1.8, 3.3], [KX - 0.5, 1.4, 0.3], 46, null, null, 43); overlay = title("SİZ B DEDİNİZ!", 175, 100, "#6aa8ff"); break;
-    case "clocks": if (t < 70) { cam = wallCam(); overlay = title("BÜTÜN SAATLER\nDURMUŞ", 175, 88, "#ffffff"); }
+    case "clocks": if (t < 50) { cam = wallCam(); overlay = title("BÜTÜN SAATLER\nDURMUŞ", 175, 88, "#ffffff"); }
       else { R.bigClock.visible = true; cam = docCam(); overlay = title("DOKUZU\nON GEÇE", 175, 100, "#ff5a4a"); } break;
-    case "env": sen({ face: "think", arms: "reach", look: 0.6 }, [KX - 0.6, 0, -0.2]); cam = C([KX + 0.3, 2.0, 3.0], [KX - 0.3, 1.3, -0.6], 48, null, null, 45); overlay = title("SENİN ADINA\nBİR ZARF", 175, 92, "#ffd86a"); break;
-    case "note": R.note.visible = true; cam = docCam(); overlay = title(t < 90 ? "TAPU VE\nBİR NOT" : "DÜRÜST\nBİR EL!", 175, 96, t < 90 ? "#ffffff" : "#6ae08a"); break;
-    case "torun": { const k = X.smooth(X.span(t, 5, 90)); torun({ face: "neutral", arms: "hang", legs: k < 1 ? "walk" : undefined, phase: t / 8 }, [KX + 2.2 - 1.65 * k, 0, 1.8 - 1.4 * k]); sen({ face: "neutral", arms: "hang", look: 0.6 });
-      cam = wide(); overlay = title("NURİ BEYİN\nTORUNU", 170, 92, "#ffffff"); } break;
-    case "offer": if (t < 80) { torun({ face: "talk", talk: E.talk(f), arms: "present" }); sen({ face: "shock", arms: "hang", look: 0.6 }); cam = C([KX, 1.9, 4.2], [KX, 1.4, 0.3], 48, null, null, 45); overlay = both(tag("TORUN"), title("BİR YATIRIMCI\nVAR", 175, 92, "#ffffff")); }
-      else { R.bid.visible = true; cam = docCam(); overlay = both(tag("TORUN"), title("BİR MİLYON\nLİRA!", 175, 104, "#6ae08a")); } break;
-    case "ca": case "cb": case "cq": case "cv": torun({ face: "smile", arms: "hang" }); sen({ face: f >= SF("cq") ? "nervous" : "think", arms: "chin", look: f >= SF("cb") ? 0.6 : -0.4 }); cam = C([KX, 1.9, 5.0], [KX, 1.45, 0.2], 50); overlay = choiceOverlay(f, X, "SAT, BANKAYA YATIR", "SAAT TAMİRİ ÖĞREN"); break;
+    case "env": sen({ face: "think", arms: "reach", look: 0.6 }, [KX - 0.6, 0, -0.2]); cam = C([KX + 0.3, 2.0, 3.0], [KX - 0.3, 1.3, -0.6], 48, null, null, 45); overlay = title("TİTREK YAZILI\nBİR ZARF", 175, 88, "#ffd86a"); break;
+    case "note": R.note.visible = true; cam = docCam(); overlay = title(t < 100 ? "OTUZ YIL\nÖNCE…" : "HİÇBİRİNİ\nKURAMAMIŞ", 175, 96, t < 100 ? "#ffffff" : "#9ac8ff"); break;
+    case "door": { const k = X.smooth(X.span(t, 5, 100)); torun({ face: "sad", arms: "hang", legs: k < 1 ? "walk" : undefined, phase: t / 9 }, [KX + 2.2 - 1.65 * k, 0, 1.8 - 1.4 * k]); sen({ face: "neutral", arms: "hang", look: 0.6 });
+      cam = wide(); overlay = title("GÖZLERİ\nDOLU…", 170, 96, "#ffffff"); } break;
+    case "whisper": torun({ face: "sad", talk: E.talk(f), arms: "chin" }); sen({ face: "sad", arms: "hang", look: 0.6 }); cam = C([KX, 1.9, 4.2], [KX, 1.4, 0.3], 48, null, null, 45); overlay = both(tag("TORUN"), title("DEDEM\nHUZURLA GİTTİ", 175, 92, "#9ac8ff")); break;
+    case "name": sen({ face: "sad", arms: "hang", look: 0.2, headTilt: 6 }); cam = C([KX - 0.5, 1.55, 3.0], [KX - 0.5, 1.15, 0.3], 44, null, null, 41); overlay = title("SON SÖZÜ\nSENİN ADINDI", 175, 92, "#ffd86a"); break;
+    case "ca": case "cb": case "cq": case "cv": torun({ face: "sad", arms: "hang" }); sen({ face: f >= SF("cq") ? "sad" : "think", arms: "chin", look: f >= SF("cb") ? 0.6 : -0.4 }); cam = C([KX, 1.9, 5.0], [KX, 1.45, 0.2], 50); overlay = choiceOverlay(f, X, "SAATLERİ KUR, AÇ", "ANI EVİ YAP"); break;
   }
   const dof = { focus: A.length ? [cam.look[0], 1.4, Math.max(...A.map((a) => a.pos[2]))] : cam.look, amount: A.length ? 3 : 0, range: 2 };
   { const o0 = overlay, cta = followCTA(f, meta.anchors[meta.anchors.length - 1], "YENİ BÖLÜM YARIN 10:00"); overlay = (g, w, h, x) => { if (o0) o0(g, w, h, x); cta(g, w, h, x); }; }
