@@ -21,6 +21,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 1 | ev1 (ilk ev) | ev1 |
 | 2 | kopru (+ kulube zaten vardı) | ev1, kulube, kopru |
 | 3 | kuyu, tarla | ev1, kulube, kopru, kuyu, tarla |
+| 4 | ev2 (Demir ailesinin evi) | ev1, kulube, kopru, kuyu, tarla, ev2 |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
