@@ -22,6 +22,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 2 | kopru (+ kulube zaten vardı) | ev1, kulube, kopru |
 | 3 | kuyu, tarla | ev1, kulube, kopru, kuyu, tarla |
 | 4 | ev2 (Demir ailesinin evi) | ev1, kulube, kopru, kuyu, tarla, ev2 |
+| 5 | — (fırtına; ev2 çatısından 3 blok koptu: `progress("ev2", (n-3)/n)`) | ev1, kulube, kopru, kuyu, tarla, ev2 (çatı delik) |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
