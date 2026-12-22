@@ -24,6 +24,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 4 | ev2 (Demir ailesinin evi) | ev1, kulube, kopru, kuyu, tarla, ev2 |
 | 5 | — (fırtına; ev2 çatısından 3 blok koptu: `progress("ev2", (n-3)/n)`) | ev1, kulube, kopru, kuyu, tarla, ev2 (çatı delik) |
 | 6 | — (ev2 çatısı onarıldı; Ayşe Nine eski taş fırın çizimini getirdi) | ev1, kulube, kopru, kuyu, tarla, ev2 |
+| 7 | firin (bacasız: `R.V.ims.brick.visible = false`; baca 8. bölümde) | ev1, kulube, kopru, kuyu, tarla, ev2, firin (bacasız) |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
