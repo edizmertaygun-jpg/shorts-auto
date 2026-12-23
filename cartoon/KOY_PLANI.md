@@ -26,6 +26,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 6 | — (ev2 çatısı onarıldı; Ayşe Nine eski taş fırın çizimini getirdi) | ev1, kulube, kopru, kuyu, tarla, ev2 |
 | 7 | firin (bacasız: `R.V.ims.brick.visible = false`; baca 8. bölümde) | ev1, kulube, kopru, kuyu, tarla, ev2, firin (bacasız) |
 | 8 | — (firin bacası: `R.V.ims.brick.count` 0→8; ilk duman ve ekmek) | ev1, kulube, kopru, kuyu, tarla, ev2, firin |
+| 9 | fener1–4 (kuyunun çevresi; lampPost zeminde boşluk bırakır → story.js'te altına kütük "kazık" mesh'i ekle) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1, fener2, fener3, fener4 |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
