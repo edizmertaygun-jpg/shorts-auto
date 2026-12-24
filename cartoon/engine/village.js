@@ -114,6 +114,7 @@ export const PLOTS = {
   ev4: { at: [12, -12], gen: () => house({ w: 7, d: 5, h: 3, wall: "cobble", corner: "log", roof: "roof" }) },
   ev5: { at: [-12, -14], gen: () => house({ w: 5, d: 5, h: 4, wall: "brick", corner: "stone", roof: "dark" }) },
   kulube: { at: [25, -3], gen: () => { const L = house({ w: 3, d: 3, h: 2, wall: "dark", corner: "log", roof: "roof" }); L.push([2, 1, 2, "log"]); L.push([2, 2, 2, "lamp"]); return L; } },
+  selimev: { at: [12, 12], gen: () => house({ w: 5, d: 5, h: 3, wall: "white", corner: "log", roof: "roof" }) }, // 13. bölüm: tüccar Selim'in beyaz evi (ev3 arsası pazarla çakıştığı için)
 };
 const RIVER_X = 18; // nehir (x = 16..20 blok), kuzey-güney akar
 

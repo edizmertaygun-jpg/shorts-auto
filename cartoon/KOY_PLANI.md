@@ -30,6 +30,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 10 | pazar (3 tezgâh, kırmızı/sarı/mavi tente; market() artık zeminden başlıyor; tezgâh mallarını story.js'te mesh olarak ekle) — nehirden ışıklı sal geliyor | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
 | 11 | — (gece ışıklı sal kıyıya yanaştı: tüccar Selim geldi; CAST'a `selim` eklendi — kahverengi fedora, deniz mavisi yelek, kısa sakal; sal RX=15.4, RZ=-6, kıyı kazığı [14,-7.9], sandık story.js'te mesh) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
 | 12 | — (pazarda Selim'in sandığı açıldı: kumaş, çivi, pusula; ilk takas — Zehra kırmızı kumaş, Can pusula, Kemal Usta bir kese çivi aldı; Selim'in salının tahtası çatlamış, köyde kalmak istiyor) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
+| 13 | selimev (Selim'in beyaz evi; PLOTS sonuna eklendi, at [12, 12] — eski `ev3` arsası pazarla çakıştığı için kullanılmadı) — gece tarlada kemirilmiş filizler ve toynak izleri (izler story.js'te mesh) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar, selimev |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
@@ -37,7 +38,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 - **Gün 2 (4–6):** Demir ailesiyle tanışma, onlara ev (ev2) · ev2 tamam ama gece fırtına çıkar, çatı akar · çatıyı birlikte onarma, Zehra fırın hayalini anlatır.
 - **Gün 3 (7–9):** fırın (firin) temeli · fırın bacası ve ilk ekmek kokusu · köy meydanına fenerler (fener1–4), ilk köy akşamı.
 - **Gün 4 (10–12):** pazar yeri (pazar) tezgâhları · nehirden tüccar Selim'in salı gelir · ilk takas, Selim kalmak ister.
-- **Gün 5 (13–15):** Selim'e beyaz ev (ev3) · tarladan kaybolan koyun izi · koyun ormanda bulunur, çoban Rıza ortaya çıkar.
+- **Gün 5 (13–15):** Selim'e beyaz ev (selimev ✅) · tarladan kaybolan koyun izi · koyun ormanda bulunur, çoban Rıza ortaya çıkar.
 - **Gün 6 (16–18):** değirmen (degirmen) temeli · değirmen gövdesi · kanatlar döner, ilk un.
 - **Gün 7 (19–21):** çocuklar çoğalıyor: okul (okul) planı · okul duvarları ve çatı · öğretmen Nur Hanım gelir, ilk ders.
 - **Gün 8–10 (22–30):** Elif'in hayali villa (villa): arsa ve taş taban · birinci kat · ikinci kat · cam cepheler · havuz · büyük açılış; arada köy hayatından küçük olaylar.
