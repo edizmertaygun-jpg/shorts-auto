@@ -28,6 +28,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 8 | — (firin bacası: `R.V.ims.brick.count` 0→8; ilk duman ve ekmek) | ev1, kulube, kopru, kuyu, tarla, ev2, firin |
 | 9 | fener1–4 (kuyunun çevresi; lampPost zeminde boşluk bırakır → story.js'te altına kütük "kazık" mesh'i ekle) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1, fener2, fener3, fener4 |
 | 10 | pazar (3 tezgâh, kırmızı/sarı/mavi tente; market() artık zeminden başlıyor; tezgâh mallarını story.js'te mesh olarak ekle) — nehirden ışıklı sal geliyor | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
+| 11 | — (gece ışıklı sal kıyıya yanaştı: tüccar Selim geldi; CAST'a `selim` eklendi — kahverengi fedora, deniz mavisi yelek, kısa sakal; sal RX=15.4, RZ=-6, kıyı kazığı [14,-7.9], sandık story.js'te mesh) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
