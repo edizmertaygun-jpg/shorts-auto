@@ -1,0 +1,22 @@
+{
+ "nominal": true,
+ "sfx": [
+  {"t": 0.2, "kind": "whoosh", "gain_db": -9},
+  {"t": 1.2, "kind": "magic", "gain_db": -10},
+  {"t": 4.7, "kind": "swish", "gain_db": -9},
+  {"t": 10.7, "kind": "door", "gain_db": -9},
+  {"t": 14.8, "kind": "pop", "gain_db": -9},
+  {"t": 15.5, "kind": "pop", "gain_db": -9},
+  {"t": 16.2, "kind": "pop", "gain_db": -9},
+  {"t": 17.0, "kind": "coin", "gain_db": -9},
+  {"t": 17.7, "kind": "ding", "gain_db": -9},
+  {"t": 19.6, "kind": "success", "gain_db": -8},
+  {"t": 24.5, "kind": "cash", "gain_db": -9},
+  {"t": 29.2, "kind": "coin", "gain_db": -9},
+  {"t": 33.3, "kind": "cash", "gain_db": -9},
+  {"t": 39.0, "kind": "swish", "gain_db": -10},
+  {"t": 41.0, "kind": "sting", "gain_db": -9},
+  {"t": 43.4, "kind": "pop", "gain_db": -10},
+  {"t": 47.9, "kind": "ding", "gain_db": -6}
+ ]
+}
