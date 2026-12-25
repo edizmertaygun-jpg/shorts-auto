@@ -92,7 +92,11 @@ function bridge() { const L = []; for (let x = -4; x <= 4; x++) { const y = Math
 function bakery() { const L = house({ w: 5, d: 5, h: 3, wall: "cobble", corner: "log", roof: "dark", floor: "cobble" }); for (let y = 1; y <= 8; y++) L.push([2, y, -3, "brick"]); return L; }
 function market() { const L = []; for (const [cx, col] of [[-3, "woolR"], [0, "woolY"], [3, "woolB"]]) { for (const x of [cx - 1, cx + 1]) for (const z of [-1, 1]) box(L, x, 0, z, x, 2, z, "log"); box(L, cx, 0, 1, cx, 0, 1, "planks"); for (let x = cx - 1; x <= cx + 1; x++) for (let z = -1; z <= 1; z++) L.push([x, 3, z, (x + z) % 2 ? col : "woolW"]); } return L; }
 function tower() { const L = []; for (let y = 1; y <= 10; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) if (Math.abs(x) === 1 || Math.abs(z) === 1) L.push([x, y, z, y === 7 && x === 0 && z === 1 ? "woolW" : "stone"]); box(L, -2, 0, -2, 2, 0, 2, "cobble"); box(L, -2, 11, -2, 2, 11, 2, "roof"); box(L, -1, 12, -1, 1, 12, 1, "roof"); L.push([0, 13, 0, "roof"]); return L; }
-function windmill() { const L = []; for (let y = 1; y <= 8; y++) for (let z = -1; z <= 1; z++) for (let x = -1; x <= 1; x++) if (Math.abs(x) === 1 || Math.abs(z) === 1) L.push([x, y, z, "cobble"]); box(L, -1, 9, -1, 1, 9, 1, "dark"); for (let i = 1; i <= 4; i++) { L.push([0, 7 + i, 2, "woolW"]); L.push([0, 7 - i, 2, "woolW"]); L.push([i, 7, 2, "woolW"]); L.push([-i, 7, 2, "woolW"]); } return L; }
+function windmill() { // 16. bölümde yeniden tasarlandı (önceden hiç kullanılmamıştı): taş temel, 5x5 taş gövde, kapı ve pencereler, ahşap kuşak ve çatı; kanatlar story.js'te dönen mesh (sıra karışmasın diye burada yok)
+  const L = []; box(L, -2, 0, -2, 2, 0, 2, "cobble");
+  for (let y = 1; y <= 6; y++) for (let z = -2; z <= 2; z++) for (let x = -2; x <= 2; x++) { if (Math.abs(x) !== 2 && Math.abs(z) !== 2) continue; const cor = Math.abs(x) === 2 && Math.abs(z) === 2, door = z === 2 && x === 0 && y <= 2, win = y === 4 && !cor && ((Math.abs(x) === 2 && z === 0) || (z === -2 && x === 0)); L.push([x, y, z, door ? "door" : win ? "glass" : cor ? "log" : "cobble"]); }
+  for (let z = -2; z <= 2; z++) for (let x = -2; x <= 2; x++) if (Math.abs(x) === 2 || Math.abs(z) === 2) L.push([x, 7, z, "dark"]);
+  box(L, -1, 8, -1, 1, 8, 1, "dark"); L.push([0, 9, 0, "dark"]); return L; }
 function school() { const L = house({ w: 9, d: 5, h: 3, wall: "brick", corner: "stone", roof: "dark", floor: "planks" }); return L; }
 function lampPost() { const L = []; box(L, 0, 1, 0, 0, 3, 0, "log"); L.push([0, 4, 0, "lamp"]); return L; }
 
