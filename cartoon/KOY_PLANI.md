@@ -31,6 +31,7 @@ Her bölüm bir öncekinin devamıdır, A/B oylaması yoktur. Bölüm sonu: "Dev
 | 11 | — (gece ışıklı sal kıyıya yanaştı: tüccar Selim geldi; CAST'a `selim` eklendi — kahverengi fedora, deniz mavisi yelek, kısa sakal; sal RX=15.4, RZ=-6, kıyı kazığı [14,-7.9], sandık story.js'te mesh) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
 | 12 | — (pazarda Selim'in sandığı açıldı: kumaş, çivi, pusula; ilk takas — Zehra kırmızı kumaş, Can pusula, Kemal Usta bir kese çivi aldı; Selim'in salının tahtası çatlamış, köyde kalmak istiyor) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar |
 | 13 | selimev (Selim'in beyaz evi; PLOTS sonuna eklendi, at [12, 12] — eski `ev3` arsası pazarla çakıştığı için kullanılmadı) — gece tarlada kemirilmiş filizler ve toynak izleri (izler story.js'te mesh) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar, selimev |
+| 14 | — (sabah toynak izleri tarladan çayıra, orman kenarına; çalıda beyaz yün tutamı; izler ormanda kayboldu, derinden çıngırak sesi. Orman kenarı story.js'te `FOREST` ağaçları (blok [-29,-8], [-30,-3] …; x ≤ -28 blok), iz yolu `TRL` [-10.4,-0.2]→[-24.4,-5.4] m) | ev1, kulube, kopru, kuyu, tarla, ev2, firin, fener1–4, pazar, selimev |
 
 ## Gün gün akış (öneri; hikâye doğal gelişsin, gerekirse kaydır)
 - **20 Aralık 20:00 (1):** boş çayır ve ilk ev. ✅
