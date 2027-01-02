@@ -252,7 +252,7 @@ export function frame(f, E) {
   const CH = SF("chop"), BU = SF("build"), DO = SF("done");
   // ağaç: 'chop' çekiminin ortasına kadar ayakta, sonra devrilir (R.felled), 'logs'dan itibaren kütükler
   const fall = f < CH + 40 ? 0 : Math.min(1, (f - CH - 40) / 22);
-  treeVis(f < CH + 40); R.felled.visible = f >= CH + 40 && f < SF("logs"); R.felled.rotation.set(-fall * Math.PI / 2 * 0.97, 0, 0); R.stump.visible = f >= CH + 40;
+  treeVis(f < CH + 40); R.felled.visible = f >= CH + 40 && f < SF("logs"); R.felled.rotation.set(-fall * Math.PI / 2 * 0.97, 0, 0); R.stump.visible = f >= CH + 40 && f < SF("build");
   R.logs.visible = f >= SF("logs") && f < BU; R.logs.position.set(10.8, 0, -13.9);
   // inşaat: 'build'dan önce boş arsa; 'build' boyunca taban, 'done'da ilk duvar
   const pv = f < BU ? 0 : f < DO ? R.pr(0) * s(BU + 10, DO - 10) : R.pr(0) + (R.pr(1) - R.pr(0)) * s(DO, DO + 60);
